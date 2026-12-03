@@ -1,0 +1,183 @@
+{
+ "duration": 29.36,
+ "lines": [
+  {
+   "t0": 0.45,
+   "t1": 3.34,
+   "chunks": [
+    {
+     "text": "In space,",
+     "t": 0.45
+    },
+    {
+     "text": "you can cry.",
+     "t": 1.33
+    },
+    {
+     "text": "But your tears",
+     "t": 2.11
+    },
+    {
+     "text": "*never fall.*",
+     "t": 2.537
+    }
+   ]
+  },
+  {
+   "t0": 3.62,
+   "t1": 6.28,
+   "chunks": [
+    {
+     "text": "Astronaut",
+     "t": 3.62
+    },
+    {
+     "text": "*Chris Hadfield*",
+     "t": 4.05
+    },
+    {
+     "text": "showed it on",
+     "t": 4.676
+    },
+    {
+     "text": "the space station.",
+     "t": 5.224
+    }
+   ]
+  },
+  {
+   "t0": 6.56,
+   "t1": 10.02,
+   "chunks": [
+    {
+     "text": "He couldn't cry",
+     "t": 6.56
+    },
+    {
+     "text": "on command,",
+     "t": 7.244
+    },
+    {
+     "text": "so he poured",
+     "t": 8.09
+    },
+    {
+     "text": "*drinking water*",
+     "t": 8.491
+    },
+    {
+     "text": "into his eye.",
+     "t": 9.135
+    }
+   ]
+  },
+  {
+   "t0": 10.3,
+   "t1": 15.29,
+   "chunks": [
+    {
+     "text": "With no gravity,",
+     "t": 10.3
+    },
+    {
+     "text": "it doesn't",
+     "t": 11.32
+    },
+    {
+     "text": "*run down.*",
+     "t": 11.815
+    },
+    {
+     "text": "It just sits there,",
+     "t": 12.66
+    },
+    {
+     "text": "a wobbling",
+     "t": 14.01
+    },
+    {
+     "text": "*ball of water.*",
+     "t": 14.31
+    }
+   ]
+  },
+  {
+   "t0": 15.57,
+   "t1": 18.29,
+   "chunks": [
+    {
+     "text": "Keep crying,",
+     "t": 15.57
+    },
+    {
+     "text": "and the ball gets",
+     "t": 16.59
+    },
+    {
+     "text": "*bigger,*",
+     "t": 17.072
+    },
+    {
+     "text": "*and BIGGER,*",
+     "t": 17.73
+    }
+   ]
+  },
+  {
+   "t0": 18.57,
+   "t1": 23.15,
+   "chunks": [
+    {
+     "text": "until it crosses",
+     "t": 18.57
+    },
+    {
+     "text": "your *nose*",
+     "t": 19.326
+    },
+    {
+     "text": "into your *other eye,*",
+     "t": 19.789
+    },
+    {
+     "text": "spreads over",
+     "t": 20.95
+    },
+    {
+     "text": "your *cheek,*",
+     "t": 21.469
+    },
+    {
+     "text": "or *evaporates.*",
+     "t": 22.4
+    }
+   ]
+  },
+  {
+   "t0": 23.43,
+   "t1": 26.76,
+   "chunks": [
+    {
+     "text": "His verdict?",
+     "t": 23.43
+    },
+    {
+     "text": "\u201cThey stick as",
+     "t": 24.16
+    },
+    {
+     "text": "a *liquid ball.*",
+     "t": 24.769
+    },
+    {
+     "text": "And they",
+     "t": 25.83
+    },
+    {
+     "text": "*sting a bit.*\u201d",
+     "t": 26.13
+    }
+   ]
+  }
+ ]
+}
