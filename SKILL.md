@@ -16,7 +16,9 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never say the channel's name in a voice-over or description.
 
 User rules that apply:
-- No captions or labels in the video.
+- Captions: ON, one word at a time (user asked for them on CRYING IN SPACE and approved that flow on 2026-12-03; this
+  replaces the earlier "no captions or labels" rule). Still no other text labels in the picture.
+- Voice: a punchy narrator voice (Piper `en-us-ryan-high`, length_scale 0.86) unless the user names another.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
@@ -26,7 +28,33 @@ User rules that apply:
 - Save after every step.
 - "Just do it" once the script is approved.
 
-## Pipeline
+## Approved flow for cloud sessions (no Remotion here): CRYING IN SPACE 3D, 2026-12-03
+The user said "remember this flow and execute it properly next time". Project: `shorts3d/crying_in_space/` (README there).
+Do it end to end without asking once the topic/script is clear:
+1. **Facts + script**: 25-35 s, 7 lines, one fact per line, a hook first, a punchline last (`script.txt`). Caption/beat
+   chunks per line in `CHUNKS` (`*word*` = key word → yellow caption + an animation beat).
+2. **Voice**: Piper `en-us-ryan-high` from the rhasspy/piper GitHub release v0.0.2 (Hugging Face is blocked), one clip
+   per line: `echo "<line>" | piper -m en-us-ryan-high.onnx --length_scale 0.86 -f voice/lN.wav`.
+   `python scripts/voice.py` trims + lays out the lines (0.45 s start, 0.24 s gaps, 2.6 s tail) and times every word
+   (split at real pauses, syllable weights, snapped to energy dips) → `audio/voice.wav` + `src/layout.json`.
+3. **Picture**: plain three.js + postprocessing bundled with esbuild (copy the project; `src/lib/` = templates/bridge
+   ink/lensblur/grade/shade/cardshade/toon/lights unchanged). World from primitives + painted canvas textures
+   (`paint.ts`, no Kenney kit here); character = toon.ts `bodyFront` card with cardShade on `NOINK`; effects
+   (water, props, arrows) as extra cards or shader meshes. EVERY time in `story.ts` is written as `C(line, chunk)` /
+   `L(line)` ± offset, never a raw number, so a new voice re-times the whole film.
+4. **Shots**: exterior establishing → flash cut in → close-ups on each beat, push-ins on holds, flip kicks on punch
+   words, 4-frame white flashes on cuts/rewinds, pull back out at the end, last 0.5 s fades to black. cInf 12-14 CU,
+   10-11 MS, 0 wides.
+5. **Captions**: DOM overlay in index.html (`#cap`): one uppercase word, Inter Display Black, width x 0.122, white with a
+   0.2 em black stroke + drop shadow, centred at 64 % height, 3-frame pop-in, key words #ffd84a.
+6. **Stills check**: `NODE_PATH=$(npm root -g) node render.mjs stills <dir> f1,f2,.. 540` (env `CAM=x,y,z,lx,ly,lz`
+   overrides the camera) → contact sheet of every beat → fix → repeat. Check exterior framing (vertical frame: pull far back).
+7. **Render**: `build.sh` (headless Chromium + SwiftShader, 3 processes, 1440x2560 JPEG frames, ~20 min for 28 s on
+   4 CPUs), `scripts/audio.py` (score + SFX keyed to layout.json + whooshes on cuts), ffmpeg x264 crf 17 + loudnorm
+   I=-14 TP=-1.5 → measure (-14 LUFS) → contact sheet of the final frames.
+8. **Deliver**: SendUserFile the mp4, commit + push source and the mp4 (frames/logs/wav gitignored).
+
+## Pipeline (Remotion, local machine)
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
    - Write the facts with their source at the top of `SCRIPT.md`.
 2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
