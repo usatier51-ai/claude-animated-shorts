@@ -8,7 +8,7 @@ import { LensBlur } from "./lib/lensblur";
 import { GradeEffect, GRADES } from "./lib/grade";
 import { World } from "./world";
 import { Actor } from "./actor";
-import { cameraAt, FPS, NF, HEAD } from "./story";
+import { cameraAt, FPS, NF, HEAD, captionAt } from "./story";
 
 const q = new URLSearchParams(location.search);
 const WIDTH = Number(q.get("w") ?? 1080), HEIGHT = Math.round((WIDTH * 16) / 9);
@@ -37,6 +37,9 @@ composer.addPass(new EffectPass(cam, lens.pre));
 composer.addPass(new EffectPass(cam, lens.main));
 composer.addPass(new EffectPass(cam, bloom, tone, grade));
 
+const capEl = document.getElementById("cap")!;
+capEl.style.fontSize = `${Math.round(WIDTH * 0.122)}px`;
+capEl.style.top = `${Math.round(HEIGHT * 0.64)}px`;
 const flashEl = document.getElementById("flash")!, fadeEl = document.getElementById("fade")!;
 const fwd = new THREE.Vector3();
 const SUN = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
@@ -59,6 +62,10 @@ function renderFrame(f: number) {
   lens.focus = Math.max(0.3, HEAD.clone().sub(cam.position).dot(fwd));
   lens.cInf = c.cInf;
   composer.render(1 / FPS);
+  const cap = captionAt(t);
+  capEl.textContent = cap ? cap.word : "";
+  capEl.style.color = cap?.hot ? "#ffd84a" : "#ffffff";
+  capEl.style.transform = cap ? `scale(${cap.scale.toFixed(3)})` : "none";
   flashEl.style.opacity = String(c.flash);
   fadeEl.style.opacity = String(1 - c.fade);
   return t;

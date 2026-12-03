@@ -15,7 +15,25 @@ import tears_audio as A  # noqa: E402
 from audio import sweepnoise, SR  # noqa: E402
 
 
+def use_our_voice():
+    """point tears_audio at this project's layout and voice (the new voice timing)"""
+    import json
+    import wave
+    A.LAY = json.load(open(os.path.join(HERE, "..", "src", "layout.json")))
+    A.DUR = A.LAY["duration"]
+    A.N = int(A.DUR * SR)
+
+    def voice():
+        with wave.open(os.path.join(HERE, "..", "audio", "voice.wav")) as w:
+            x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+        out = np.zeros(A.N + SR * 3)
+        out[: len(x)] = x
+        return out
+    A.voice = voice
+
+
 def main(path):
+    use_our_voice()
     base_sfx = A.sfx
 
     def sfx():
@@ -23,7 +41,7 @@ def main(path):
         tr = A.Track()
         tr.x[: len(x)] += x[: len(tr.x)]
         # whooshes into the cuts (exterior -> cabin, pull-back -> close-up, cabin -> exterior)
-        for t in (1.22, 6.5, 27.3):
+        for t in (A.C(1, 1) - 0.11, A.L(3) - 0.06, A.L(7, "t1") + 0.54):
             d = 0.5
             tr.add(t - 0.35, sweepnoise(d, 300, 2400, 0.3) * np.hanning(int(d * SR)), 0.18)
         return tr.x

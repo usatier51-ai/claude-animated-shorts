@@ -132,8 +132,38 @@ export function faceState(t: number): Face {
   }
   if (L(5) - 0.4 < t && t < L(5)) { f.mode = "stand"; f.wave = 0; }
   // blinks (never during shock beats)
-  for (const tb of [2.9, 5.6, 9.7, 13.1, 23.0, 27.9]) if (tb < t && t < tb + 0.14) f.blink = t < tb + 0.05 || t > tb + 0.1 ? 0.5 : 1;
+  for (const tb of [C(1, 3) + 0.36, L(2, "t1") - 0.68, L(3, "t1") - 0.32, C(4, 3) + 0.44, L(6, "t1") - 0.15, L(7, "t1") + 1.14]) if (tb < t && t < tb + 0.14) f.blink = t < tb + 0.05 || t > tb + 0.1 ? 0.5 : 1;
   return f;
+}
+
+// ---------------- captions ----------------
+// One word at a time (the reference layout). Words inside *...* in the CHUNKS are the story's key words (yellow).
+type Word = { w: string; t: number; end?: number; hot: boolean; t1: number };
+const WORDS: Word[] = (() => {
+  const out: Word[] = [];
+  for (const line of LAY.lines as any[]) {
+    const hot: boolean[] = [];
+    for (const c of line.chunks) {
+      let on = false;
+      for (const tok of (c.text as string).split(" ")) {
+        const st = tok.startsWith("*") || tok.startsWith("\u201c*");
+        if (st) on = true;
+        hot.push(on);
+        if (tok.replace(/[\u201d,.?]/g, "").endsWith("*")) on = false;
+      }
+    }
+    line.words.forEach((w: any, i: number) => {
+      const next = line.words[i + 1];
+      out.push({ w: w.w.replace(/[.,]$/, ""), t: w.t, hot: !!hot[i], t1: next ? next.t : (w.end ?? line.t1) + 0.12 });
+    });
+  }
+  return out;
+})();
+export function captionAt(t: number) {
+  const w = WORDS.find((x) => t >= x.t - 0.02 && t < x.t1 - 0.02);
+  if (!w) return null;
+  const a = seg(t, w.t - 0.02, w.t + 0.1);
+  return { word: w.w, hot: w.hot, scale: 1 + 0.22 * (1 - eout(a)) };
 }
 
 // ---------------- camera ----------------
@@ -145,54 +175,54 @@ const H = HEAD.toArray();
 const at = (dx: number, dy: number, dz: number) => [H[0] + dx, H[1] + dy, H[2] + dz];
 
 export const SHOTS: Shot[] = [
-  { t0: 0, t1: 1.22, ext: true, keys: [
+  { t0: 0, t1: C(1, 1) - 0.11, ext: true, keys: [
     { t: 0, pos: [30, 21, 50], look: [0.5, -1.5, -2], cInf: 0 },
-    { t: 1.22, pos: [23, 15, 38], look: [0.5, -1.2, -2], cInf: 0 }] },
-  { t0: 1.22, t1: 3.62, keys: [
-    { t: 1.22, pos: at(0.18, 0.08, 2.5), look: at(0.02, 0.0, 0), cInf: 12 },
-    { t: 3.62, pos: at(0.06, 0.03, 1.85), look: at(0.03, -0.01, 0), cInf: 13 }] },
-  { t0: 3.62, t1: 6.5, keys: [
-    { t: 3.62, pos: at(0.06, 0.03, 1.85), look: at(0.03, -0.01, 0), cInf: 13 },
-    { t: 4.6, pos: at(0.35, 0.18, 4.0), look: at(0.0, -0.35, 0), cInf: 10 },
-    { t: 5.15, pos: at(0.38, 0.2, 4.25), look: at(0.0, -0.36, 0), cInf: 10 },
-    { t: 6.5, pos: at(-0.35, 0.42, 7.0), look: at(0.0, -0.5, -1.5), cInf: 3 }] },
-  { t0: 6.5, t1: 10.3, keys: [
-    { t: 6.5, pos: at(0.05, 0.02, 1.9), look: at(0.02, 0, 0), cInf: 13 },
-    { t: 7.9, pos: at(0.04, 0.02, 1.75), look: at(0.02, 0, 0), cInf: 13 },
-    { t: 8.4, pos: at(0.28, -0.02, 2.2), look: at(0.12, -0.04, 0), cInf: 12 },
-    { t: 10.3, pos: at(0.25, -0.02, 2.05), look: at(0.12, -0.04, 0), cInf: 12 }] },
-  { t0: 10.3, t1: 15.57, keys: [
-    { t: 10.3, pos: at(0.3, -0.06, 2.6), look: at(0.16, -0.06, 0), cInf: 11 },
-    { t: 12.4, pos: at(0.3, -0.06, 2.45), look: at(0.16, -0.06, 0), cInf: 11 },
-    { t: 13.2, pos: at(0.1, 0.0, 1.2), look: at(0.07, 0.0, 0), cInf: 14 },
-    { t: 15.57, pos: at(0.09, 0.0, 1.1), look: at(0.07, 0.0, 0), cInf: 14 }] },
-  { t0: 15.57, t1: 18.57, keys: [
-    { t: 15.57, pos: at(0.09, 0.0, 1.1), look: at(0.07, 0.0, 0), cInf: 14 },
-    { t: 16.4, pos: at(0.14, -0.02, 1.9), look: at(0.07, -0.02, 0), cInf: 13 },
-    { t: 18.57, pos: at(0.12, -0.02, 2.15), look: at(0.06, -0.02, 0), cInf: 13 }] },
-  { t0: 18.57, t1: 20.95, keys: [
-    { t: 18.57, pos: at(0.02, 0.02, 1.75), look: at(0.0, -0.02, 0), cInf: 13 },
-    { t: 20.95, pos: at(0.0, 0.02, 1.55), look: at(0.0, -0.02, 0), cInf: 13 }] },
-  { t0: 20.95, t1: 22.4, keys: [
-    { t: 20.95, pos: at(0.14, -0.06, 1.8), look: at(0.07, -0.08, 0), cInf: 13 },
-    { t: 22.4, pos: at(0.13, -0.08, 1.6), look: at(0.07, -0.09, 0), cInf: 13 }] },
-  { t0: 22.4, t1: 23.43, keys: [
-    { t: 22.4, pos: at(0.1, 0.02, 1.7), look: at(0.06, 0.04, 0), cInf: 13 },
-    { t: 23.43, pos: at(0.1, 0.18, 1.85), look: at(0.06, 0.16, 0), cInf: 13 }] },
-  { t0: 23.43, t1: 27.3, keys: [
-    { t: 23.43, pos: at(0.3, 0.06, 2.9), look: at(0.05, -0.08, 0), cInf: 11 },
-    { t: 24.6, pos: at(0.25, 0.05, 2.65), look: at(0.05, -0.06, 0), cInf: 11 },
-    { t: 25.3, pos: at(0.12, 0.02, 1.7), look: at(0.05, -0.02, 0), cInf: 13 },
-    { t: 27.3, pos: at(0.1, 0.02, 1.55), look: at(0.05, -0.02, 0), cInf: 13 }] },
-  { t0: 27.3, t1: DUR + 0.1, ext: true, keys: [
-    { t: 27.3, pos: [23, 15, 38], look: [0.5, -1.2, -2], cInf: 0 },
+    { t: C(1, 1) - 0.11, pos: [23, 15, 38], look: [0.5, -1.2, -2], cInf: 0 }] },
+  { t0: C(1, 1) - 0.11, t1: L(2), keys: [
+    { t: C(1, 1) - 0.11, pos: at(0.18, 0.08, 2.5), look: at(0.02, 0.0, 0), cInf: 12 },
+    { t: L(2), pos: at(0.06, 0.03, 1.85), look: at(0.03, -0.01, 0), cInf: 13 }] },
+  { t0: L(2), t1: L(3) - 0.06, keys: [
+    { t: L(2), pos: at(0.06, 0.03, 1.85), look: at(0.03, -0.01, 0), cInf: 13 },
+    { t: C(2, 2) - 0.08, pos: at(0.35, 0.18, 4.0), look: at(0.0, -0.35, 0), cInf: 10 },
+    { t: C(2, 3) - 0.07, pos: at(0.38, 0.2, 4.25), look: at(0.0, -0.36, 0), cInf: 10 },
+    { t: L(3) - 0.06, pos: at(-0.35, 0.42, 7.0), look: at(0.0, -0.5, -1.5), cInf: 3 }] },
+  { t0: L(3) - 0.06, t1: L(4), keys: [
+    { t: L(3) - 0.06, pos: at(0.05, 0.02, 1.9), look: at(0.02, 0, 0), cInf: 13 },
+    { t: C(3, 2) - 0.19, pos: at(0.04, 0.02, 1.75), look: at(0.02, 0, 0), cInf: 13 },
+    { t: C(3, 3) - 0.09, pos: at(0.28, -0.02, 2.2), look: at(0.12, -0.04, 0), cInf: 12 },
+    { t: L(4), pos: at(0.25, -0.02, 2.05), look: at(0.12, -0.04, 0), cInf: 12 }] },
+  { t0: L(4), t1: L(5), keys: [
+    { t: L(4), pos: at(0.3, -0.06, 2.6), look: at(0.16, -0.06, 0), cInf: 11 },
+    { t: C(4, 3) - 0.26, pos: at(0.3, -0.06, 2.45), look: at(0.16, -0.06, 0), cInf: 11 },
+    { t: C(4, 3) + 0.54, pos: at(0.1, 0.0, 1.2), look: at(0.07, 0.0, 0), cInf: 14 },
+    { t: L(5), pos: at(0.09, 0.0, 1.1), look: at(0.07, 0.0, 0), cInf: 14 }] },
+  { t0: L(5), t1: L(6), keys: [
+    { t: L(5), pos: at(0.09, 0.0, 1.1), look: at(0.07, 0.0, 0), cInf: 14 },
+    { t: C(5, 1) - 0.19, pos: at(0.14, -0.02, 1.9), look: at(0.07, -0.02, 0), cInf: 13 },
+    { t: L(6), pos: at(0.12, -0.02, 2.15), look: at(0.06, -0.02, 0), cInf: 13 }] },
+  { t0: L(6), t1: C(6, 3), keys: [
+    { t: L(6), pos: at(0.02, 0.02, 1.75), look: at(0.0, -0.02, 0), cInf: 13 },
+    { t: C(6, 3), pos: at(0.0, 0.02, 1.55), look: at(0.0, -0.02, 0), cInf: 13 }] },
+  { t0: C(6, 3), t1: C(6, 5), keys: [
+    { t: C(6, 3), pos: at(0.14, -0.06, 1.8), look: at(0.07, -0.08, 0), cInf: 13 },
+    { t: C(6, 5), pos: at(0.13, -0.08, 1.6), look: at(0.07, -0.09, 0), cInf: 13 }] },
+  { t0: C(6, 5), t1: L(7), keys: [
+    { t: C(6, 5), pos: at(0.1, 0.02, 1.7), look: at(0.06, 0.04, 0), cInf: 13 },
+    { t: L(7), pos: at(0.1, 0.18, 1.85), look: at(0.06, 0.16, 0), cInf: 13 }] },
+  { t0: L(7), t1: L(7, "t1") + 0.54, keys: [
+    { t: L(7), pos: at(0.3, 0.06, 2.9), look: at(0.05, -0.08, 0), cInf: 11 },
+    { t: C(7, 2) - 0.17, pos: at(0.25, 0.05, 2.65), look: at(0.05, -0.06, 0), cInf: 11 },
+    { t: C(7, 3) - 0.53, pos: at(0.12, 0.02, 1.7), look: at(0.05, -0.02, 0), cInf: 13 },
+    { t: L(7, "t1") + 0.54, pos: at(0.1, 0.02, 1.55), look: at(0.05, -0.02, 0), cInf: 13 }] },
+  { t0: L(7, "t1") + 0.54, t1: DUR + 0.1, ext: true, keys: [
+    { t: L(7, "t1") + 0.54, pos: [23, 15, 38], look: [0.5, -1.2, -2], cInf: 0 },
     { t: DUR, pos: [34, 24, 58], look: [0.5, -2.5, -2], cInf: 0 }] },
 ];
 
 /** camera kicks: [time, strength] - a sharp shove that settles over ~7 frames */
 export const KICKS: [number, number][] = [[C(4, 2), 1], [C(5, 2), 0.7], [C(5, 3), 1.1], [C(7, 4) + 0.05, 0.6]];
 /** white flashes (4 frames) on cuts and rewinds */
-export const FLASHES = [1.22, 6.5, 20.95, 22.4, 27.3];
+export const FLASHES = [C(1, 1) - 0.11, L(3) - 0.06, C(6, 3), C(6, 5), L(7, "t1") + 0.54];
 
 const v3 = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
 const catmull = (p0: number, p1: number, p2: number, p3: number, u: number) =>
