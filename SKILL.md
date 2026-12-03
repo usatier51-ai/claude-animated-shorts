@@ -18,7 +18,8 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 User rules that apply:
 - Captions: ON, one word at a time (user asked for them on CRYING IN SPACE and approved that flow on 2026-12-03; this
   replaces the earlier "no captions or labels" rule). Still no other text labels in the picture.
-- Voice: a punchy narrator voice (Piper `en-us-ryan-high`, length_scale 0.86) unless the user names another.
+- Voice: THE USER CHOOSES IT for every short. Ask which voice before generating any voice-over; never pick one yourself.
+  (Used so far: Piper `en-us-lessac-medium` on the 2D short, Piper `en-us-ryan-high` x0.86 on CRYING IN SPACE 3D.)
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
@@ -30,11 +31,12 @@ User rules that apply:
 
 ## Approved flow for cloud sessions (no Remotion here): CRYING IN SPACE 3D, 2026-12-03
 The user said "remember this flow and execute it properly next time". Project: `shorts3d/crying_in_space/` (README there).
-Do it end to end without asking once the topic/script is clear:
+Do it end to end without asking once the topic/script is clear, EXCEPT the voice (step 2), which the user picks:
 1. **Facts + script**: 25-35 s, 7 lines, one fact per line, a hook first, a punchline last (`script.txt`). Caption/beat
    chunks per line in `CHUNKS` (`*word*` = key word → yellow caption + an animation beat).
-2. **Voice**: Piper `en-us-ryan-high` from the rhasspy/piper GitHub release v0.0.2 (Hugging Face is blocked), one clip
-   per line: `echo "<line>" | piper -m en-us-ryan-high.onnx --length_scale 0.86 -f voice/lN.wav`.
+2. **Voice**: ASK THE USER which voice to use (they decide; do not choose one). Piper voices come from the rhasspy/piper
+   GitHub release v0.0.2 (Hugging Face is blocked); one clip per line:
+   `echo "<line>" | piper -m <chosen voice>.onnx --length_scale <pace> -f voice/lN.wav`.
    `python scripts/voice.py` trims + lays out the lines (0.45 s start, 0.24 s gaps, 2.6 s tail) and times every word
    (split at real pauses, syllable weights, snapped to energy dips) → `audio/voice.wav` + `src/layout.json`.
 3. **Picture**: plain three.js + postprocessing bundled with esbuild (copy the project; `src/lib/` = templates/bridge
