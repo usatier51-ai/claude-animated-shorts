@@ -71,6 +71,18 @@ The user said "remember this next time". Projects: `shorts3d/corkscrew_chimney/`
   (`src/park.ts` + the `Extra` walkers in `src/cast.ts`). Aim ground close-ups toward that background, flip the sun
   so faces stay lit (shot `flip`), and keep `cInf` around 5 so the background reads. Empty the park in storms and bend
   the trees. Rooftops get a garden too.
+- **Never ship plain boxes** (user: "Bad video … looks cheap/blocky"). A city must use `src/city.ts`'s `CityKit` from
+  `shorts3d/water_tank_tower/` (copy it), not one textured box per lot:
+  - painted facades in several styles: glass curtain wall with sky glint, punched masonry with sills/lintels/AC
+    units/balconies, ribbon windows; 6-8 warm, saturated palettes;
+  - each building = shopfront podium (striped awnings, signs) + 1-3 setback tiers with cornices;
+  - rooftop clutter: plant room, AC units, little wooden water tanks, antennas;
+  - streets with lane dashes, zebra crossings, tiled pavement, kerb trees (icosahedron detail 1, not 0), parked cars;
+  - hero buildings get fins, mechanical belts, a lobby canopy and a crown/mast;
+  - props get panel/rivet textures, ladders, pipes;
+  - rooms get patterned wallpaper, wainscot, a rug, a sideboard with books, plants;
+  - hills are smooth domes, not 7-sided cones.
+  Merge statics: one mesh per facade texture, plus one vertex-coloured `Solids` mesh.
 - **Picture must match the words**: when the narration describes a direction or state ("leans right … sloshes left"),
   hold that state for the whole phrase and change it only on the next phrase.
 - **Self-review before delivering**: make 1 fps contact sheets of the WHOLE render and check every shot for:

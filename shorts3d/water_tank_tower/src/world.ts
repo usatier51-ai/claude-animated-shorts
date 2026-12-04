@@ -8,6 +8,7 @@ import { twoTone, TONE, CHAR, untone } from "./lib/shade";
 import { NOINK } from "./lib/ink";
 import { glowTex } from "./paint";
 import { Park } from "./park";
+import { CityKit, PALS, facade, streetTex as streetTex2 } from "./city";
 import {
   R, EN, ROOM, TOWER_H, TOWER_W, TANK, T, SHOTS, hrand, seg, ease, back, clamp, lerp, deg, builtAt, columnsAt, bracesAt, tankLift,
   rivalLean, enLean, waterTilt, moodAt, stormy, roomTilt, type Mood,
@@ -97,6 +98,44 @@ const paintingTex = () => {
   return tex(c);
 };
 
+const louvreTex = (col: string) => {
+  const [c, g] = canvas(64, 64);
+  g.fillStyle = col; g.fillRect(0, 0, 64, 64);
+  for (let y = 4; y < 64; y += 8) { g.fillStyle = "rgba(0,0,0,0.35)"; g.fillRect(0, y, 64, 3); g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(0, y + 3, 64, 1); }
+  return tex(c, 8, 1);
+};
+const steelTex = () => {
+  const [c, g] = canvas(256, 128);
+  g.fillStyle = "#cfd5db"; g.fillRect(0, 0, 256, 128);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
+    const x = i * 64, y = j * 64;
+    const gr = g.createLinearGradient(x, y, x + 64, y + 64); gr.addColorStop(0, "#e2e7ec"); gr.addColorStop(1, "#bfc6ce");
+    g.fillStyle = gr; g.fillRect(x + 2, y + 2, 60, 60);
+    g.fillStyle = "#7e8893"; for (let k = 6; k < 62; k += 8) { g.fillRect(x + k, y + 4, 2, 2); g.fillRect(x + k, y + 58, 2, 2); g.fillRect(x + 4, y + k, 2, 2); g.fillRect(x + 58, y + k, 2, 2); }
+  }
+  g.fillStyle = "#8b95a0"; g.fillRect(0, 62, 256, 4);
+  return tex(c, 1, 1);
+};
+const damaskTex = (base: string, motif: string, stripe: string) => {
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = stripe; for (let x = 0; x < 256; x += 64) g.fillRect(x + 28, 0, 8, 256);
+  g.fillStyle = motif;
+  for (let y = 0; y < 256; y += 64) for (let x = 0; x < 256; x += 64) {
+    const cx = x + 32 + (y % 128 ? 32 : 0) - 32, cy = y + 32;
+    g.beginPath(); g.ellipse(cx, cy, 6, 12, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(cx - 9, cy + 4, 4, 7, 0.6, 0, 7); g.ellipse(cx + 9, cy + 4, 4, 7, -0.6, 0, 7); g.fill();
+    g.beginPath(); g.arc(cx, cy - 16, 3, 0, 7); g.fill();
+  }
+  return tex(c, 4, 2);
+};
+const rugTex = () => {
+  const [c, g] = canvas(256, 256);
+  const cols = ["#b8423a", "#f0d9a8", "#2f5f8a", "#e6b04a", "#b8423a", "#f0d9a8", "#3f7a52"];
+  cols.forEach((col, i) => { g.fillStyle = col; g.beginPath(); g.arc(128, 128, 128 - i * 17, 0, 7); g.fill(); });
+  g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 3; for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.cos(a) * 30, 128 + Math.sin(a) * 30); g.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.stroke(); }
+  return tex(c);
+};
 const lam = (o: THREE.MeshLambertMaterialParameters, lift = 1) => twoTone(new THREE.MeshLambertMaterial(o), lift);
 const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
 const cyl = (r0: number, r1: number, h: number, m: THREE.Material, x: number, y: number, z: number, seg = 32) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m); b.position.set(x, y, z); return b; };
@@ -133,11 +172,27 @@ class Tower {
   constructor(public pos: THREE.Vector3, frame: string, glass: string, seed: number, heavy: boolean) {
     const G = this.group, W = TOWER_W, H = TOWER_H;
     G.position.copy(pos);
-    const m = lam({ map: facadeTex(frame, glass, seed) });
+    const m = lam({ map: facade(heavy ? "glass" : "ribbon", frame, glass, seed, heavy ? "#8d939c" : "#b9b6ad") });
     const core = new THREE.Mesh(facadeBox(W, H, W), m); core.position.y = H / 2;
     const crown = box(W + 1.2, 1.4, W + 1.2, lam({ color: frame }), 0, H + 0.7, 0);
     const lobby = box(W + 0.6, 6, W + 0.6, lam({ color: "#3a4150" }), 0, 3, 0);
     this.body.add(core, crown, lobby);
+    // facade relief: vertical fins on every face, two mechanical belts with louvres, a lobby with glass doors
+    const fin = lam({ color: mixCol(frame, "#000000", heavy ? 0.25 : 0.12).getStyle() });
+    const belt = lam({ map: louvreTex(mixCol(frame, "#000000", 0.3).getStyle()) });
+    for (let k = -2; k <= 2; k++) {
+      const o = k * (W / 5);
+      this.body.add(box(0.7, H - 6, 0.7, fin, o, 6 + (H - 6) / 2, W / 2 + 0.3), box(0.7, H - 6, 0.7, fin, o, 6 + (H - 6) / 2, -W / 2 - 0.3));
+      this.body.add(box(0.7, H - 6, 0.7, fin, W / 2 + 0.3, 6 + (H - 6) / 2, o), box(0.7, H - 6, 0.7, fin, -W / 2 - 0.3, 6 + (H - 6) / 2, o));
+    }
+    for (const y of [H / 3, (2 * H) / 3]) { const b = new THREE.Mesh(new THREE.BoxGeometry(W + 1.4, 4, W + 1.4), belt); b.position.y = y; this.body.add(b); }
+    const door = lam({ color: "#2b4c5e" }), canopy = lam({ color: mixCol(frame, "#000000", 0.35).getStyle() });
+    this.body.add(box(10, 4.2, 0.3, door, 0, 2.1, W / 2 + 0.35), box(12, 0.5, 2.2, canopy, 0, 4.8, W / 2 + 1.2));
+    for (const x of [-3.3, 0, 3.3]) this.body.add(box(0.15, 4.2, 0.4, canopy, x, 2.1, W / 2 + 0.5));
+    if (heavy) { // the rival gets a crown + mast
+      this.body.add(box(W * 0.62, 7, W * 0.62, lam({ map: louvreTex("#59606b") }), 0, H + 1.4 + 3.5, 0), box(W * 0.66, 0.8, W * 0.66, canopy, 0, H + 1.4 + 7.2, 0));
+      this.body.add(cyl(0.4, 0.8, 26, lam({ color: "#d9dde0" }), 0, H + 1.4 + 7.6 + 13, 0, 10));
+    }
     // roof parapet (a low wall round the edge)
     const pm = lam({ color: frame });
     for (const s of [-1, 1]) { this.body.add(box(W, 1.3, 0.5, pm, 0, H + 1.4 + 0.65, s * (W / 2 - 0.25))); this.body.add(box(0.5, 1.3, W, pm, s * (W / 2 - 0.25), H + 1.4 + 0.65, 0)); }
@@ -185,7 +240,7 @@ class Tank {
   arrows: { sway: THREE.Mesh; water: THREE.Mesh };
   constructor() {
     const { w, h, d } = TANK, G = this.group;
-    const shell = lam({ color: "#d7dbe0" }), rib = lam({ color: "#9aa3ae" }), inner = lam({ color: "#7d8b99" });
+    const shell = lam({ map: steelTex() }), rib = lam({ color: "#9aa3ae" }), inner = lam({ color: "#7d8b99" });
     G.add(box(w + 0.6, 0.5, d + 0.6, shell, 0, 0.25, 0));                 // floor slab
     G.add(box(w + 0.6, h, 0.3, shell, 0, h / 2 + 0.5, -d / 2 - 0.15));     // back wall
     for (const s of [-1, 1]) G.add(box(0.3, h, d + 0.6, shell, s * (w / 2 + 0.15), h / 2 + 0.5, 0));
@@ -199,6 +254,11 @@ class Tank {
     // a lid rim and a little access ladder
     G.add(box(w + 0.9, 0.35, 0.5, rib, 0, h + 0.5, -d / 2 - 0.1));
     for (const s of [-1, 1]) G.add(box(0.5, 0.35, d + 0.9, rib, s * (w / 2 + 0.2), h + 0.5, 0));
+    // an access ladder on the right side and the outlet pipe down to the roof
+    const lad = lam({ color: "#e0a526" }), pipe = lam({ color: "#4f6b85" });
+    for (const dz of [-0.45, 0.45]) G.add(box(0.12, h + 1.6, 0.12, lad, w / 2 + 0.55, (h + 1.6) / 2, 2 + dz));
+    for (let y = 0.6; y < h + 1.4; y += 0.6) G.add(box(0.1, 0.08, 0.9, lad, w / 2 + 0.55, y, 2));
+    G.add(cyl(0.35, 0.35, 3.5, pipe, -w / 2 + 1.5, -1.2, d / 2 + 0.7, 12), box(0.9, 0.9, 1.4, pipe, -w / 2 + 1.5, 0.6, d / 2 + 0.45));
     // water: a front face and a top surface whose heights are updated per frame
     const n = 40;
     const wf = new THREE.Mesh(new THREE.PlaneGeometry(w, 1, n, 1), lam({ color: "#2f86d6", side: THREE.DoubleSide }));
@@ -259,7 +319,7 @@ class Room {
   content = new THREE.Group();
   chand = new THREE.Group();
   walls: THREE.MeshLambertMaterial[] = [];
-  paper = { rival: wallpaperTex("#9fb4c8", "rgba(255,255,255,0.35)"), pool: wallpaperTex("#e9cf9e", "rgba(255,255,255,0.4)") };
+  paper = { rival: damaskTex("#8fb0cc", "rgba(255,255,255,0.4)", "rgba(255,255,255,0.12)"), pool: damaskTex("#e8c98c", "rgba(255,250,235,0.45)", "rgba(180,120,50,0.12)") };
   view: { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture };
   tea: { mesh: THREE.Mesh; cv: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture }[] = [];
   frame: THREE.Group;
@@ -328,6 +388,22 @@ class Room {
       for (let j = 0; j < 2; j++) { const drop = new THREE.Mesh(new THREE.OctahedronGeometry(0.03), lam({ color: "#dff2ff" })); drop.position.set(x * (1 + 0.15 * j), -0.9 - 0.06 * j, zz * (1 + 0.15 * j)); this.chand.add(drop); }
     }
     C.add(this.chand);
+    // wainscot panelling + chair rail along the back wall, a round rug, a sideboard with books and a vase, a plant
+    const pan = lam({ color: "#f1ece2" }), panD = lam({ color: "#ddd5c6" });
+    C.add(box(Wb, 0.85, 0.03, pan, 0, 0.425, z + 0.02), box(Wb, 0.06, 0.07, pan, 0, 0.86, z + 0.04));
+    for (let x = -4.2; x < 4.3; x += 0.75) C.add(box(0.55, 0.55, 0.02, panD, x, 0.45, z + 0.045));
+    for (const sx of [-1, 1]) { const wpan = box(0.03, 0.85, 6, pan, sx * Wb / 2 * 0.62 - sx * 0.02, 0.425, 0.5); C.add(wpan); }
+    const rug = new THREE.Mesh(new THREE.CircleGeometry(1.35, 48), lam({ map: rugTex() })); rug.rotation.x = -Math.PI / 2; rug.position.set(0.2, 0.01, 0.1); C.add(rug);
+    const sb = lam({ color: "#6b3f22" }), sbL = lam({ color: "#8a5530" });
+    C.add(box(1.3, 0.75, 0.42, sb, -2.1, 0.45, z + 0.25), box(1.36, 0.05, 0.46, sbL, -2.1, 0.85, z + 0.25));
+    for (const x of [-2.42, -1.78]) C.add(box(0.55, 0.5, 0.02, sbL, x, 0.45, z + 0.47));
+    const bookCols = ["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#8e44ad", "#e67e22"];
+    bookCols.forEach((bc, i) => C.add(box(0.06, 0.22 + (i % 3) * 0.03, 0.18, lam({ color: bc }), -1.65 + i * 0.07, 0.99 + (i % 3) * 0.015, z + 0.25)));
+    C.add(cyl(0.07, 0.1, 0.28, lam({ color: "#2f8f9d" }), -2.5, 1.01, z + 0.25, 16));
+    for (let k = 0; k < 5; k++) C.add(cyl(0.004, 0.004, 0.3, lam({ color: "#3f7a32" }), -2.5 + (k - 2) * 0.03, 1.25, z + 0.25, 4), new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 0), lam({ color: ["#ff6f61", "#ffd23f", "#ffffff"][k % 3] })).translateX(-2.5 + (k - 2) * 0.04).translateY(1.42).translateZ(z + 0.25));
+    const potM = lam({ color: "#c4673e" }), leaf = lam({ color: "#3f8a45" }), leaf2 = lam({ color: "#62ad45" });
+    C.add(cyl(0.2, 0.15, 0.4, potM, 2.45, 0.2, -1.9, 16));
+    for (let k = 0; k < 7; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), k % 2 ? leaf : leaf2); b.scale.set(1, 1.4, 0.6); b.position.set(2.45 + Math.cos(k * 0.9) * 0.18, 0.75 + (k % 3) * 0.22, -1.9 + Math.sin(k * 0.9) * 0.12); b.rotation.z = Math.cos(k) * 0.5; C.add(b); }
   }
   update(t: number, which: "rival" | "pool", m: Mood) {
     const tilt = roomTilt(t, which);
@@ -395,7 +471,7 @@ export class World {
     this.sky.layers.set(NOINK); this.sky.renderOrder = -10; this.sky.frustumCulled = false;
     Rt.add(this.sky);
     // ground (streets tile every 40 m), the harbour and the promenade
-    const st = streetTex(); st.repeat.set(160, 80); st.offset.set(0.5, 0.5);
+    const st = streetTex2(); st.repeat.set(160, 80); st.offset.set(0.5, 0.5);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(6400, 3200), lam({ map: st }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 1300); Rt.add(ground);
     const plaza = new THREE.Mesh(new THREE.PlaneGeometry(250, 150), lam({ color: "#d8d2c3" }));
@@ -406,42 +482,57 @@ export class World {
     this.sea = new THREE.Mesh(new THREE.PlaneGeometry(6400, 3000), lam({ map: seaTex() }));
     this.sea.rotation.x = -Math.PI / 2; this.sea.position.set(0, -1.2, -1800); Rt.add(this.sea);
     // mountains behind the city
-    const mtn = lam({ color: "#4f7a54" });
-    for (let i = 0; i < 9; i++) { const h = 280 + hrand(i, 1) * 360; const c = new THREE.Mesh(new THREE.ConeGeometry(420 + hrand(i, 2) * 300, h, 7), mtn); c.position.set(-2000 + i * 500 + hrand(i, 3) * 200, h / 2 - 5, 2100 + hrand(i, 4) * 500); c.rotation.y = hrand(i, 5); Rt.add(c); }
-    // ---- the skyline: merged static blocks + a few swaying landmark towers ----
-    const pal = [facadeTex("#d9d4c7", "#5c7f9c", 11), facadeTex("#9aa6b4", "#36506f", 12), facadeTex("#efe7d6", "#6d8fa8", 13), facadeTex("#c97a5a", "#3d5874", 14)];
-    const geos: THREE.BufferGeometry[][] = pal.map(() => []);
+    const mtnA = lam({ color: "#5f9a5c" }), mtnB = lam({ color: "#7aa889" });
+    for (let i = 0; i < 14; i++) { const h = 260 + hrand(i, 1) * 380, rr = 380 + hrand(i, 2) * 320; const c = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), i % 2 ? mtnA : mtnB); c.scale.set(rr, h, rr * 0.8); c.position.set(-2400 + i * 360 + hrand(i, 3) * 200, -5, 2000 + hrand(i, 4) * 700 + (i % 2) * 200); Rt.add(c); }
+    // ---- the skyline: detailed merged buildings, parked cars, street trees + a few swaying landmark towers ----
+    const kit = new CityKit();
     const camKeys = SHOTS.filter((s) => !s.room).flatMap((s) => s.keys.map((k) => k.pos));
     const ghostLots: [number, number][] = [];
+    const nearCam = (x: number, z: number, r: number) => camKeys.some((p) => Math.hypot(p[0] - x, p[2] - z) < r && p[1] < 12);
+    void nearCam;
     for (let i = -16; i <= 16; i++) for (let j = -6; j <= 24; j++) {
       const x = i * 40, z = j * 40;
-      if (Math.abs(x) <= 140 && z >= -100 && z <= 200) continue;  // the plaza with the two plots
-      if (i === 0 && z > 0) continue;                              // the main avenue
       const n = i * 101 + j * 7;
+      const near = Math.abs(x) < 520 && z < 900;
+      // street furniture round the block: kerb trees and parked cars (near the middle of town only)
+      if (near && j > -6) {
+        for (const [sx, sz, ry] of [[1, 0, Math.PI / 2], [-1, 0, Math.PI / 2], [0, 1, 0], [0, -1, 0]] as [number, number, number][]) {
+          for (let q = 0; q < 3; q++) {
+            const along = -11 + q * 11 + (hrand(n + q, sx * 3 + sz) - 0.5) * 3;
+            const tx = x + (sx ? sx * 16.9 : along), tz = z + (sz ? sz * 16.9 : along);
+            if (Math.abs(tx) <= 140 && tz >= -100 && tz <= 200) continue;
+            if (!nearCam(tx, tz, 9) && hrand(n + q, 11 + sx + 2 * sz) < 0.75) kit.tree(tx, tz, n * 13 + q);
+            const cx = x + (sx ? sx * 18.2 : along + 4.5), cz = z + (sz ? sz * 18.2 : along + 4.5);
+            if (!nearCam(cx, cz, 8) && hrand(n + q, 21 + sx + 2 * sz) < 0.4 && !(Math.abs(cx) <= 140 && cz >= -100 && cz <= 200)) kit.car(cx, cz, ry + (hrand(n, q) < 0.5 ? 0 : Math.PI), n * 17 + q);
+          }
+        }
+      }
+      if (Math.abs(x) <= 140 && z >= -100 && z <= 200) continue;  // the plaza with the two plots
+      if (i === 0 && z > 0) {                                      // the main avenue: a boulevard of trees
+        for (let q = -2; q <= 2; q++) for (const sx of [-7.5, 7.5]) if (!nearCam(sx, z + q * 8, 60)) kit.tree(sx, z + q * 8, n * 5 + q + (sx > 0 ? 50 : 0));
+        continue;
+      }
       if (hrand(n, 9) < 0.1) { if (Math.abs(x) < 420 && z > 40 && z < 720) ghostLots.push([x, z]); continue; }
       const down = Math.exp(-((x / 420) ** 2 + ((z - 420) / 380) ** 2));
       let h = 12 + (24 + 170 * down) * hrand(n, 1) ** 1.6;
       for (const p of camKeys) if (Math.hypot(p[0] - x, p[2] - z) < 55) h = Math.min(h, p[1] - 25);
       if (j <= -5) h = Math.min(h, 20);
       if (h < 8) continue;
-      const w = 18 + hrand(n, 2) * 12, d = 18 + hrand(n, 3) * 12;
-      const g = facadeBox(w, h, d); g.translate(x + (hrand(n, 4) - 0.5) * 4, h / 2, z + (hrand(n, 5) - 0.5) * 4);
-      geos[Math.floor(hrand(n, 6) * pal.length)].push(g);
-      if (h > 90 && hrand(n, 7) < 0.5) { const s = facadeBox(w * 0.6, 14, d * 0.6); s.translate(x, h + 7, z); geos[Math.floor(hrand(n, 6) * pal.length)].push(s); }
+      const w = 18 + hrand(n, 2) * 8, d = 18 + hrand(n, 3) * 8;
+      kit.building(x + (hrand(n, 4) - 0.5) * 3, z + (hrand(n, 5) - 0.5) * 3, w, d, h, Math.floor(hrand(n, 6) * PALS.length), n, { clutter: near || h > 60 });
     }
     ghostLots.sort((a, b) => hrand(a[0], a[1]) - hrand(b[0], b[1])); ghostLots.length = Math.min(20, ghostLots.length);
-    pal.forEach((tx, k) => { if (geos[k].length) Rt.add(new THREE.Mesh(mergeGeometries(geos[k]), lam({ map: tx }))); });
-    // landmark towers: tall, slim, each hiding a tank (revealed in x-ray at the end)
+    // landmark towers: tall, slim, set back in tiers, each hiding a tank (revealed in x-ray at the end)
     const xrayM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 0.85, 1.4), transparent: true, opacity: 0.9, depthTest: false, fog: false });
-    for (const [x, z, h, k] of [[-160, 340, 300, 1], [160, 520, 280, 2], [-80, 700, 330, 0], [120, 280, 260, 3], [-240, 600, 250, 2]]) {
+    const lms = [[-160, 340, 300, 5], [160, 520, 280, 0], [-80, 700, 330, 3], [120, 280, 260, 7], [-240, 600, 250, 1]];
+    for (const m of kit.meshes()) Rt.add(m);
+    for (const [x, z, h, k] of lms) {
       const g = new THREE.Group(); g.position.set(x, 0, z);
-      const b = new THREE.Mesh(facadeBox(30, h, 30), lam({ map: pal[k] })); b.position.y = h / 2; g.add(b);
-      g.add(box(18, 10, 18, lam({ color: "#59606b" }), 0, h + 5, 0));
-      g.add(box(1.2, 30, 1.2, lam({ color: "#d9dde0" }), 0, h + 25, 0));
-      const xr = new THREE.Mesh(new THREE.BoxGeometry(32, 14, 32), xrayM); xr.position.y = h - 4; xr.layers.set(NOINK); xr.renderOrder = 9; g.add(xr);
+      const lk = new CityKit(); lk.building(0, 0, 32, 32, h, k, x * 3 + z, { spire: true }); for (const m of lk.meshes()) g.add(m);
+      const xr = new THREE.Mesh(new THREE.BoxGeometry(22, 12, 22), xrayM); xr.position.y = h - 8; xr.layers.set(NOINK); xr.renderOrder = 9; g.add(xr);
       this.landmarks.push({ g, ph: hrand(x, z) * 6, xray: xr }); Rt.add(g);
       const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(120,220,255,1)"), color: new THREE.Color(0.6, 1.3, 1.8), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-      gl.position.y = h - 4; gl.layers.set(NOINK); gl.renderOrder = 10; g.add(gl); this.glows.push(gl);
+      gl.position.y = h - 8; gl.layers.set(NOINK); gl.renderOrder = 10; g.add(gl); this.glows.push(gl);
     }
     this.enXray = new THREE.Mesh(new THREE.BoxGeometry(TANK.w + 1, TANK.h + 1, TANK.d + 1), xrayM); this.enXray.position.y = TANK.h / 2 + 0.5; this.enXray.layers.set(NOINK); this.enXray.renderOrder = 9;
     // twenty golden ghost towers (the prize)
@@ -497,7 +588,7 @@ export class World {
     for (let i = 0; i < 260; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), rm); m.layers.set(NOINK); m.renderOrder = 5; this.rain.push(m); Rt.add(m); }
     // aviation lamp on the rival's roof
     this.lamp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,80,60,1)"), color: new THREE.Color(4, 1, 0.8), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    this.lamp.layers.set(NOINK); this.lamp.position.set(0, TOWER_H + 3, 0); this.lamp.scale.setScalar(8); this.rival.body.add(this.lamp);
+    this.lamp.layers.set(NOINK); this.lamp.position.set(0, TOWER_H + 36, 0); this.lamp.scale.setScalar(8); this.rival.body.add(this.lamp);
   }
 
   update(t: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, room?: "rival" | "pool", flip = false) {
