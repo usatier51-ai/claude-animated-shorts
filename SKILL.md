@@ -56,6 +56,36 @@ Do it end to end without asking once the topic/script is clear, EXCEPT the voice
    I=-14 TP=-1.5 → measure (-14 LUFS) → contact sheet of the final frames.
 8. **Deliver**: SendUserFile the mp4, commit + push source and the mp4 (frames/logs/wav gitignored).
 
+### Lessons from the ElevenLabs shorts (corkscrew chimney, water tank tower), 2026-12-04 — apply every time
+The user said "remember this next time". Projects: `shorts3d/corkscrew_chimney/`, `shorts3d/water_tank_tower/`.
+- **User-supplied scripts** (with VISUAL notes): narrate the text verbatim (ask before changing any word, even an apparent
+  slip); show every VISUAL note.
+- **ElevenLabs voice** (when the user picks one): `creative_create_flow`, then `creative_generate_speech`
+  (`eleven_multilingual_v2`, `generations_count` 1, never retry), poll `creative_get_flow_run_status`, then
+  `creative_transcribe_audio` with `connect_from` the speech node (`eleven_scribe_v1`, free) → save the word times as
+  `voice/words.json`. Downloading the mp3 from here is blocked: give the user the flow link and ask them to upload the
+  mp3 (`voice/brian.mp3`). Build and time the picture from words.json while waiting. `story.ts` `P("phrase")` = film time.
+- **Living backgrounds**: a character shot must never sit in front of a bare wall or plain buildings. Put nature and
+  people doing their daily routine behind them: park with trees and palms, lawns, flower beds, benches, fountain, a food
+  cart; a jogger, a dog walker, a parent with a child, someone on a bench (ice cream, reading), a vendor, pigeons
+  (`src/park.ts` + the `Extra` walkers in `src/cast.ts`). Aim ground close-ups toward that background, flip the sun
+  so faces stay lit (shot `flip`), and keep `cInf` around 5 so the background reads. Empty the park in storms and bend
+  the trees. Rooftops get a garden too.
+- **Picture must match the words**: when the narration describes a direction or state ("leans right … sloshes left"),
+  hold that state for the whole phrase and change it only on the next phrase.
+- **Self-review before delivering**: make 1 fps contact sheets of the WHOLE render and check every shot for:
+  - characters cut off or hidden;
+  - the camera inside a building or wall;
+  - empty backgrounds;
+  - payoff visuals too small;
+  - picture/narration mismatches.
+  Fix them first, then report anything left to the user.
+- **Camera paths**: a hold key next to a far key makes the Catmull-Rom spline overshoot (the camera dives into a
+  wall); `cameraAt` falls back to linear when a segment is short next to a long one. The 9:16 frame is narrow
+  (~20° wide): two people 2 m apart need ~6 m of distance; a 14 m object needs ~45 m.
+- **Mix**: measure voice vs bed RMS per section; keep the bed 10+ dB under the voice (storm wind and rain get loud).
+- **Size**: export at crf 22 so the mp4 stays under GitHub's 100 MB.
+
 ## Pipeline (Remotion, local machine)
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
    - Write the facts with their source at the top of `SCRIPT.md`.
