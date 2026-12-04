@@ -1,0 +1,536 @@
+{
+"source": "ElevenLabs eleven_multilingual_v2, voice Brian (premade), flow 9mDBsoQOvw0vVlJw80Wt",
+"duration": 44.63,
+"words": [
+{
+"w": "Did",
+"start": 0,
+"end": 0.209
+},
+{
+"w": "you",
+"start": 0.255,
+"end": 0.325
+},
+{
+"w": "know",
+"start": 0.372,
+"end": 0.534
+},
+{
+"w": "one",
+"start": 0.627,
+"end": 0.824
+},
+{
+"w": "guy",
+"start": 0.871,
+"end": 1.068
+},
+{
+"w": "cleaned",
+"start": 1.161,
+"end": 1.544
+},
+{
+"w": "an",
+"start": 1.591,
+"end": 1.66
+},
+{
+"w": "entire",
+"start": 1.718,
+"end": 2.171
+},
+{
+"w": "river\u2026",
+"start": 2.229,
+"end": 2.752
+},
+{
+"w": "with",
+"start": 3.077,
+"end": 3.239
+},
+{
+"w": "his",
+"start": 3.274,
+"end": 3.367
+},
+{
+"w": "bare",
+"start": 3.425,
+"end": 3.646
+},
+{
+"w": "hands?",
+"start": 3.692,
+"end": 4.238
+},
+{
+"w": "Meet",
+"start": 4.679,
+"end": 4.923
+},
+{
+"w": "Surendra",
+"start": 4.969,
+"end": 5.48
+},
+{
+"w": "Singh",
+"start": 5.561,
+"end": 5.84
+},
+{
+"w": "Choudhary,",
+"start": 5.898,
+"end": 6.594
+},
+{
+"w": "better",
+"start": 7.036,
+"end": 7.303
+},
+{
+"w": "known",
+"start": 7.349,
+"end": 7.546
+},
+{
+"w": "as",
+"start": 7.581,
+"end": 7.663
+},
+{
+"w": "Bittu",
+"start": 7.732,
+"end": 8.022
+},
+{
+"w": "Tabahi.",
+"start": 8.081,
+"end": 8.696
+},
+{
+"w": "He's",
+"start": 9.207,
+"end": 9.392
+},
+{
+"w": "21,",
+"start": 9.427,
+"end": 10.147
+},
+{
+"w": "and",
+"start": 10.53,
+"end": 10.681
+},
+{
+"w": "he's",
+"start": 10.728,
+"end": 10.855
+},
+{
+"w": "from",
+"start": 10.89,
+"end": 11.029
+},
+{
+"w": "Biaora",
+"start": 11.088,
+"end": 11.68
+},
+{
+"w": "in",
+"start": 11.796,
+"end": 11.958
+},
+{
+"w": "Madhya",
+"start": 12.028,
+"end": 12.33
+},
+{
+"w": "Pradesh.",
+"start": 12.388,
+"end": 13.038
+},
+{
+"w": "His",
+"start": 13.735,
+"end": 13.932
+},
+{
+"w": "river,",
+"start": 14.025,
+"end": 14.373
+},
+{
+"w": "the",
+"start": 14.396,
+"end": 14.466
+},
+{
+"w": "Ajnar,",
+"start": 14.536,
+"end": 15.128
+},
+{
+"w": "was",
+"start": 15.151,
+"end": 15.267
+},
+{
+"w": "buried",
+"start": 15.337,
+"end": 15.615
+},
+{
+"w": "in",
+"start": 15.65,
+"end": 15.708
+},
+{
+"w": "trash.",
+"start": 15.743,
+"end": 16.335
+},
+{
+"w": "So",
+"start": 16.718,
+"end": 16.88
+},
+{
+"w": "in",
+"start": 16.95,
+"end": 16.997
+},
+{
+"w": "January",
+"start": 17.078,
+"end": 17.67
+},
+{
+"w": "2026,",
+"start": 17.728,
+"end": 18.761
+},
+{
+"w": "with",
+"start": 18.877,
+"end": 19.063
+},
+{
+"w": "basic",
+"start": 19.121,
+"end": 19.458
+},
+{
+"w": "tools",
+"start": 19.516,
+"end": 19.864
+},
+{
+"w": "and",
+"start": 19.899,
+"end": 19.969
+},
+{
+"w": "his",
+"start": 20.015,
+"end": 20.108
+},
+{
+"w": "own",
+"start": 20.154,
+"end": 20.294
+},
+{
+"w": "money,",
+"start": 20.34,
+"end": 20.839
+},
+{
+"w": "he",
+"start": 21.118,
+"end": 21.199
+},
+{
+"w": "started",
+"start": 21.257,
+"end": 21.571
+},
+{
+"w": "cleaning",
+"start": 21.617,
+"end": 21.919
+},
+{
+"w": "it",
+"start": 21.954,
+"end": 22
+},
+{
+"w": "himself.",
+"start": 22.035,
+"end": 22.651
+},
+{
+"w": "Day",
+"start": 23.161,
+"end": 23.51
+},
+{
+"w": "after",
+"start": 23.579,
+"end": 23.835
+},
+{
+"w": "day.",
+"start": 23.893,
+"end": 24.23
+},
+{
+"w": "He",
+"start": 24.264,
+"end": 24.334
+},
+{
+"w": "filmed",
+"start": 24.415,
+"end": 24.682
+},
+{
+"w": "everything.",
+"start": 24.74,
+"end": 25.379
+},
+{
+"w": "Millions",
+"start": 25.983,
+"end": 26.435
+},
+{
+"w": "noticed,",
+"start": 26.505,
+"end": 26.97
+},
+{
+"w": "including",
+"start": 27.248,
+"end": 27.701
+},
+{
+"w": "Anand",
+"start": 27.782,
+"end": 28.107
+},
+{
+"w": "Mahindra!",
+"start": 28.154,
+"end": 28.85
+},
+{
+"w": "And",
+"start": 29.233,
+"end": 29.396
+},
+{
+"w": "then?",
+"start": 29.454,
+"end": 29.907
+},
+{
+"w": "An",
+"start": 30.116,
+"end": 30.255
+},
+{
+"w": "invitation",
+"start": 30.325,
+"end": 30.952
+},
+{
+"w": "from",
+"start": 30.998,
+"end": 31.114
+},
+{
+"w": "the",
+"start": 31.149,
+"end": 31.219
+},
+{
+"w": "Russian",
+"start": 31.254,
+"end": 31.521
+},
+{
+"w": "government.",
+"start": 31.568,
+"end": 32.044
+},
+{
+"w": "Destination:",
+"start": 32.322,
+"end": 33.239
+},
+{
+"w": "Moscow!",
+"start": 33.414,
+"end": 34.191
+},
+{
+"w": "Now",
+"start": 34.795,
+"end": 34.981
+},
+{
+"w": "he's",
+"start": 35.039,
+"end": 35.236
+},
+{
+"w": "at",
+"start": 35.294,
+"end": 35.387
+},
+{
+"w": "an",
+"start": 35.434,
+"end": 35.492
+},
+{
+"w": "international",
+"start": 35.585,
+"end": 36.223
+},
+{
+"w": "forum",
+"start": 36.281,
+"end": 36.525
+},
+{
+"w": "with",
+"start": 36.56,
+"end": 36.688
+},
+{
+"w": "people",
+"start": 36.722,
+"end": 36.978
+},
+{
+"w": "from",
+"start": 37.013,
+"end": 37.14
+},
+{
+"w": "48",
+"start": 37.222,
+"end": 37.64
+},
+{
+"w": "countries\u2026",
+"start": 37.674,
+"end": 38.266
+},
+{
+"w": "all",
+"start": 38.777,
+"end": 38.986
+},
+{
+"w": "because",
+"start": 39.056,
+"end": 39.486
+},
+{
+"w": "he",
+"start": 39.532,
+"end": 39.613
+},
+{
+"w": "picked",
+"start": 39.695,
+"end": 39.927
+},
+{
+"w": "up",
+"start": 39.95,
+"end": 40.031
+},
+{
+"w": "the",
+"start": 40.078,
+"end": 40.147
+},
+{
+"w": "first",
+"start": 40.194,
+"end": 40.403
+},
+{
+"w": "bottle.",
+"start": 40.449,
+"end": 40.855
+},
+{
+"w": "Would",
+"start": 41.297,
+"end": 41.506
+},
+{
+"w": "YOU",
+"start": 41.552,
+"end": 41.645
+},
+{
+"w": "have",
+"start": 41.726,
+"end": 41.854
+},
+{
+"w": "done",
+"start": 41.889,
+"end": 42.051
+},
+{
+"w": "it?",
+"start": 42.098,
+"end": 42.33
+},
+{
+"w": "Comment",
+"start": 42.574,
+"end": 42.957
+},
+{
+"w": "below,",
+"start": 43.003,
+"end": 43.491
+},
+{
+"w": "and",
+"start": 43.572,
+"end": 43.712
+},
+{
+"w": "follow",
+"start": 43.781,
+"end": 44.06
+},
+{
+"w": "for",
+"start": 44.106,
+"end": 44.211
+},
+{
+"w": "more!",
+"start": 44.246,
+"end": 44.629
+}
+]
+}

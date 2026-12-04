@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/frames/
+out/*.log
+out/*.wav
+out/test
+out/dbg
