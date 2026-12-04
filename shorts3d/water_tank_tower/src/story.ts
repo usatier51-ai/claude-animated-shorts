@@ -152,7 +152,7 @@ export const SHOTS: Shot[] = [
   // 20 the weight is what saved it: the engineer by her tank in the clearing sky
   sh(T.weight - 0.1, T.why - 0.1, [[T.weight - 0.1, [Ex + 3.6, H + 3.2, 15.4], [Ex + 3.2, H + 2.8, 11], 8], [T.saved, [Ex + 4, H + 5.5, 18.5], [Ex + 2.8, H + 3.2, 10], 6], [T.why - 0.1, [Ex + 12, H + 12, 44], [Ex + 1, H + 3, 2], 2]]),
   // 21 why the tallest towers hide a tank of water on top
-  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [Ex + 18, H + 16, 60], [Ex, H, 0]], [T.hide, [330, 430, 830], [10, 170, 300]], [DUR, [340, 440, 860], [10, 170, 300]]]),
+  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [Ex + 18, H + 16, 60], [Ex, H, 0]], [T.tallest, [Ex + 110, H + 170, 380], [0, 250, 330]], [T.hide, [330, 430, 830], [10, 170, 300]], [DUR, [340, 440, 860], [10, 170, 300]]]),
 ];
 
 export const KICKS: [number, number][] = [[T.thicker, 0.5], [T.more, 0.35], [T.roof + 0.85, 0.8], [T.youre, 0.5], [T.arrives - 0.1, 0.6]];
