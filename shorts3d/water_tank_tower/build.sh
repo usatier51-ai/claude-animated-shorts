@@ -14,6 +14,6 @@ node render.mjs video out/frames $B 2486 1440 > out/r2.log 2>&1 &
 wait
 python3 scripts/audio.py out/mix.wav
 ffmpeg -y -loglevel error -framerate 30 -i out/frames/f%05d.jpg -i out/mix.wav \
-  -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart \
+  -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart \
   -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -shortest out/water_tank_tower.mp4
 echo "out/water_tank_tower.mp4"
