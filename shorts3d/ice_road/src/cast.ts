@@ -107,7 +107,7 @@ export class Cast {
         return { pos: at(RL + 2.0, -29.4), expr: t < T.faster + 0.25 ? "grin" : "laugh", facing: -1, prop: ["slap", k], mirror: true, look: -0.5 };
       }
       if (inT(t, T.laughs - 0.1, T.cant - 0.1)) return { pos: V(-1.15, 3), expr: t < T.summer + 0.3 ? "laugh" : "grin", facing: 1, wave: 0.3 + 0.25 * Math.abs(Math.sin(t * 6)), tilt: 3 * Math.sin(t * 9), look: 0.6 };
-      if (inT(t, T.lane - 0.1, T.slowTrucks - 0.1)) return { pos: at(RL - 2.2, -1.6), expr: "pained", facing: 0, headTilt: -6 };
+      if (inT(t, T.lane - 0.1, T.slowTrucks - 0.1)) return { pos: at(RL - 0.6, 3.4), expr: "pained", facing: 0, headTilt: -6 };
       return null;
     });
     const old = new Person(OLD, 23, (t) => {

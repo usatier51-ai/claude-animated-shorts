@@ -131,7 +131,7 @@ export function trucksAt(t: number): TruckState[] {
   } else if (inT(t, T.slowTrucks - 0.1, T.tortoise - 0.1)) {
     conv(6, 700 - 25 * KMH * T.slowTrucks, 70, night);
   } else if (t >= T.why - 0.1) {
-    conv(3, 16 - 25 * KMH * (T.why + 0.6), 55);
+    conv(5, 236 - 25 * KMH * (T.why + 0.6), 55);
   }
   return out;
 }
@@ -233,7 +233,7 @@ export const SHOTS: Shot[] = [
   // 14 the rival laughs: "at that pace you'll finish in summer" (on the ice at the lane heads)
   sh(T.laughs - 0.1, T.cant - 0.1, [[T.laughs - 0.1, [0.3, 2.0, 15], [0, 1.7, 3]], [T.summer, [0.1, 1.9, 13], [0, 1.65, 3]], [T.cant - 0.1, [0, 1.9, 12.6], [0, 1.65, 3]]]),
   // 15 but here's what the rival can't see: dive down to the ice
-  sh(T.cant - 0.1, T.floats - 0.1, [[T.cant - 0.1, [SL - 14, 14, 190], [SL, 0, 214]], [T.floats - 0.1, [SL - 2, 1.0, 206], [SL, -3, 214]]]),
+  sh(T.cant - 0.1, T.floats - 0.1, [[T.cant - 0.1, [SL - 12, 12, 158], [SL, 1, 196]], [T.floats - 0.1, [SL - 4.5, 1.0, 203], [SL - 1.5, -3, 216]]]),
   // 16-20 the cutaway: ice floats; a truck pushes a wave; slow = left behind; critical = rides its own wave
   sh(T.floats - 0.1, T.every - 0.1, [[T.floats - 0.1, cx(-30, 2, 50), cx(-30, -4, 0)], [T.every - 0.1, cx(-34, 1.5, 46), cx(-34, -4, 0)]], { set: "cut" }),
   // (track "cut": key x is an offset from the cutaway truck)
@@ -259,7 +259,7 @@ export const SHOTS: Shot[] = [
   // 28 the tortoise won the race: sunrise, the old driver, the winning board
   sh(T.tortoise - 0.1, T.why - 0.1, [[T.tortoise - 0.1, [0.4, 2.4, BZ + 21], [-0.2, 3.4, BZ]], [T.why - 0.1, [0.2, 2.5, BZ + 19.5], [-0.2, 3.5, BZ]]]),
   // 29 that's why ice roads have speed limits that seem way too low: the sign, a truck passing, crane up
-  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [SIGN25.x - 4, 1.6, SIGN25.z + 9], [SIGN25.x, 2.4, SIGN25.z]], [T.limits, [SIGN25.x - 6, 3.0, SIGN25.z + 13], [SIGN25.x - 2, 2.6, SIGN25.z]], [DUR, [SL - 26, 40, SIGN25.z - 24], [SL - 4, 0, 170]]]),
+  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [SIGN25.x - 4, 1.6, SIGN25.z + 9], [SIGN25.x, 2.4, SIGN25.z]], [T.limits, [SIGN25.x - 6, 3.0, SIGN25.z + 13], [SIGN25.x - 2, 2.6, SIGN25.z]], [T.limits + 1.6, [SL - 12, 14, SIGN25.z + 4], [SL - 3, 1.5, 90]], [DUR, [SL - 24, 38, SIGN25.z - 18], [SL - 4, 0, 190]]]),
 ];
 
 export const KICKS: [number, number][] = [[T.faster + 0.25, 0.7], [T.splits, 0.9], [T.through + 0.1, 1.0], [T.lane, 0.4]];
