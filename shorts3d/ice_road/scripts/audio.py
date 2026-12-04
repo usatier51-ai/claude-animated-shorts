@@ -90,9 +90,9 @@ def ambience():
     wind = bandnoise(N / SR, 70, 1100)
     hiss = bandnoise(N / SR, 3000, 9000)
     gust = 0.55 + 0.45 * np.sin(2 * np.pi * 0.13 * ts) * np.sin(2 * np.pi * 0.047 * ts + 1.3)
-    storm = curve([(0, 0.6), (T["week"] - 0.2, 0.6), (T["week"] + 0.5, 1.2), (T["slowTrucks"] - 0.2, 1.2), (T["slowTrucks"] + 0.6, 0.7), (DUR, 0.5)])
+    storm = curve([(0, 0.6), (T["week"] - 0.2, 0.6), (T["week"] + 0.5, 0.85), (T["slowTrucks"] - 0.2, 0.85), (T["slowTrucks"] + 0.6, 0.7), (DUR, 0.5)])
     air = (wind * 0.5 * gust + hiss * 0.05) * storm
-    hum = lowpass(bandnoise(N / SR, 20, 300), 120) * 1.6 + sine(N / SR, 55) * 0.05
+    hum = lowpass(bandnoise(N / SR, 20, 300), 120) * 0.18 + sine(N / SR, 55) * 0.008
     u = mask(under)
     return air * (1 - 0.85 * u) + hum * u
 
@@ -114,14 +114,14 @@ def music():
         if i % 8 == 0:
             tr.add(t, sine(beat * 8, midi(ch[0] - 12)) * env(beat * 8, 0.3, beat * 8, 2.5), 0.08 if st else 0.05)
         if st and not quiet and i % 2 == 0:   # a heartbeat pulse in week three
-            tr.add(t, lowpass(bandnoise(0.12, 30, 200), 120) * env(0.12, 0.002, 0.08), 0.35)
+            tr.add(t, lowpass(bandnoise(0.12, 30, 200), 120) * env(0.12, 0.002, 0.08), 0.14)
         t += beat / 2
         i += 1
     for k, m in enumerate([62, 69, 74, 78, 81]):          # the tortoise won: a rising bell chord
         tr.add(T["tortoise"] + k * 0.18, bell(midi(m), 2.6), 0.08)
     for k, m in enumerate([74, 78, 81, 86]):
         tr.add(T["limits"] + 0.3 + k * 0.22, bell(midi(m), 2.8), 0.06)
-    return tr.x
+    return tr.x * 0.5
 
 
 # ------------------------------------------------------------------ sfx
@@ -150,7 +150,7 @@ def engine(d, f0, f1=None, rough=0.5):
     w = np.ones(n)
     w[:a] = np.linspace(0, 1, a)
     w[-a:] = np.linspace(1, 0, a)
-    return x * w
+    return x * w * 0.1
 
 
 def ice_ping(d=1.6, f0=None, rng=None):
@@ -187,7 +187,7 @@ def sfx():
     for tt in np.arange(1.2, DUR - 1, 3.1):
         tt = tt + rng.random() * 1.4
         if not under(tt) and not (T["rival"] - 0.1 <= tt < T["other"] - 0.1) and not (T["rule"] - 0.1 <= tt < T["ever"] + 0.6):
-            tr.add(tt, ice_ping(1.6, rng=rng), 0.05)
+            tr.add(tt, ice_ping(1.6, rng=rng), 0.035)
     # dawn: far-off convoys
     tr.add(0.2, engine(T["two"] - 0.2, 38, 40, 0.3), 0.05)
     # the boss slaps the truck: a hollow metal whack
@@ -213,29 +213,29 @@ def sfx():
     tr.add(T["floats"] - 0.45, whoosh(0.7, 2000, 200), 0.25)
     tr.add(T["floats"] - 0.12, lowpass(bandnoise(1.2, 100, 3000), 900) * env(1.2, 0.005, 0.6), 0.35)
     # every truck pushes the ice down: a deep groan; the wave: soft swells
-    tr.add(T["every"] + 0.2, lowpass(sine(1.4, 70, 45) * env(1.4, 0.2, 1.4, 2), 300), 0.25)
+    tr.add(T["every"] + 0.2, lowpass(sine(1.4, 70, 45) * env(1.4, 0.2, 1.4, 2), 300), 0.08)
     for k, tt in enumerate([T["wave"], T["wave"] + 1.1, T["wave"] + 2.2]):
-        tr.add(tt, lowpass(sweepnoise(1.2, 200, 600, 0.4), 700) * np.hanning(int(1.2 * SR)), 0.3 - k * 0.07)
+        tr.add(tt, lowpass(sweepnoise(1.2, 200, 600, 0.4), 700) * np.hanning(int(1.2 * SR)), 0.12 - k * 0.03)
     # critical speed: a rising groan as the crest grows
     d = T["week"] - T["together"]
-    tr.add(T["together"] - 0.2, lowpass(S(sine(d, 50, 110, vib=0.03, vib_rate=5) * env(d, 0.5, d, 2), sweepnoise(d, 80, 500, 0.4)[: int(d * SR)] * 0.6 * np.linspace(0.2, 1, len(sweepnoise(d, 80, 500, 0.4)[: int(d * SR)]))), 600), 0.32)
+    tr.add(T["together"] - 0.2, lowpass(S(sine(d, 50, 110, vib=0.03, vib_rate=5) * env(d, 0.5, d, 2), sweepnoise(d, 80, 500, 0.4)[: int(d * SR)] * 0.6 * np.linspace(0.2, 1, len(sweepnoise(d, 80, 500, 0.4)[: int(d * SR)]))), 600), 0.08)
     # week three: snow wind gust and the fastest driver's engine
     tr.add(T["week"] - 0.4, whoosh(1.2, 200, 1500), 0.2)
     tr.add(T["fastest"] - 0.1, engine(T["builds"] - T["fastest"], 74, 80, 0.8), 0.42)
     # the wave builds, hits the shore with a boom, comes back
     d = T["reaches"] - T["builds"] + 0.9
-    tr.add(T["builds"], lowpass(sine(d, 45, 90) * env(d, 0.4, d, 2), 300), 0.4)
-    tr.add(T["reaches"] + 0.9, thud(1.6, 120), 0.9)
+    tr.add(T["builds"], lowpass(sine(d, 45, 90) * env(d, 0.4, d, 2), 300), 0.1)
+    tr.add(T["reaches"] + 0.9, thud(1.6, 120), 0.5)
     tr.add(T["reaches"] + 0.95, ice_ping(2.0, 1200), 0.12)
-    tr.add(T["bounces"], lowpass(sweepnoise(1.4, 600, 150, 0.4), 700) * np.hanning(int(1.4 * SR)), 0.35)
+    tr.add(T["bounces"], lowpass(sweepnoise(1.4, 600, 150, 0.4), 700) * np.hanning(int(1.4 * SR)), 0.12)
     # the ice splits: a run of cracks racing toward the truck; then it goes through: crunch + big splash
     for k in range(7):
-        tr.add(T["splits"] - 0.05 + k * 0.16, crack(0.5, rng), 0.5 - k * 0.03)
-    tr.add(T["splits"], thud(1.2, 90), 0.8)
-    tr.add(T["through"], S(crack(0.8, rng), thud(1.0, 140)), 0.9)
+        tr.add(T["splits"] - 0.05 + k * 0.16, crack(0.5, rng), 0.3 - k * 0.02)
+    tr.add(T["splits"], thud(1.2, 90), 0.45)
+    tr.add(T["through"], S(crack(0.8, rng), thud(1.0, 140)), 0.6)
     sp = 2.2
-    tr.add(T["through"] + 0.15, lowpass(bandnoise(sp, 150, 6000), 2500) * env(sp, 0.01, 1.2), 0.6)
-    tr.add(T["through"] + 0.6, lowpass(bandnoise(2.4, 60, 900), 400) * env(2.4, 0.2, 2.0), 0.35)  # gurgle
+    tr.add(T["through"] + 0.15, lowpass(bandnoise(sp, 150, 6000), 2500) * env(sp, 0.01, 1.2), 0.35)
+    tr.add(T["through"] + 0.6, lowpass(bandnoise(2.4, 60, 900), 400) * env(2.4, 0.2, 2.0), 0.12)  # gurgle
     # lane shut: barrier clank and the lamps' beeping
     tr.add(T["lane"] + 0.05, S(clank(260, 0.6), thud(0.4, 300)), 0.4)
     for k in range(6):
@@ -247,7 +247,7 @@ def sfx():
     # cut whooshes
     for tt in (T["two"], T["rival"], T["other"], T["laughs"], T["week"], T["lane"], T["slowTrucks"], T["tortoise"], T["why"]):
         tr.add(tt - 0.45, whoosh(), 0.08)
-    return tr.x
+    return tr.x * 0.6
 
 
 def voice():
