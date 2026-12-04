@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+canvas{display:block}
+#flash,#fade{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#cap{position:fixed;left:0;width:100%;text-align:center;pointer-events:none;font-family:"Inter Display","Inter",sans-serif;font-weight:900;color:#fff;letter-spacing:0.01em;
+paint-order:stroke fill;-webkit-text-stroke:0.2em #0a0a0a;text-transform:uppercase;line-height:1;transform-origin:50% 60%;
+filter:drop-shadow(0 0.06em 0 rgba(0,0,0,0.55))}
+#flash{background:#fff}#fade{background:#000}
+</style></head><body><div id="cap"></div><div id="flash"></div><div id="fade"></div><script src="app.js"></script></body></html>
