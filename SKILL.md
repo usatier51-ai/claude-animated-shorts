@@ -96,7 +96,19 @@ The user said "remember this next time". Projects: `shorts3d/corkscrew_chimney/`
   wall); `cameraAt` falls back to linear when a segment is short next to a long one. The 9:16 frame is narrow
   (~20° wide): two people 2 m apart need ~6 m of distance; a 14 m object needs ~45 m.
 - **Mix**: measure voice vs bed RMS per section; keep the bed 10+ dB under the voice (storm wind and rain get loud).
-- **Size**: export at crf 22 so the mp4 stays under GitHub's 100 MB.
+- **Size**: export at crf 24 (crf 22 gave 100.4 MB for the water tank) so the mp4 stays under GitHub's 100 MB.
+- **Lighting (ice road, user: "do even better … the lighting")**: real sun shadow maps (PCFSoft, 4096, an ortho shadow
+  box fitted to the shot's focus, `camera.layers.enableAll()`), a world-fixed sun direction per mood, blended moods
+  (dawn/day/grey/dusk/night/golden) with matching grade, sky shader with sun glow/stars/aurora, headlight beams and
+  pools, lit windows, floodlights, snowfall. 2D character cards cast shadows through an alpha-tested twin on a layer
+  the ink pass skips. A time-lapse (day → dusk → aurora night → sunrise) sells "all winter long".
+- **Layout for 9:16**: everything a shot must show has to fit ±0.25·distance sideways. Put the two rivals' stuff
+  side by side close (lanes ±12 m, fleets queued on the lane heads, gantry signs), not 100 m apart in wide yards.
+  Check with a numeric dump of camera vs subject (`esbuild` a tiny script importing `story.ts`) before rendering.
+- **Tracking shots**: track by absolute subject position plus an offset, never by "delta since shot start" when the
+  shot's first frame can fall in a different motion phase (the cutaway camera jumped 48 m off the truck).
+- **Mountains**: no cones (they read as flat pyramids). Use lobed, flattened hemispheres with vertex-coloured snow/rock.
+- **Cameras inside props**: after moving props, re-check every shot for a camera inside a post, a marker or a berm.
 
 ## Pipeline (Remotion, local machine)
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
