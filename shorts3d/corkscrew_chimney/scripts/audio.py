@@ -191,7 +191,7 @@ def voice():
 def main(path):
     v = voice()
     fx, pans = sfx()
-    bed = wind() * 0.8 + music()
+    bed = wind() * 0.5 + music()
     # duck the bed under the voice (smoothed envelope)
     e = np.abs(v)
     k = int(0.15 * SR)
