@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 shorts3d/water_tank_tower/out/test/
+shorts3d/ice_road/out/test/
+shorts3d/ice_road/out/dbg/
