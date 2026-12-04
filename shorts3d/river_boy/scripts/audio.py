@@ -99,7 +99,7 @@ def chirp(rr):
 def ambience():
     ts = np.arange(N) / SR
     # the river: lapping water, birds, a far-off town
-    lap = bandnoise(N / SR, 120, 1400) * (0.45 + 0.35 * np.sin(2 * np.pi * 0.7 * ts) * np.sin(2 * np.pi * 0.23 * ts + 1)) * 0.5
+    lap = bandnoise(N / SR, 120, 1400) * (0.45 + 0.35 * np.sin(2 * np.pi * 0.7 * ts) * np.sin(2 * np.pi * 0.23 * ts + 1)) * 0.38
     trickle = bandnoise(N / SR, 2500, 7000) * (0.3 + 0.3 * np.abs(np.sin(2 * np.pi * 3.1 * ts))) * 0.05
     town = lowpass(bandnoise(N / SR, 80, 900), 500) * 0.12
     birds = Track()
@@ -116,7 +116,7 @@ def ambience():
     studio = bandnoise(N / SR, 4000, 9000) * 0.015 + sine(N / SR, 110) * 0.006
     # Moscow: wind and the hush of snow
     gust = 0.55 + 0.45 * np.sin(2 * np.pi * 0.21 * ts) * np.sin(2 * np.pi * 0.07 * ts + 1.3)
-    moscow = bandnoise(N / SR, 90, 1200) * 0.55 * gust + bandnoise(N / SR, 3000, 8000) * 0.06
+    moscow = bandnoise(N / SR, 90, 1200) * 0.22 * gust + bandnoise(N / SR, 3000, 8000) * 0.06
     # the forum: a murmuring hall
     mur = sum(bandnoise(N / SR, 250, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * (0.3 + k * 0.17) * ts + k)) for k in range(4)) * 0.12
     forum = lowpass(mur, 1500) + bandnoise(N / SR, 40, 200) * 0.05
@@ -143,11 +143,9 @@ def music():
             tr.add(t, sine(0.18, 110, 45) * env(0.18, 0.002, 0.12), 0.1)
         t += beat / 2
         i += 1
-    for k, m in enumerate([62, 66, 69, 74, 78]):  # Moscow arrives
-        tr.add(T["moscow"] + k * 0.12, bell(midi(m), 2.0), 0.05)
     for k, m in enumerate([74, 78, 81, 86]):  # start where you are
         tr.add(T["would"] + 0.2 + k * 0.2, bell(midi(m), 2.8), 0.06)
-    return tr.x * 0.5
+    return tr.x * 0.5 * (1 - 0.35 * mask("moscow"))
 
 
 # ------------------------------------------------------------------ sfx
@@ -211,7 +209,7 @@ def jet(d):
 
 def sfx():
     tr = Track()
-    tr.add(0.3, S(boing(), whoosh(0.3, 400, 2500) * 0.4), 0.35)                         # the Dr. pops up
+    tr.add(0.3, S(boing(), whoosh(0.3, 400, 2500) * 0.4), 0.25)                         # the Dr. pops up
     tr.add(T["meet"] - 0.12, whoosh(0.35, 2400, 300), 0.3)                               # cut to the studio
     tr.add(T["meet"] + 0.15, sine(0.4, 1600, 500) * env(0.4, 0.01, 0.35), 0.12)          # the pin falls...
     tr.add(T["meet"] + 0.55, S(thud(0.4), pop(900)), 0.45)                                # ...and lands
@@ -238,14 +236,14 @@ def sfx():
     tr.add(T["invitation"], S(flick(0.2), crinkle(0.3)), 0.25)
     tr.add(T["russian"] + 0.1, thud(0.35, 240), 0.35)
     tr.add(T["destination"] - 0.25, whoosh(0.35, 2000, 400), 0.25)
-    tr.add(T["destination"], jet(T["moscow"] - T["destination"] + 0.3), 0.22)           # the flight
-    tr.add(T["moscow"] - 0.15, whoosh(0.6, 3000, 200), 0.3)                               # into the snow
-    tr.add(T["moscow"] + 0.35, chatter(1.3), 0.12)                                        # the Dr.'s teeth chatter
+    tr.add(T["destination"], jet(T["moscow"] - T["destination"] + 0.05), 0.14)           # the flight
+    tr.add(T["moscow"] - 0.15, whoosh(0.6, 3000, 200), 0.18)                               # into the snow
+    tr.add(T["moscow"] + 0.35, chatter(1.3), 0.07)                                        # the Dr.'s teeth chatter
     tr.add(T["now"] - 0.1, whoosh(0.4, 400, 2400), 0.25)
     tr.add(T["n48"] - 0.1, applause(2.4), 0.22)
-    tr.add(T["all"] - 0.15, whoosh(0.5, 4000, 300), 0.3)                                  # flash back to the river
-    tr.add(T["picked"] + 0.25, crinkle(0.3), 0.3)
-    tr.add(T["bottle"] + 0.1, ding(1568, 1.2), 0.12)
+    tr.add(T["all"] - 0.15, whoosh(0.5, 4000, 300), 0.18)                                  # flash back to the river
+    tr.add(T["picked"] + 0.25, crinkle(0.3), 0.18)
+    tr.add(T["bottle"] + 0.1, ding(1568, 1.2), 0.07)
     tr.add(T["would"] - 0.12, whoosh(0.4, 300, 2400), 0.25)
     tr.add(T["would"] + 0.25, pop(620), 0.3)                                              # the banner
     tr.add(T["done"] + 0.02, S(sine(0.25, 1800, 2600) * env(0.25, 0.002, 0.15), pop(1400, 0.08)), 0.2)   # the wink
