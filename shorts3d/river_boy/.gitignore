@@ -5,3 +5,4 @@ out/*.log
 out/*.wav
 out/test
 out/dbg
+out/render.done
