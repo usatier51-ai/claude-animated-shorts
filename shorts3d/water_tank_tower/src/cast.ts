@@ -173,7 +173,7 @@ export class Cast {
     const resA = new Person(RES_A, 51, (t) => {
       const r = roomOf(t);
       if (!r) return null;
-      if (r === "pool") return { pos: V(-0.55, -0.25), expr: "smile_closed", sit: true, facing: 1 };
+      if (r === "pool") return { pos: new THREE.Vector3(-0.42, 0.42, -0.36), expr: "smile_closed", sit: true, facing: 1, look: 0.4 };
       if (t < T.pass) return { pos: V(0, 0), expr: "dazed", tilt: 6 * Math.sin((t - T.make) * 2.2) };
       if (inT(t, T.residents - 0.1, T.three)) { const k = roomTilt(t, "rival"); return { pos: V(-1.25, -2.3), expr: "shock", facing: -1, wave: 0.8, tilt: -k * 300 }; }
       return null;
@@ -181,7 +181,7 @@ export class Cast {
     const resB = new Person(RES_B, 57, (t) => {
       const r = roomOf(t);
       if (!r) return null;
-      if (r === "pool") return { pos: V(0.95, -0.3), expr: "smile_closed", sit: true, facing: -1, look: -0.4 };
+      if (r === "pool") return { pos: new THREE.Vector3(0.86, 0.42, -0.36), expr: "smile_closed", sit: true, facing: -1, look: -0.4 };
       if (inT(t, T.residents - 0.1, T.three)) { const k = roomTilt(t, "rival"); return { pos: V(0.15, -2.3), expr: "nervous", facing: 1, wave: 0.9, tilt: -k * 300 }; }
       return null;
     });

@@ -147,8 +147,8 @@ export const SHOTS: Shot[] = [
   sh(T.everySwing - 0.1, T.fights - 0.1, [[T.everySwing - 0.1, [Ex + 6, H + 16, 66], [Ex, H + 2, 0]], [T.fights - 0.1, [Ex + 4, H + 14, 60], [Ex, H + 2.5, 0]]], { follow: "en" }),
   sh(T.fights - 0.1, T.pool - 0.1, [[T.fights - 0.1, [Ex + 4, H + 14, 60], [Ex, H + 2.5, 0]], [T.pool - 0.1, [Ex + 30, H - 10, 190], [Ex, H - 25, 0]]], { follow: "en" }),
   // 19 in the pool tower, calm residents with tea
-  sh(T.pool - 0.1, T.tea - 0.1, [[T.pool - 0.1, rm(0.25, 1.5, 4.8), rm(0.2, 0.95, -0.3), 10], [T.tea - 0.1, rm(0.22, 1.4, 4.3), rm(0.2, 0.92, -0.3), 10]], { room: "pool" }),
-  sh(T.tea - 0.1, T.weight - 0.1, [[T.tea - 0.1, rm(0.28, 1.0, 0.75), rm(0.28, 0.77, 0.35), 16], [T.weight - 0.1, rm(0.28, 0.96, 0.66), rm(0.28, 0.77, 0.35), 17]], { room: "pool" }),
+  sh(T.pool - 0.1, T.tea - 0.1, [[T.pool - 0.1, rm(0.22, 1.55, 5.9), rm(0.22, 0.95, -0.3), 10], [T.tea - 0.1, rm(0.22, 1.45, 5.2), rm(0.22, 0.92, -0.3), 10]], { room: "pool" }),
+  sh(T.tea - 0.1, T.weight - 0.1, [[T.tea - 0.1, rm(0.33, 1.0, 0.76), rm(0.33, 0.77, 0.35), 16], [T.weight - 0.1, rm(0.33, 0.97, 0.7), rm(0.33, 0.77, 0.35), 17]], { room: "pool" }),
   // 20 the weight is what saved it: the engineer by her tank in the clearing sky
   sh(T.weight - 0.1, T.why - 0.1, [[T.weight - 0.1, [Ex + 3.6, H + 3.2, 15.4], [Ex + 3.2, H + 2.8, 11], 8], [T.saved, [Ex + 4, H + 5.5, 18.5], [Ex + 2.8, H + 3.2, 10], 6], [T.why - 0.1, [Ex + 12, H + 12, 44], [Ex + 1, H + 3, 2], 2]]),
   // 21 why the tallest towers hide a tank of water on top

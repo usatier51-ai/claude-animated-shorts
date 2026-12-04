@@ -136,6 +136,23 @@ const rugTex = () => {
   g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 3; for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.cos(a) * 30, 128 + Math.sin(a) * 30); g.lineTo(128 + Math.cos(a) * 110, 128 + Math.sin(a) * 110); g.stroke(); }
   return tex(c);
 };
+const chinaTex = () => {
+  // lathe v runs along the profile (0 = foot, ~0.5 = rim, then inside): a cobalt band with white dots below a gold line
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = "#fbf8f2"; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "#2a55a8"; g.fillRect(0, 256 * (1 - 0.46), 256, 256 * 0.07);
+  g.fillStyle = "#ffffff"; for (let x = 4; x < 256; x += 16) { g.beginPath(); g.arc(x, 256 * (1 - 0.425), 2.6, 0, 7); g.fill(); }
+  g.fillStyle = "#e0b040"; g.fillRect(0, 256 * (1 - 0.35), 256, 4);
+  return tex(c);
+};
+const laceTex = () => {
+  const [c, g] = canvas(256, 256);
+  g.clearRect(0, 0, 256, 256); g.fillStyle = "#fffdf6";
+  g.beginPath(); for (let k = 0; k <= 64; k++) { const a = (k / 64) * Math.PI * 2, r = 118 + 8 * Math.cos(a * 24); g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.fill();
+  g.globalCompositeOperation = "destination-out";
+  for (let ring = 40; ring < 110; ring += 18) for (let k = 0; k < Math.floor(ring / 4); k++) { const a = (k / Math.floor(ring / 4)) * Math.PI * 2; g.beginPath(); g.arc(128 + Math.cos(a) * ring, 128 + Math.sin(a) * ring, 4, 0, 7); g.fill(); }
+  return tex(c);
+};
 const lam = (o: THREE.MeshLambertMaterialParameters, lift = 1) => twoTone(new THREE.MeshLambertMaterial(o), lift);
 const box = (w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
 const cyl = (r0: number, r1: number, h: number, m: THREE.Material, x: number, y: number, z: number, seg = 32) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m); b.position.set(x, y, z); return b; };
@@ -312,6 +329,19 @@ class Tank {
   }
 }
 
+// a wooden dining chair facing +z: turned legs, a cushion, a curved top rail with slats
+const chairGroup = (x: number, z: number) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const wood = lam({ color: "#8a5530" }), dark = lam({ color: "#6a3f22" }), cush = lam({ color: "#c9493f" });
+  for (const [dx, dz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) g.add(cyl(0.018, 0.026, 0.44, dark, dx, 0.22, dz, 10), cyl(0.032, 0.032, 0.04, wood, dx, 0.3, dz, 10));
+  g.add(box(0.48, 0.05, 0.48, wood, 0, 0.465, 0));
+  const c = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.42), cush); c.position.y = 0.52; g.add(c);
+  for (const dx of [-0.2, 0.2]) g.add(cyl(0.02, 0.02, 0.62, dark, dx, 0.79, -0.21, 10));
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.1, 24, 1, true, -0.55, 1.1), wood); rail.material.side = THREE.DoubleSide; rail.position.set(0, 1.03, 0.17); rail.rotation.y = Math.PI; g.add(rail);
+  for (const dx of [-0.1, 0, 0.1]) g.add(box(0.035, 0.42, 0.02, wood, dx, 0.77, -0.21));
+  return g;
+};
+
 // ---------------- the apartment set ----------------
 class Room {
   root = new THREE.Group();
@@ -323,6 +353,7 @@ class Room {
   view: { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture };
   tea: { mesh: THREE.Mesh; cv: HTMLCanvasElement; g: CanvasRenderingContext2D; tex: THREE.CanvasTexture }[] = [];
   frame: THREE.Group;
+  steam: { s: THREE.Sprite; x: number; y: number; z: number; k: number }[] = [];
   constructor() {
     this.root.position.copy(ROOM);
     this.tilt.position.set(0, -8, 0); this.content.position.set(0, 8, 0);
@@ -353,24 +384,41 @@ class Room {
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.66), lam({ map: paintingTex() })); pic.position.set(0, -0.36, 0.03);
     this.frame.add(box(1.02, 0.78, 0.04, lam({ color: "#8a5a2e" }), 0, -0.36, 0), pic);
     C.add(this.frame);
-    // round table with tea cups and a teapot
-    const tab = lam({ color: "#7a4b2a" });
-    C.add(cyl(0.55, 0.55, 0.05, tab, 0.2, 0.72, 0.1, 40), cyl(0.05, 0.05, 0.7, tab, 0.2, 0.36, 0.1, 12), cyl(0.3, 0.32, 0.03, tab, 0.2, 0.015, 0.1, 24));
-    const china = lam({ color: "#f7f4ee" });
-    for (const [x, zz] of [[0.28, 0.35], [0.0, -0.05]]) {
-      C.add(cyl(0.075, 0.075, 0.008, china, x, 0.75, zz, 24));
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.06, 24, 1, true), lam({ color: "#f7f4ee", side: THREE.DoubleSide })); cup.position.set(x, 0.785, zz); C.add(cup);
-      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.006, 6, 12, Math.PI), china); handle.position.set(x + 0.05, 0.79, zz); handle.rotation.z = -Math.PI / 2; C.add(handle);
+    // round wooden table, porcelain cups on saucers (lathe-turned, cobalt band + gold rim), spoons, a teapot
+    const tab = lam({ map: woodTex() }), tabD = lam({ color: "#6a3f22" });
+    C.add(cyl(0.55, 0.55, 0.05, tab, 0.2, 0.72, 0.1, 48), cyl(0.56, 0.53, 0.03, tabD, 0.2, 0.685, 0.1, 48), cyl(0.05, 0.07, 0.66, tabD, 0.2, 0.36, 0.1, 16), cyl(0.3, 0.34, 0.04, tabD, 0.2, 0.02, 0.1, 32));
+    const chinaM = lam({ map: chinaTex(), side: THREE.DoubleSide }), white = lam({ color: "#fbf8f2" }), gold = lam({ color: "#e0b040" }), silver = lam({ color: "#9aa4b0" });
+    const lathe = (pts: number[][], seg = 48) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+    const cupGeo = lathe([[0, 0], [0.026, 0], [0.027, 0.004], [0.036, 0.02], [0.044, 0.045], [0.048, 0.062], [0.045, 0.063], [0.0415, 0.046], [0.034, 0.022], [0.02, 0.009], [0, 0.009]]);
+    const saucerGeo = lathe([[0, 0], [0.035, 0], [0.04, 0.003], [0.07, 0.009], [0.079, 0.014], [0.076, 0.0155], [0.066, 0.011], [0.04, 0.0065], [0, 0.0065]]);
+    for (const [x, zz] of [[0.3, 0.36], [-0.02, 0.0]]) {
+      const top = 0.747;
+      const sc = new THREE.Mesh(saucerGeo, white); sc.position.set(x, top, zz); C.add(sc);
+      const sr = new THREE.Mesh(new THREE.TorusGeometry(0.0775, 0.0016, 6, 48), gold); sr.rotation.x = Math.PI / 2; sr.position.set(x, top + 0.0148, zz); C.add(sr);
+      const cup = new THREE.Mesh(cupGeo, chinaM); cup.position.set(x, top + 0.0065, zz); C.add(cup);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.0465, 0.0017, 6, 48), gold); rim.rotation.x = Math.PI / 2; rim.position.set(x, top + 0.0065 + 0.0625, zz); C.add(rim);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.017, 0.0068, 12, 28, Math.PI * 1.25), chinaM); handle.rotation.z = -Math.PI * 0.625; handle.position.set(x + 0.052, top + 0.0065 + 0.036, zz); C.add(handle);
+      // teaspoon on the saucer
+      const sp = new THREE.Group(); sp.position.set(x - 0.02, top + 0.012, zz + 0.058); sp.rotation.y = 0.35;
+      const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.011, 16, 8), silver); bowl.scale.set(1, 0.3, 0.7); bowl.position.x = 0.04; sp.add(bowl, box(0.07, 0.002, 0.005, silver, 0, 0.002, 0)); C.add(sp);
       const [tc, tg] = canvas(128, 128);
       const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace;
-      const tea = new THREE.Mesh(new THREE.CircleGeometry(0.043, 32), new THREE.MeshLambertMaterial({ map: tt }));
-      tea.rotation.x = -Math.PI / 2; tea.position.set(x, 0.805, zz); C.add(tea);
+      const tea = new THREE.Mesh(new THREE.CircleGeometry(0.0423, 48), new THREE.MeshLambertMaterial({ map: tt }));
+      tea.rotation.x = -Math.PI / 2; tea.position.set(x, top + 0.0065 + 0.05, zz); C.add(tea);
       this.tea.push({ mesh: tea, cv: tc, g: tg, tex: tt });
+      for (let k = 0; k < 3; k++) { const st = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,255,255,1)"), transparent: true, depthWrite: false, opacity: 0 })); st.layers.set(NOINK); st.position.set(x, top + 0.08, zz); C.add(st); this.steam.push({ s: st, x, y: top + 0.07, z: zz, k }); }
     }
-    C.add(cyl(0.08, 0.1, 0.14, lam({ color: "#d1e6ef" }), 0.32, 0.82, -0.18, 24), cyl(0.03, 0.03, 0.04, lam({ color: "#d1e6ef" }), 0.32, 0.91, -0.18, 12));
-    // two chairs
-    const chair = lam({ color: "#5d7a3a" });
-    for (const [x, zz] of [[-0.55, -0.45], [0.95, -0.5]]) { C.add(box(0.5, 0.08, 0.5, chair, x, 0.45, zz), box(0.5, 0.7, 0.08, chair, x, 0.8, zz - 0.25)); for (const [dx, dz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) C.add(box(0.05, 0.45, 0.05, chair, x + dx, 0.22, zz + dz)); }
+    // teapot
+    const potG = lathe([[0, 0], [0.05, 0], [0.075, 0.03], [0.085, 0.07], [0.075, 0.11], [0.05, 0.13], [0.03, 0.135], [0, 0.135]]);
+    const pot = new THREE.Group(); pot.position.set(0.42, 0.747, -0.2);
+    pot.add(new THREE.Mesh(potG, chinaM));
+    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.035, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), white); lid.position.y = 0.133; pot.add(lid);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8), gold); knob.position.y = 0.172; pot.add(knob);
+    const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.018, 0.11, 12), white); spout.position.set(-0.1, 0.085, 0); spout.rotation.z = 0.85; pot.add(spout);
+    const ph = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.008, 10, 24, Math.PI * 1.2), white); ph.rotation.z = -Math.PI * 0.6; ph.position.set(0.085, 0.07, 0); pot.add(ph);
+    C.add(pot);
+    // two proper wooden chairs (turned legs, cushion, slatted back) facing the room, behind the table
+    for (const [x, zz] of [[-0.42, -0.62], [0.86, -0.62]]) C.add(chairGroup(x, zz));
     // floor lamp with a glow
     C.add(cyl(0.02, 0.02, 1.5, lam({ color: "#2f3440" }), -2.4, 0.75, -1.6, 8), cyl(0.14, 0.24, 0.3, lam({ color: "#f6e3b4" }), -2.4, 1.6, -1.6, 20));
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(255,220,160,1)"), color: new THREE.Color(1.6, 1.3, 0.9), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -416,11 +464,20 @@ class Room {
     const motion = which === "rival" ? clamp(Math.abs(tilt) / (2 * deg)) : 0.04;
     for (const tc of this.tea) {
       const g = tc.g;
-      g.fillStyle = "#8a4d1f"; g.fillRect(0, 0, 128, 128);
-      g.strokeStyle = `rgba(255,214,160,${0.08 + 0.4 * motion})`; g.lineWidth = 3;
+      const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "#9a5422"); gr.addColorStop(0.8, "#7a3f17"); gr.addColorStop(1, "#4e260c");
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      g.strokeStyle = `rgba(255,214,160,${0.05 + 0.35 * motion})`; g.lineWidth = 2.5;
       for (let k = 0; k < 4; k++) { const r = ((t * 14 + k * 16) % 64); g.beginPath(); g.arc(64, 64, r, 0, 7); g.stroke(); }
-      g.fillStyle = "rgba(255,240,220,0.5)"; g.beginPath(); g.ellipse(46, 44, 14, 6, -0.5, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,244,226,0.55)"; g.beginPath(); g.ellipse(44, 42, 16, 5, -0.6, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,244,226,0.25)"; g.beginPath(); g.ellipse(84, 88, 8, 3, -0.6, 0, 7); g.fill();
       tc.tex.needsUpdate = true;
+    }
+    for (const st of this.steam) {
+      const u = ((t * 0.45 + st.k / 3) % 1);
+      st.s.visible = which === "pool";
+      st.s.position.set(st.x + 0.012 * Math.sin(t * 2 + st.k * 2 + u * 6), st.y + 0.02 + u * 0.16, st.z);
+      st.s.scale.setScalar(0.03 + u * 0.07);
+      (st.s.material as THREE.SpriteMaterial).opacity = 0.32 * Math.sin(u * Math.PI);
     }
     // the view out of the window
     const g = this.view.g, st = m === "storm" || m === "night";
