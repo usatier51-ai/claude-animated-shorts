@@ -52,7 +52,7 @@ function renderFrame(f: number) {
   const ov = q.get("cam");
   if (ov) { const v = ov.split(",").map(Number); cam.position.set(v[0], v[1], v[2]); cam.up.set(0, 1, 0); cam.lookAt(v[3], v[4], v[5]); }
   cam.updateMatrixWorld();
-  world.update(t, cam, scene, c.room);
+  world.update(t, cam, scene, c.room, c.flip);
   cast.update(t, cam);
   noInkFallback(scene);
   cam.getWorldDirection(fwd);

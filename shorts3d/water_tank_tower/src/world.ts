@@ -7,6 +7,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { twoTone, TONE, CHAR, untone } from "./lib/shade";
 import { NOINK } from "./lib/ink";
 import { glowTex } from "./paint";
+import { Park } from "./park";
 import {
   R, EN, ROOM, TOWER_H, TOWER_W, TANK, T, SHOTS, hrand, seg, ease, back, clamp, lerp, deg, builtAt, columnsAt, bracesAt, tankLift,
   rivalLean, enLean, waterTilt, moodAt, stormy, roomTilt, type Mood,
@@ -148,7 +149,7 @@ class Tower {
     const lit2 = this.lit.clone(); lit2.position.set(W / 2 + 0.05, H / 2, 0); lit2.rotation.y = Math.PI / 2;
     this.body.add(this.lit, lit2);
     if (heavy) {
-      const steel = lam({ color: "#6b7380" });
+      const steel = lam({ color: "#2e3440" });
       for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const c = box(1, H, 1, steel, sx * W / 2, H / 2, sz * W / 2); this.cols.push(c); this.body.add(c); }
       // X braces on the front (+z) and right (+x) faces, five 40 m modules
       const bm = lam({ color: "#59606b" });
@@ -380,6 +381,8 @@ export class World {
   site: THREE.Group = new THREE.Group();
   lamp: THREE.Sprite;
   enXray: THREE.Mesh;
+  park = new Park();
+  glows: THREE.Sprite[] = [];
 
   constructor() {
     const Rt = this.root;
@@ -437,6 +440,8 @@ export class World {
       g.add(box(1.2, 30, 1.2, lam({ color: "#d9dde0" }), 0, h + 25, 0));
       const xr = new THREE.Mesh(new THREE.BoxGeometry(32, 14, 32), xrayM); xr.position.y = h - 4; xr.layers.set(NOINK); xr.renderOrder = 9; g.add(xr);
       this.landmarks.push({ g, ph: hrand(x, z) * 6, xray: xr }); Rt.add(g);
+      const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("rgba(120,220,255,1)"), color: new THREE.Color(0.6, 1.3, 1.8), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      gl.position.y = h - 4; gl.layers.set(NOINK); gl.renderOrder = 10; g.add(gl); this.glows.push(gl);
     }
     this.enXray = new THREE.Mesh(new THREE.BoxGeometry(TANK.w + 1, TANK.h + 1, TANK.d + 1), xrayM); this.enXray.position.y = TANK.h / 2 + 0.5; this.enXray.layers.set(NOINK); this.enXray.renderOrder = 9;
     // twenty golden ghost towers (the prize)
@@ -458,7 +463,8 @@ export class World {
       }
       for (const k of [0, 1]) this.site.add(box(50, 0.12, 0.08, fence, c.x, 1.4, c.z + (k ? 25 : -25)), box(0.08, 0.12, 50, fence, c.x + (k ? 25 : -25), 1.4, c.z));
     }
-    Rt.add(this.site);
+    Rt.add(this.site, this.park.group);
+    this.park.roof.position.y = TOWER_H + 1.4; this.en.body.add(this.park.roof);
     // ---- the towers, the tank, the cranes ----
     Rt.add(this.rival.group, this.en.group);
     this.en.group.add(this.tank.group); this.tank.group.add(this.enXray);
@@ -494,12 +500,12 @@ export class World {
     this.lamp.layers.set(NOINK); this.lamp.position.set(0, TOWER_H + 3, 0); this.lamp.scale.setScalar(8); this.rival.body.add(this.lamp);
   }
 
-  update(t: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, room?: "rival" | "pool") {
+  update(t: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene, room?: "rival" | "pool", flip = false) {
     const m = moodAt(t), A = MOODS[m.a];
     TONE.uLitCol.value.set(A.lit[0], A.lit[1], A.lit[2]); TONE.uShadeCol.value.set(A.shade[0], A.shade[1], A.shade[2]); TONE.uShadeLift.value.set(A.lift[0], A.lift[1], A.lift[2]);
     TONE.uLambert.value = 0.35; TONE.uSideK.value = 0.84; TONE.uTerm.value = 0.2; TONE.uBounce.value.set(0, 0, 0); TONE.uSat.value = A.sat;
     CHAR.uCharTint.value.set(A.char[0], A.char[1], A.char[2]); CHAR.uCharShade.value = 0.86; CHAR.uGrad.value = 0.07; CHAR.uBodyGrad.value = 0.2; CHAR.uSideTint.value.set(0.92, 0.9, 0.96);
-    const sd = new THREE.Vector3(...A.sun).normalize();
+    const sd = new THREE.Vector3(...A.sun).normalize(); if (flip) sd.z = -sd.z;
     this.sun.position.copy(cam.position).addScaledVector(sd, 100); this.sun.target.position.copy(cam.position);
     this.sun.color.set(A.sunCol); this.sun.intensity = 2.8;
     // indoors the room has its own warm light (storm outside is still cold through the window)
@@ -516,7 +522,7 @@ export class World {
     const rl = rivalLean(t), el = enLean(t);
     this.rival.set(builtAt(t, 0), rl);
     this.en.set(builtAt(t, 1), el);
-    const cw = 1 + 2.6 * columnsAt(t);
+    const cw = 1 + 3.4 * columnsAt(t);
     this.rival.cols.forEach((c) => c.scale.set(cw, 1, cw));
     const br = bracesAt(t);
     this.rival.braces.forEach((set, k) => { const u = clamp(br * 5 - k); set.forEach((b) => { b.scale.set(Math.max(0.001, u), 1, 1); b.visible = u > 0.001; }); });
@@ -533,8 +539,7 @@ export class World {
     const cut = seg(t, T.now + 0.6, T.now + 1.8);
     const lean01 = el / (2.6 * deg);
     const arrowsOn = clamp(seg(t, T.leansR - 0.2, T.leansR + 0.3) - seg(t, T.dies, T.dies + 0.5));
-    this.tank.update(t, t < T.pool - 0.1 ? cut : 1, waterTilt(t), lean01, arrowsOn);
-    if (t >= T.weight - 0.1) this.tank.front.visible = true, this.tank.front.scale.y = 1;
+    this.tank.update(t, cut, waterTilt(t), lean01, arrowsOn);
     // ---- cranes ----
     this.cranes.forEach((c, k) => {
       c.g.visible = t > T.twoFirms - 0.1 && (k === 0 ? t < T.rule - 0.1 : t < T.boss - 0.1);
@@ -547,6 +552,7 @@ export class World {
       L.g.rotation.z = st ? -0.5 * deg * Math.sin(t * 2.1 + L.ph) : 0;
       const k = back(seg(t, T.hide + i * 0.12, T.hide + 0.45 + i * 0.12));
       L.xray.visible = k > 0.01; L.xray.scale.setScalar(Math.max(0.01, k));
+      const gl = this.glows[i]; gl.visible = k > 0.01; gl.scale.setScalar(70 * Math.max(0.01, k) * (1 + 0.08 * Math.sin(t * 6 + i)));
     });
     const kx = back(seg(t, T.hide - 0.15, T.hide + 0.3));
     this.enXray.visible = kx > 0.01; this.enXray.scale.setScalar(Math.max(0.01, kx));
@@ -584,6 +590,7 @@ export class World {
       s.scale.set(D * 0.09, 0.012 + D * 0.0016, 1);
       void S;
     });
+    this.park.update(t, st ? 1 : 0, night);
     // ---- the room ----
     this.room.root.visible = !!room;
     if (room) this.room.update(t, room, m.a);

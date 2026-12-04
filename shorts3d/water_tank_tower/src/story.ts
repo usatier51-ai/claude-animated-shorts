@@ -69,14 +69,18 @@ export function rivalLean(t: number) {
   const A = (t < T.rocks ? lerp(0.35, 1.4, ease(seg(t, T.arrives, T.rocks))) : t < T.now - 0.1 ? 2.1 : 2.1) * deg;
   return A * Math.sin(((t - T.arrives) * 2 * Math.PI) / 3.0);
 }
-/** the tank tower: small in the storm; a slow, narrated swing in the cutaway that the water kills */
+/** the tank tower: small in the storm; in the cutaway a narrated swing: it leans right and HOLDS while the water
+ *  sloshes left, swings left on "When it leans left" and holds while the water rushes right, then rocks freely
+ *  (every swing meets a wave the other way) and the water kills the sway on "dies out". */
 export function enLean(t: number) {
   if (t < T.arrives) return 0;
   if (t < T.now - 0.1) return 0.3 * deg * Math.sin(((t - T.arrives) * 2 * Math.PI) / 3.0);
-  // right peak just after "leans right", left peak just after "leans left"
-  const tR = T.leansR + 0.45, tL = T.leansL + 0.45, half = tL - tR;
-  const A = 2.6 * deg * (1 - 0.97 * ease(seg(t, T.fights, T.dies + 0.4))) * ease(seg(t, T.now - 0.1, T.now + 1.5));
-  return A * Math.cos(((t - tR) * Math.PI) / half) + (t > T.pool - 0.1 ? 0.04 * deg * Math.sin(t * 2.1) : 0);
+  const A = 2.6 * deg, t2 = T.everySwing - 0.3;
+  let L: number;
+  if (t < T.leansL - 0.6) L = A * smoother(seg(t, T.now - 0.1, T.leansR + 0.35));
+  else if (t < t2) L = lerp(A, -A, smoother(seg(t, T.leansL - 0.6, T.leansL + 0.35)));
+  else L = -A * Math.cos(((t - t2) * 2 * Math.PI) / 2.4) * (1 - 0.97 * ease(seg(t, T.fights, T.dies + 0.4)));
+  return L + (t > T.pool - 0.1 ? 0.04 * deg * Math.sin(t * 2.1) : 0);
 }
 /** water surface slope in the tank frame (height difference right-left, m): lags the lean and opposes it */
 export function waterTilt(t: number) {
@@ -97,7 +101,7 @@ export const stormy = (t: number) => t >= T.arrives - 0.1 && t < T.weight - 0.1;
 
 // ---------------- camera ----------------
 export type Key = { t: number; pos: number[]; look: number[]; cInf?: number };
-export type Shot = { t0: number; t1: number; keys: Key[]; follow?: "en"; room?: "rival" | "pool"; up?: number[] };
+export type Shot = { t0: number; t1: number; keys: Key[]; follow?: "en"; room?: "rival" | "pool"; up?: number[]; flip?: boolean };
 const sh = (t0: number, t1: number, keys: [number, number[], number[], number?][], extra: Partial<Shot> = {}): Shot =>
   ({ t0, t1, keys: keys.map(([t, pos, look, cInf]) => ({ t, pos, look, cInf: cInf ?? 0 })), ...extra });
 const Rx = R.x, Ex = EN.x, H = TOWER_H, Q = ROOM;
@@ -114,17 +118,17 @@ export const SHOTS: Shot[] = [
   // 5 pass, and you build the next twenty towers
   sh(T.pass - 0.1, T.rival - 0.1, [[T.pass - 0.1, [-230, 400, -300], [0, 50, 330]], [T.rival - 0.1, [-200, 360, -250], [0, 50, 340]]]),
   // 6 the rival goes heavy: thicker columns, more steel
-  sh(T.rival - 0.1, T.stiff - 0.1, [[T.rival - 0.1, [Rx + 21, 1.6, 34], [Rx + 16.8, 3.5, 18], 6], [T.thicker - 0.25, [Rx + 21.3, 1.6, 33.4], [Rx + 16.8, 4.2, 18], 6], [T.thicker + 0.2, [Rx + 75, 4, 190], [Rx, 75, 0], 1], [T.stiff - 0.1, [Rx + 85, 6, 270], [Rx, 100, 0], 1]]),
+  sh(T.rival - 0.1, T.stiff - 0.1, [[T.rival - 0.1, [Rx + 19, 1.7, 34], [Rx + 17.5, 3.0, 18], 6], [T.thicker - 0.25, [Rx + 19.2, 1.7, 33.4], [Rx + 17.5, 3.6, 18], 6], [T.thicker + 0.2, [Rx + 42, 3, 95], [Rx + 8, 30, 10], 1], [T.stiff - 0.1, [Rx + 85, 6, 270], [Rx, 100, 0], 1]]),
   // 7 "Make it stiff, and the wind can't move it."
-  sh(T.stiff - 0.1, T.young - 0.1, [[T.stiff - 0.1, [Rx + 18.4, 1.9, 29.6], [Rx + 18, 1.55, 25], 12], [T.young - 0.1, [Rx + 18.3, 1.85, 29.0], [Rx + 18, 1.55, 25], 13]]),
+  sh(T.stiff - 0.1, T.young - 0.1, [[T.stiff - 0.1, [Rx + 18.4, 1.75, 20.2], [Rx + 18, 1.6, 25], 5], [T.young - 0.1, [Rx + 18.3, 1.75, 20.8], [Rx + 18, 1.6, 25], 5]], { flip: true }),
   // 8 the young engineer does the opposite
-  sh(T.young - 0.1, T.she - 0.1, [[T.young - 0.1, [Ex - 18.6, 1.75, 30.5], [Ex - 18, 1.5, 25], 11], [T.she - 0.1, [Ex - 18.4, 1.75, 29.4], [Ex - 18, 1.55, 25], 12]]),
+  sh(T.young - 0.1, T.she - 0.1, [[T.young - 0.1, [Ex - 18.6, 1.75, 19.2], [Ex - 18, 1.6, 25], 5], [T.she - 0.1, [Ex - 18.4, 1.75, 20.0], [Ex - 18, 1.6, 25], 5]], { flip: true }),
   // 9 she hoists a giant tank of water onto the roof (camera rides up with it)
   sh(T.she - 0.1, T.hundreds - 0.1, [[T.she - 0.1, [Ex - 60, 6, 80], [Ex, 12, 0]], [T.roof, [Ex - 70, 170, 95], [Ex, 196, 0]], [T.hundreds - 0.1, [Ex - 62, 214, 80], [Ex, 204, 0]]]),
   // 10 hundreds of tonnes, right at the very top
   sh(T.hundreds - 0.1, T.boss - 0.1, [[T.hundreds - 0.1, [Ex + 38, H + 16, 52], [Ex, H + 3, 0]], [T.very, [Ex + 55, H + 22, 85], [Ex, H - 10, 0]], [T.boss - 0.1, [Ex + 100, H + 30, 170], [Ex, H - 40, 0]]]),
   // 11 her boss is furious: "You're making it top-heavy!"
-  sh(T.boss - 0.1, T.arrives - 0.1, [[T.boss - 0.1, [Ex - 13.4, 1.8, 30.4], [Ex - 13, 1.6, 25], 12], [T.arrives - 0.1, [Ex - 13.2, 1.7, 29.2], [Ex - 13, 1.6, 25], 12]]),
+  sh(T.boss - 0.1, T.arrives - 0.1, [[T.boss - 0.1, [Ex - 13.6, 1.75, 18.4], [Ex - 13.5, 1.55, 25], 5], [T.arrives - 0.1, [Ex - 13.6, 1.72, 19.2], [Ex - 13.5, 1.55, 25], 5]], { flip: true }),
   // 12 the typhoon arrives: both towers in the wind
   sh(T.arrives - 0.1, T.every - 0.1, [[T.arrives - 0.1, [0, 30, 360], [0, 110, 0]], [T.every - 0.1, [0, 26, 320], [0, 112, 0]]]),
   // 13 every tall building sways
@@ -134,7 +138,7 @@ export const SHOTS: Shot[] = [
   // 15 upstairs, chandeliers swing
   sh(T.upstairs - 0.1, T.residents - 0.1, [[T.upstairs - 0.1, rm(1.2, 1.4, 2.6), rm(0, 2.3, -0.4), 8], [T.residents - 0.1, rm(0.9, 1.5, 2.2), rm(0, 2.35, -0.4), 8]], { room: "rival" }),
   // 16 residents grab the walls
-  sh(T.residents - 0.1, T.three - 0.1, [[T.residents - 0.1, rm(-0.3, 1.6, 4.2), rm(-0.55, 1.2, -1.6), 9], [T.three - 0.1, rm(-0.35, 1.55, 3.8), rm(-0.55, 1.2, -1.6), 9]], { room: "rival" }),
+  sh(T.residents - 0.1, T.three - 0.1, [[T.residents - 0.1, rm(-0.45, 1.55, 3.6), rm(-0.5, 1.2, -2.3), 9], [T.three - 0.1, rm(-0.45, 1.5, 3.2), rm(-0.5, 1.2, -2.3), 9]], { room: "rival" }),
   // 17 three families move out that night (three windows go dark)
   sh(T.three - 0.1, T.now - 0.1, [[T.three - 0.1, [Rx + 30, H - 40, 120], [Rx, H - 22, 0]], [T.now - 0.1, [Rx + 26, H - 38, 108], [Rx, H - 22, 0]]]),
   // 18 now look inside the other roof: the tank cutaway (the camera rides with the roof, the roof tilts)
@@ -146,9 +150,9 @@ export const SHOTS: Shot[] = [
   sh(T.pool - 0.1, T.tea - 0.1, [[T.pool - 0.1, rm(0.25, 1.5, 4.8), rm(0.2, 0.95, -0.3), 10], [T.tea - 0.1, rm(0.22, 1.4, 4.3), rm(0.2, 0.92, -0.3), 10]], { room: "pool" }),
   sh(T.tea - 0.1, T.weight - 0.1, [[T.tea - 0.1, rm(0.28, 1.0, 0.75), rm(0.28, 0.77, 0.35), 16], [T.weight - 0.1, rm(0.28, 0.96, 0.66), rm(0.28, 0.77, 0.35), 17]], { room: "pool" }),
   // 20 the weight is what saved it: the engineer by her tank in the clearing sky
-  sh(T.weight - 0.1, T.why - 0.1, [[T.weight - 0.1, [Ex + 4.5, H + 3.0, 15], [Ex + 8.4, H + 2.8, 10.5], 10], [T.why - 0.1, [Ex + 3.8, H + 3.4, 15.6], [Ex + 8.4, H + 3.2, 10.5], 9]]),
+  sh(T.weight - 0.1, T.why - 0.1, [[T.weight - 0.1, [Ex + 3.6, H + 3.2, 15.4], [Ex + 3.2, H + 2.8, 11], 8], [T.saved, [Ex + 4, H + 5.5, 18.5], [Ex + 2.8, H + 3.2, 10], 6], [T.why - 0.1, [Ex + 12, H + 12, 44], [Ex + 1, H + 3, 2], 2]]),
   // 21 why the tallest towers hide a tank of water on top
-  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [Ex + 18, H + 16, 60], [Ex, H, 0]], [T.hide, [30, 520, 900], [0, 60, 250]], [DUR, [30, 535, 930], [0, 60, 250]]]),
+  sh(T.why - 0.1, DUR + 0.1, [[T.why - 0.1, [Ex + 18, H + 16, 60], [Ex, H, 0]], [T.hide, [330, 430, 830], [10, 170, 300]], [DUR, [340, 440, 860], [10, 170, 300]]]),
 ];
 
 export const KICKS: [number, number][] = [[T.thicker, 0.5], [T.more, 0.35], [T.roof + 0.85, 0.8], [T.youre, 0.5], [T.arrives - 0.1, 0.6]];
@@ -188,7 +192,7 @@ export function cameraAt(t: number) {
   let flash = 0;
   for (const tf of FLASHES) if (t >= tf - 1 / 30 && t < tf + 3 / 30) flash = Math.max(flash, 1 - ((t - tf + 1 / 30) / (4 / 30)) * 0.6);
   const fade = (1 - seg(t, DUR - 0.6, DUR - 0.05)) * seg(t, 0, 0.35);
-  return { pos, look, cInf, roll, flash, fade, up: shot.up, idx: SHOTS.indexOf(shot), room: shot.room };
+  return { pos, look, cInf, roll, flash, fade, up: shot.up, idx: SHOTS.indexOf(shot), room: shot.room, flip: !!shot.flip };
 }
 
 /** the tilt of the apartment set (radians): the rival's top floor rocks; the pool tower's barely moves */

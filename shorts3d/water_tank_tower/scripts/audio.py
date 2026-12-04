@@ -180,18 +180,18 @@ def sfx():
         tr.add(tt, bandnoise(0.03, 1500, 5000) * env(0.03, 0.001, 0.01), 0.18)
     # the cutaway: a reveal whoosh, then water sloshing in time with the swing
     tr.add(T["now"] - 0.4, whoosh(), 0.16)
-    tR, tL = T["leansR"] + 0.45, T["leansL"] + 0.45
-    half = tL - tR
-    k = 0
-    while True:
-        tt = tR + 0.7 + k * half
-        if tt > T["dies"] + 0.8:
-            break
-        damp = 1 - 0.85 * min(1, max(0, (tt - T["fights"]) / (T["dies"] + 0.4 - T["fights"])))
-        dd = 1.6
-        sl = lowpass(bandnoise(dd, 80, 2500), 700) * np.sin(np.linspace(0, np.pi, int(dd * SR))) ** 2
-        tr.add(tt - 0.5, sl, 0.35 * damp)
+    # slosh hits: the lean reaches right, flips left, then rocks every 1.2 s until the water kills it (0.7 s lag)
+    hits = [T["leansR"] + 0.35 + 0.5, T["leansL"] + 0.35 + 0.5]
+    t2 = T["everySwing"] - 0.3
+    k = 1
+    while t2 + k * 1.2 < T["dies"] + 0.6:
+        hits.append(t2 + k * 1.2 + 0.7)
         k += 1
+    for tt in hits:
+        damp = 1 - 0.85 * min(1, max(0, (tt - T["fights"]) / (T["dies"] + 0.4 - T["fights"])))
+        dd = 1.3
+        sl = lowpass(bandnoise(dd, 80, 2500), 700) * np.sin(np.linspace(0, np.pi, int(dd * SR))) ** 2
+        tr.add(tt - 0.45, sl, 0.32 * damp)
     # tea: a spoon clink
     tr.add(T["tea"] + 0.2, bell(midi(100), 0.4), 0.05)
     tr.add(T["tea"] + 0.45, bell(midi(103), 0.35), 0.03)
