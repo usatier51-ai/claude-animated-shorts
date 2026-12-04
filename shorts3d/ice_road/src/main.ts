@@ -34,9 +34,8 @@ const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
 const grade = new GradeEffect(GRADES.day, 1);
 composer.addPass(new RenderPass(scene, cam));
 composer.addPass(ink);
-composer.addPass(new EffectPass(cam, lens.pre));
-composer.addPass(new EffectPass(cam, lens.main));
-composer.addPass(new EffectPass(cam, bloom, tone, grade));
+const fxPasses = [new EffectPass(cam, lens.pre), new EffectPass(cam, lens.main), new EffectPass(cam, bloom, tone, grade)];
+fxPasses.forEach((p) => composer.addPass(p));
 
 const capEl = document.getElementById("cap")!;
 capEl.style.fontSize = `${Math.round(WIDTH * 0.122)}px`;
@@ -63,6 +62,11 @@ function renderFrame(f: number) {
   noInkFallback(scene);
   cam.getWorldDirection(fwd);
   lens.focus = Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
+  // depth precision: wide shots look hundreds of metres away, so push the near plane out (ice, drift, lanes and
+  // the lakebed are centimetres apart and z-fight far away with a 0.1 m near plane)
+  const focusD = Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
+  cam.near = c.inCab ? 0.1 : Math.min(4, Math.max(0.1, focusD * 0.025)); cam.updateProjectionMatrix();
+  fxPasses.forEach((p) => (p.fullscreenMaterial as any).adoptCameraSettings(cam)); // effect passes copy near/far only at setup
   lens.cInf = c.cInf;
   const m = moodAt(t);
   const warm = (x: string) => (x === "golden" || x === "dawn" ? 0.7 : x === "dusk" ? 0.5 : 0);

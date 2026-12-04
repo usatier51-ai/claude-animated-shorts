@@ -108,6 +108,12 @@ The user said "remember this next time". Projects: `shorts3d/corkscrew_chimney/`
 - **Tracking shots**: track by absolute subject position plus an offset, never by "delta since shot start" when the
   shot's first frame can fall in a different motion phase (the cutaway camera jumped 48 m off the truck).
 - **Mountains**: no cones (they read as flat pyramids). Use lobed, flattened hemispheres with vertex-coloured snow/rock.
+- **Wide shots glitch (user: "when the camera zooms out the terrain glitches")**: two causes. (1) z-fighting of
+  near-coplanar layers (ice / drift / lanes / lakebed) with a 0.1 m near plane and a 14 km far plane: set the near
+  plane per frame from the focus distance (min(4, 0.025·d)), call `adoptCameraSettings(cam)` on every postprocessing
+  EffectPass after changing it (they copy near/far only at setup), put overlay layers on polygonOffset, sink hidden
+  ground well under the surface. (2) Canvas textures that don't wrap show a tile grid from high up: draw every blob /
+  stroke at the 9 wrap offsets. Check a high wide shot at full size before every render.
 - **Cameras inside props**: after moving props, re-check every shot for a camera inside a post, a marker or a berm.
 
 ## Pipeline (Remotion, local machine)

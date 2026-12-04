@@ -25,27 +25,35 @@ const glowSprite = (col: THREE.Color, s: number) => { const g = new THREE.Sprite
 let _glow: THREE.Texture | null = null; const GLOW = () => (_glow ??= glowTex("rgba(255,255,255,1)"));
 
 // ---------------- painted textures ----------------
+/** draw fn at the 9 wrap offsets so a canvas tiles seamlessly (W x H) */
+const wrap9 = (W: number, H: number, fn: (ox: number, oy: number) => void) => { for (const ox of [-W, 0, W]) for (const oy of [-H, 0, H]) fn(ox, oy); };
+const blob = (g: CanvasRenderingContext2D, x: number, y: number, r0: number, r1: number, c0: string, c1: string, sx = 1, sy = 1) => {
+  const gr = g.createRadialGradient(0, 0, r0, 0, 0, r1); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+  g.save(); g.translate(x, y); g.scale(sx, sy); g.fillStyle = gr; g.fillRect(-r1, -r1, 2 * r1, 2 * r1); g.restore();
+};
 const iceTex = () => {
-  // a 128 m tile of lake ice: snow-dusted, patches of clear blue ice, wind streaks, white-edged cracks
-  const [c, g] = canvas(1024, 1024), r = rng(3);
-  g.fillStyle = "#dce9f1"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 26; i++) { const x = r() * 1024, y = r() * 1024, gr = g.createRadialGradient(x, y, 10, x, y, 80 + r() * 140); gr.addColorStop(0, "rgba(130,182,214,0.75)"); gr.addColorStop(1, "rgba(130,182,214,0)"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024); }
-  for (let i = 0; i < 40; i++) { const x = r() * 1024, y = r() * 1024, gr = g.createRadialGradient(x, y, 10, x, y, 60 + r() * 120); gr.addColorStop(0, "rgba(250,252,255,0.9)"); gr.addColorStop(1, "rgba(250,252,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024); }
+  // a 128 m tile of lake ice: snow-dusted, patches of clear blue ice, wind streaks, white-edged cracks (seamless)
+  const S = 1024, [c, g] = canvas(S, S), r = rng(3);
+  g.fillStyle = "#dce9f1"; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 26; i++) { const x = r() * S, y = r() * S, R = 80 + r() * 140; wrap9(S, S, (ox, oy) => blob(g, x + ox, y + oy, 10, R, "rgba(130,182,214,0.75)", "rgba(130,182,214,0)")); }
+  for (let i = 0; i < 40; i++) { const x = r() * S, y = r() * S, R = 60 + r() * 120; wrap9(S, S, (ox, oy) => blob(g, x + ox, y + oy, 10, R, "rgba(250,252,255,0.9)", "rgba(250,252,255,0)")); }
   g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 2;
-  for (let i = 0; i < 160; i++) { const x = r() * 1024, y = r() * 1024, L = 40 + r() * 160; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + L * 0.3, y + 6, x + L * 0.6, y - 6, x + L, y + 3); g.stroke(); }
+  for (let i = 0; i < 160; i++) { const x = r() * S, y = r() * S, L = 40 + r() * 160; wrap9(S, S, (ox, oy) => { const X = x + ox, Y = y + oy; g.beginPath(); g.moveTo(X, Y); g.bezierCurveTo(X + L * 0.3, Y + 6, X + L * 0.6, Y - 6, X + L, Y + 3); g.stroke(); }); }
   for (let i = 0; i < 16; i++) {
-    let x = r() * 1024, y = r() * 1024, a = r() * 6.28;
+    let x = r() * S, y = r() * S, a = r() * 6.28;
     const pts: [number, number][] = [[x, y]];
     for (let k = 0; k < 9; k++) { a += (r() - 0.5) * 1.2; x += Math.cos(a) * 26; y += Math.sin(a) * 26; pts.push([x, y]); }
     g.lineCap = "round";
-    g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 5; g.beginPath(); pts.forEach(([px, py]) => g.lineTo(px, py)); g.stroke();
-    g.strokeStyle = "rgba(60,110,150,0.65)"; g.lineWidth = 1.6; g.beginPath(); pts.forEach(([px, py]) => g.lineTo(px, py)); g.stroke();
+    wrap9(S, S, (ox, oy) => {
+      g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 5; g.beginPath(); pts.forEach(([px, py]) => g.lineTo(px + ox, py + oy)); g.stroke();
+      g.strokeStyle = "rgba(60,110,150,0.65)"; g.lineWidth = 1.6; g.beginPath(); pts.forEach(([px, py]) => g.lineTo(px + ox, py + oy)); g.stroke();
+    });
   }
   return tex(c, 1, 1);
 };
 const driftTex = () => {
-  const [c, g] = canvas(512, 512), r = rng(8);
-  for (let i = 0; i < 30; i++) { const x = r() * 512, y = r() * 512, gr = g.createRadialGradient(x, y, 4, x, y, 30 + r() * 70); gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.save(); g.translate(x, y); g.scale(2.6, 0.7); g.translate(-x, -y); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); g.restore(); }
+  const S = 512, [c, g] = canvas(S, S), r = rng(8);
+  for (let i = 0; i < 30; i++) { const x = r() * S, y = r() * S, R = 30 + r() * 70; wrap9(S, S, (ox, oy) => blob(g, x + ox, y + oy, 4, R, "rgba(255,255,255,0.85)", "rgba(255,255,255,0)", 2.6, 0.7)); }
   return tex(c, 1, 1);
 };
 const laneTex = () => {
@@ -54,7 +62,7 @@ const laneTex = () => {
   const gr = g.createLinearGradient(0, 0, 256, 0);
   gr.addColorStop(0, "#eef4f8"); gr.addColorStop(0.1, "#a9c9de"); gr.addColorStop(0.5, "#8fb7d3"); gr.addColorStop(0.9, "#a9c9de"); gr.addColorStop(1, "#eef4f8");
   g.fillStyle = gr; g.fillRect(0, 0, 256, 512);
-  for (let i = 0; i < 18; i++) { const x = 30 + r() * 196, y = r() * 512; g.fillStyle = "rgba(70,120,165,0.35)"; g.beginPath(); g.ellipse(x, y, 10 + r() * 30, 30 + r() * 60, 0, 0, 7); g.fill(); }
+  for (let i = 0; i < 18; i++) { const x = 30 + r() * 196, y = r() * 512, rx = 10 + r() * 30, ry = 30 + r() * 60; g.fillStyle = "rgba(70,120,165,0.35)"; for (const oy of [-512, 0, 512]) { g.beginPath(); g.ellipse(x, y + oy, rx, ry, 0, 0, 7); g.fill(); } }
   for (const x0 of [64, 104, 152, 192]) { g.fillStyle = "rgba(60,100,140,0.3)"; g.fillRect(x0 - 8, 0, 16, 512); }
   g.strokeStyle = "rgba(255,255,255,0.45)"; g.lineWidth = 1.2;
   for (let i = 0; i < 60; i++) { const x = 20 + r() * 216; g.beginPath(); g.moveTo(x, r() * 512); g.lineTo(x + (r() - 0.5) * 4, r() * 512); g.stroke(); }
@@ -63,7 +71,7 @@ const laneTex = () => {
 const snowTex = () => {
   const [c, g] = canvas(512, 512), r = rng(14);
   g.fillStyle = "#eef3f7"; g.fillRect(0, 0, 512, 512);
-  for (let i = 0; i < 70; i++) { const x = r() * 512, y = r() * 512, gr = g.createRadialGradient(x, y, 4, x, y, 30 + r() * 60); gr.addColorStop(0, `rgba(${r() < 0.5 ? "200,216,232" : "255,255,255"},0.6)`); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); }
+  for (let i = 0; i < 70; i++) { const x = r() * 512, y = r() * 512, R = 30 + r() * 60, c0 = `rgba(${r() < 0.5 ? "200,216,232" : "255,255,255"},0.6)`; wrap9(512, 512, (ox, oy) => blob(g, x + ox, y + oy, 4, R, c0, "rgba(255,255,255,0)")); }
   for (let i = 0; i < 400; i++) { g.fillStyle = "rgba(255,255,255,0.9)"; g.fillRect(r() * 512, r() * 512, 1.5, 1.5); }
   return tex(c, 1, 1);
 };
@@ -294,12 +302,12 @@ export class World {
     const ice = new THREE.Mesh(new THREE.PlaneGeometry(6000, 4000), lam({ map: it }));
     ice.rotation.x = -Math.PI / 2; ice.position.set(0, 0, 800); ice.receiveShadow = true; Rt.add(ice);
     const dt = driftTex(); dt.repeat.set(6000 / 700, 4000 / 700);
-    const drift = new THREE.Mesh(new THREE.PlaneGeometry(6000, 4000), lam({ map: dt, transparent: true, depthWrite: false }));
+    const drift = new THREE.Mesh(new THREE.PlaneGeometry(6000, 4000), lam({ map: dt, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
     drift.rotation.x = -Math.PI / 2; drift.position.set(0, 0.02, 800); drift.receiveShadow = true; Rt.add(drift);
     // ---- terrain (shores, hills, mountains) ----
     const tg = new THREE.PlaneGeometry(9000, 7000, 360, 300); tg.rotateX(-Math.PI / 2); tg.translate(0, 0, 800);
     const tpos = tg.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < tpos.count; i++) tpos.setY(i, groundY(tpos.getX(i), tpos.getZ(i)));
+    for (let i = 0; i < tpos.count; i++) { const g = groundY(tpos.getX(i), tpos.getZ(i)); tpos.setY(i, g < 0 ? -3 : g); } // lakebed well under the ice
     tg.computeVertexNormals();
     const st = snowTex(); st.repeat.set(9000 / 60, 7000 / 60);
     const terrain = new THREE.Mesh(tg, lam({ map: st })); terrain.receiveShadow = true; terrain.castShadow = true; Rt.add(terrain);
@@ -331,7 +339,7 @@ export class World {
       const p = g.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, groundY(p.getX(i), p.getZ(i))) + 0.035);
       g.computeVertexNormals();
-      const m = new THREE.Mesh(g, lam({ map: lt })); m.receiveShadow = true; Rt.add(m);
+      const m = new THREE.Mesh(g, lam({ map: lt, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 })); m.receiveShadow = true; Rt.add(m);
     }
     const berms = new Solids(), deco = new Solids();
     for (const lx of [RL, SL]) for (const s of [-1, 1]) {
