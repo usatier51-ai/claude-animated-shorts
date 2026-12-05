@@ -1,0 +1,421 @@
+{
+"source": "ElevenLabs eleven_multilingual_v2, voice Brian (premade), flow rhmk6tPuBYoh70wIrjPw",
+"duration": 33.994,
+"words": [
+{
+"w": "Did",
+"start": 0,
+"end": 0.197
+},
+{
+"w": "you",
+"start": 0.244,
+"end": 0.325
+},
+{
+"w": "know",
+"start": 0.372,
+"end": 0.511
+},
+{
+"w": "one",
+"start": 0.592,
+"end": 0.755
+},
+{
+"w": "man",
+"start": 0.789,
+"end": 0.987
+},
+{
+"w": "planted",
+"start": 1.057,
+"end": 1.382
+},
+{
+"w": "a",
+"start": 1.416,
+"end": 1.44
+},
+{
+"w": "forest",
+"start": 1.509,
+"end": 1.811
+},
+{
+"w": "bigger",
+"start": 1.858,
+"end": 2.032
+},
+{
+"w": "than",
+"start": 2.055,
+"end": 2.148
+},
+{
+"w": "Central",
+"start": 2.206,
+"end": 2.496
+},
+{
+"w": "Park,",
+"start": 2.543,
+"end": 3.007
+},
+{
+"w": "all",
+"start": 3.053,
+"end": 3.228
+},
+{
+"w": "by",
+"start": 3.274,
+"end": 3.367
+},
+{
+"w": "himself?",
+"start": 3.425,
+"end": 3.982
+},
+{
+"w": "In",
+"start": 4.493,
+"end": 4.644
+},
+{
+"w": "1979,",
+"start": 4.714,
+"end": 6.037
+},
+{
+"w": "a",
+"start": 6.06,
+"end": 6.095
+},
+{
+"w": "teenager",
+"start": 6.153,
+"end": 6.653
+},
+{
+"w": "named",
+"start": 6.711,
+"end": 6.908
+},
+{
+"w": "Jadav",
+"start": 6.931,
+"end": 7.279
+},
+{
+"w": "Payeng",
+"start": 7.372,
+"end": 7.779
+},
+{
+"w": "found",
+"start": 8.162,
+"end": 8.475
+},
+{
+"w": "snakes",
+"start": 8.557,
+"end": 8.963
+},
+{
+"w": "dead",
+"start": 9.033,
+"end": 9.242
+},
+{
+"w": "from",
+"start": 9.288,
+"end": 9.427
+},
+{
+"w": "heat",
+"start": 9.497,
+"end": 9.741
+},
+{
+"w": "on",
+"start": 9.822,
+"end": 9.938
+},
+{
+"w": "a",
+"start": 9.985,
+"end": 10.019
+},
+{
+"w": "bare",
+"start": 10.089,
+"end": 10.356
+},
+{
+"w": "island",
+"start": 10.437,
+"end": 10.809
+},
+{
+"w": "in",
+"start": 10.855,
+"end": 10.937
+},
+{
+"w": "the",
+"start": 10.983,
+"end": 11.053
+},
+{
+"w": "Brahmaputra.",
+"start": 11.088,
+"end": 11.981
+},
+{
+"w": "No",
+"start": 12.492,
+"end": 12.666
+},
+{
+"w": "trees,",
+"start": 12.736,
+"end": 13.27
+},
+{
+"w": "no",
+"start": 13.34,
+"end": 13.479
+},
+{
+"w": "shade.",
+"start": 13.56,
+"end": 14.071
+},
+{
+"w": "So",
+"start": 14.454,
+"end": 14.605
+},
+{
+"w": "he",
+"start": 14.675,
+"end": 14.733
+},
+{
+"w": "started",
+"start": 14.791,
+"end": 15.093
+},
+{
+"w": "planting.",
+"start": 15.128,
+"end": 15.662
+},
+{
+"w": "One",
+"start": 16.103,
+"end": 16.347
+},
+{
+"w": "sapling",
+"start": 16.405,
+"end": 16.835
+},
+{
+"w": "a",
+"start": 16.881,
+"end": 16.904
+},
+{
+"w": "day.",
+"start": 16.951,
+"end": 17.38
+},
+{
+"w": "Then",
+"start": 17.705,
+"end": 17.903
+},
+{
+"w": "more.",
+"start": 17.972,
+"end": 18.437
+},
+{
+"w": "For",
+"start": 18.762,
+"end": 18.924
+},
+{
+"w": "decades.",
+"start": 19.017,
+"end": 19.726
+},
+{
+"w": "Today,",
+"start": 19.772,
+"end": 20.202
+},
+{
+"w": "the",
+"start": 20.236,
+"end": 20.306
+},
+{
+"w": "Molai",
+"start": 20.376,
+"end": 20.666
+},
+{
+"w": "Forest",
+"start": 20.759,
+"end": 21.107
+},
+{
+"w": "covers",
+"start": 21.154,
+"end": 21.467
+},
+{
+"w": "around",
+"start": 21.513,
+"end": 21.78
+},
+{
+"w": "1,300",
+"start": 21.85,
+"end": 23
+},
+{
+"w": "acres.",
+"start": 23.034,
+"end": 23.534
+},
+{
+"w": "Elephants,",
+"start": 24.044,
+"end": 24.648
+},
+{
+"w": "rhinos",
+"start": 24.764,
+"end": 25.229
+},
+{
+"w": "and",
+"start": 25.275,
+"end": 25.345
+},
+{
+"w": "even",
+"start": 25.391,
+"end": 25.554
+},
+{
+"w": "tigers",
+"start": 25.612,
+"end": 25.983
+},
+{
+"w": "live",
+"start": 26.041,
+"end": 26.204
+},
+{
+"w": "there.",
+"start": 26.227,
+"end": 26.541
+},
+{
+"w": "India",
+"start": 26.982,
+"end": 27.33
+},
+{
+"w": "gave",
+"start": 27.388,
+"end": 27.585
+},
+{
+"w": "him",
+"start": 27.62,
+"end": 27.713
+},
+{
+"w": "the",
+"start": 27.76,
+"end": 27.829
+},
+{
+"w": "Padma",
+"start": 27.887,
+"end": 28.282
+},
+{
+"w": "Shri.",
+"start": 28.34,
+"end": 28.793
+},
+{
+"w": "One",
+"start": 29.176,
+"end": 29.408
+},
+{
+"w": "man,",
+"start": 29.455,
+"end": 29.873
+},
+{
+"w": "one",
+"start": 29.989,
+"end": 30.209
+},
+{
+"w": "island,",
+"start": 30.256,
+"end": 30.65
+},
+{
+"w": "one",
+"start": 30.825,
+"end": 31.068
+},
+{
+"w": "sapling",
+"start": 31.126,
+"end": 31.568
+},
+{
+"w": "at",
+"start": 31.649,
+"end": 31.777
+},
+{
+"w": "a",
+"start": 31.823,
+"end": 31.846
+},
+{
+"w": "time.",
+"start": 31.904,
+"end": 32.334
+},
+{
+"w": "Follow",
+"start": 32.845,
+"end": 33.181
+},
+{
+"w": "for",
+"start": 33.24,
+"end": 33.356
+},
+{
+"w": "more!",
+"start": 33.414,
+"end": 33.994
+}
+]
+}

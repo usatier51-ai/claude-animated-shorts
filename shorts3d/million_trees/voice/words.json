@@ -1,0 +1,386 @@
+{
+"source": "ElevenLabs eleven_multilingual_v2, voice Brian (premade), flow oIvStPFuEmLh2jiomB4V",
+"duration": 30.186,
+"words": [
+{
+"w": "Did",
+"start": 0,
+"end": 0.209
+},
+{
+"w": "you",
+"start": 0.255,
+"end": 0.325
+},
+{
+"w": "know",
+"start": 0.372,
+"end": 0.511
+},
+{
+"w": "one",
+"start": 0.627,
+"end": 0.813
+},
+{
+"w": "woman",
+"start": 0.848,
+"end": 1.103
+},
+{
+"w": "started",
+"start": 1.161,
+"end": 1.463
+},
+{
+"w": "a",
+"start": 1.498,
+"end": 1.521
+},
+{
+"w": "movement",
+"start": 1.591,
+"end": 1.927
+},
+{
+"w": "that",
+"start": 1.962,
+"end": 2.078
+},
+{
+"w": "planted",
+"start": 2.136,
+"end": 2.473
+},
+{
+"w": "over",
+"start": 2.508,
+"end": 2.682
+},
+{
+"w": "50",
+"start": 2.763,
+"end": 3.065
+},
+{
+"w": "million",
+"start": 3.123,
+"end": 3.402
+},
+{
+"w": "trees?",
+"start": 3.448,
+"end": 4.017
+},
+{
+"w": "In",
+"start": 4.261,
+"end": 4.4
+},
+{
+"w": "the",
+"start": 4.435,
+"end": 4.505
+},
+{
+"w": "1970s,",
+"start": 4.551,
+"end": 5.619
+},
+{
+"w": "Kenyan",
+"start": 5.689,
+"end": 6.037
+},
+{
+"w": "scientist",
+"start": 6.107,
+"end": 6.618
+},
+{
+"w": "Wangari",
+"start": 6.687,
+"end": 7.117
+},
+{
+"w": "Maathai",
+"start": 7.187,
+"end": 7.732
+},
+{
+"w": "saw",
+"start": 8.011,
+"end": 8.255
+},
+{
+"w": "forests",
+"start": 8.371,
+"end": 8.812
+},
+{
+"w": "disappearing",
+"start": 8.847,
+"end": 9.485
+},
+{
+"w": "and",
+"start": 9.764,
+"end": 9.938
+},
+{
+"w": "women",
+"start": 10.008,
+"end": 10.252
+},
+{
+"w": "walking",
+"start": 10.31,
+"end": 10.646
+},
+{
+"w": "farther",
+"start": 10.704,
+"end": 11.018
+},
+{
+"w": "for",
+"start": 11.064,
+"end": 11.192
+},
+{
+"w": "water",
+"start": 11.25,
+"end": 11.54
+},
+{
+"w": "and",
+"start": 11.587,
+"end": 11.656
+},
+{
+"w": "firewood.",
+"start": 11.714,
+"end": 12.318
+},
+{
+"w": "In",
+"start": 12.922,
+"end": 13.061
+},
+{
+"w": "1977,",
+"start": 13.131,
+"end": 14.397
+},
+{
+"w": "she",
+"start": 14.432,
+"end": 14.559
+},
+{
+"w": "started",
+"start": 14.617,
+"end": 14.919
+},
+{
+"w": "the",
+"start": 14.954,
+"end": 15.024
+},
+{
+"w": "Green",
+"start": 15.059,
+"end": 15.244
+},
+{
+"w": "Belt",
+"start": 15.279,
+"end": 15.465
+},
+{
+"w": "Movement",
+"start": 15.523,
+"end": 15.86
+},
+{
+"w": "and",
+"start": 15.987,
+"end": 16.185
+},
+{
+"w": "paid",
+"start": 16.266,
+"end": 16.487
+},
+{
+"w": "women",
+"start": 16.556,
+"end": 16.823
+},
+{
+"w": "to",
+"start": 16.87,
+"end": 16.928
+},
+{
+"w": "plant",
+"start": 17.009,
+"end": 17.288
+},
+{
+"w": "trees",
+"start": 17.323,
+"end": 17.729
+},
+{
+"w": "in",
+"start": 17.775,
+"end": 17.845
+},
+{
+"w": "their",
+"start": 17.88,
+"end": 18.019
+},
+{
+"w": "own",
+"start": 18.054,
+"end": 18.158
+},
+{
+"w": "communities.",
+"start": 18.205,
+"end": 18.96
+},
+{
+"w": "In",
+"start": 19.401,
+"end": 19.552
+},
+{
+"w": "2004,",
+"start": 19.598,
+"end": 20.655
+},
+{
+"w": "she",
+"start": 20.689,
+"end": 20.817
+},
+{
+"w": "became",
+"start": 20.875,
+"end": 21.189
+},
+{
+"w": "the",
+"start": 21.223,
+"end": 21.293
+},
+{
+"w": "first",
+"start": 21.351,
+"end": 21.63
+},
+{
+"w": "African",
+"start": 21.711,
+"end": 22.106
+},
+{
+"w": "woman",
+"start": 22.164,
+"end": 22.396
+},
+{
+"w": "to",
+"start": 22.443,
+"end": 22.489
+},
+{
+"w": "win",
+"start": 22.535,
+"end": 22.651
+},
+{
+"w": "the",
+"start": 22.686,
+"end": 22.756
+},
+{
+"w": "Nobel",
+"start": 22.791,
+"end": 23.058
+},
+{
+"w": "Peace",
+"start": 23.127,
+"end": 23.325
+},
+{
+"w": "Prize.",
+"start": 23.36,
+"end": 23.859
+},
+{
+"w": "Her",
+"start": 24.184,
+"end": 24.347
+},
+{
+"w": "advice?",
+"start": 24.405,
+"end": 25.032
+},
+{
+"w": "Start",
+"start": 25.357,
+"end": 25.67
+},
+{
+"w": "small.",
+"start": 25.728,
+"end": 26.274
+},
+{
+"w": "Plant",
+"start": 26.483,
+"end": 26.843
+},
+{
+"w": "one",
+"start": 26.912,
+"end": 27.168
+},
+{
+"w": "tree.",
+"start": 27.214,
+"end": 27.679
+},
+{
+"w": "Then",
+"start": 27.853,
+"end": 28.05
+},
+{
+"w": "another.",
+"start": 28.108,
+"end": 28.607
+},
+{
+"w": "Follow",
+"start": 29.118,
+"end": 29.467
+},
+{
+"w": "for",
+"start": 29.525,
+"end": 29.629
+},
+{
+"w": "more!",
+"start": 29.676,
+"end": 30.186
+}
+]
+}
