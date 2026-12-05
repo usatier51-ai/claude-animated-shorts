@@ -108,7 +108,7 @@ export const SHOTS: Shot[] = [
   // 8 the UN: Champion of the Earth, the award spinning in beside him on the clean beach
   sh(T.un - 0.1, T.andThen - 0.1, [[T.un - 0.1, G(2.3, 1.7, -2.4), G(2.3, 1.4, -12.4)], [T.andThen - 0.1, G(2.3, 1.6, -3.6), G(2.3, 1.4, -12.4)]], "beach"),
   // 9 and then, at dusk: olive ridley hatchlings dig out and run for the clean sea (low, looking out to sea)
-  sh(T.andThen - 0.1, T.first - 0.1, [[T.andThen - 0.1, G(-0.3, 2.6, -17), G(-0.4, 0, -9.8)], [T.first - 0.1, G(-0.2, 2.0, -15.6), G(-0.3, 0, -9.2)]], "beach"),
+  sh(T.andThen - 0.1, T.first - 0.1, [[T.andThen - 0.1, G(-0.3, 1.0, -15.4), G(-0.2, 0.2, -2)], [T.first - 0.1, G(-0.2, 0.8, -14.6), G(-0.2, 0.3, 0)]], "beach"),
   // 10 the first time in decades: from the sea, the little turtles coming down the beach toward the waves
   sh(T.first - 0.1, T.nature - 0.1, [[T.first - 0.1, G(0.4, 0.55, -4.4), G(0, 0.1, -10)], [T.nature - 0.1, G(0.3, 0.45, -5.4), G(0, 0.1, -10)]], "beach"),
   // 11 nature came home: the Dr. on the clean beach, the turtles passing him, tears in his eyes

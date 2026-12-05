@@ -29,7 +29,7 @@ scene.add(world.root, cast.group);
 const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
 const ink = new InkPass(scene, cam, { widthNear: 5.0, widthFar: 2.2, distNear: 4, distFar: 400, fadeNear: 1200, fadeFar: 3000 });
 const lens = new LensBlur({ maxCoC: 24, nearScale: 1.2 });
-const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 } as any);
+const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.75, luminanceThreshold: 0.97, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 } as any);
 const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
 const grade = new GradeEffect(GRADES.day, 1);
 composer.addPass(new RenderPass(scene, cam));

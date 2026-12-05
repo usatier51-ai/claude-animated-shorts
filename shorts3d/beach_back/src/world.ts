@@ -76,10 +76,10 @@ const basic = (map: THREE.Texture, o: THREE.MeshBasicMaterialParameters = {}) =>
 
 // ---------------- moods ----------------
 const MOODS: Record<Mood, MoodP> = {
-  haze: { top: "#9aa4ab", hor: "#d9d2bf", fog: "#cfc8b6", sun: [-0.2, 0.62, 0.6], sunCol: "#fff1d8", lit: [1.4, 1.34, 1.2], shade: [0.56, 0.56, 0.66], lift: [0.06, 0.06, 0.1], sat: 0.85, char: [1.0, 0.97, 0.92], glow: 0.15, near: 120, far: 900 },
-  day: { top: "#3f86d8", hor: "#e9eef0", fog: "#dfe8ec", sun: [-0.35, 0.75, 0.45], sunCol: "#fff3de", lit: [1.68, 1.55, 1.3], shade: [0.5, 0.52, 0.74], lift: [0.05, 0.05, 0.12], sat: 1.1, char: [1.0, 0.96, 0.9], glow: 0.4, near: 300, far: 2400 },
+  haze: { top: "#4f8ed8", hor: "#d9dccb", fog: "#d6d8c8", sun: [-0.3, 0.55, 0.7], sunCol: "#ffe9c4", lit: [1.78, 1.6, 1.32], shade: [0.48, 0.5, 0.74], lift: [0.06, 0.05, 0.12], sat: 1.0, char: [1.0, 0.96, 0.9], glow: 0.3, near: 220, far: 1600 },
+  day: { top: "#2f7fe0", hor: "#e4f0f6", fog: "#dce9f0", sun: [-0.35, 0.7, 0.55], sunCol: "#fff3de", lit: [1.85, 1.7, 1.42], shade: [0.46, 0.5, 0.78], lift: [0.05, 0.05, 0.12], sat: 1.1, char: [1.0, 0.96, 0.9], glow: 0.4, near: 300, far: 2400 },
   gold: { top: "#4a86d0", hor: "#ffe2b0", fog: "#f4dcb4", sun: [-0.4, 0.42, 0.7], sunCol: "#ffe0b0", lit: [1.72, 1.45, 1.12], shade: [0.48, 0.46, 0.68], lift: [0.06, 0.05, 0.1], sat: 1.12, char: [1.0, 0.93, 0.85], glow: 0.6, near: 300, far: 2400 },
-  dusk: { top: "#3b4f9a", hor: "#ffad8a", fog: "#e7a990", sun: [0.05, 0.16, 1.0], sunCol: "#ffc08a", lit: [1.45, 1.12, 1.05], shade: [0.42, 0.38, 0.62], lift: [0.07, 0.05, 0.12], sat: 1.1, char: [1.0, 0.86, 0.84], glow: 0.9, near: 220, far: 1800 },
+  dusk: { top: "#34479a", hor: "#ffa27a", fog: "#eca58a", sun: [0.05, 0.13, 1.0], sunCol: "#ffb070", lit: [1.85, 1.3, 1.08], shade: [0.4, 0.36, 0.66], lift: [0.08, 0.05, 0.14], sat: 1.15, char: [1.0, 0.88, 0.84], glow: 1.3, near: 220, far: 1800 },
 };
 
 const PILE = { x: 30, z: -60 };
@@ -108,6 +108,8 @@ export class World {
   turtles: { g: THREE.Group; fl: THREE.Mesh[]; x0: number; z0: number; t0: number; v: number; w: number }[] = [];
   nests!: THREE.Group;
   birds: THREE.Group[] = [];
+  crowns: THREE.Mesh[] = []; kites: THREE.Group[] = []; ships: THREE.Group[] = []; glints!: THREE.InstancedMesh; sunDisc!: THREE.Sprite;
+  walkers!: THREE.InstancedMesh; wheads!: THREE.InstancedMesh; walkAt: { x: number; z: number; v: number; ph: number; on: number }[] = [];
 
   constructor() {
     const Rt = this.root;
@@ -127,7 +129,7 @@ export class World {
           vec3 c = mix(hor, top, pow(smoothstep(0.0, 0.6, e), 0.65));
           float sd = max(dot(normalize(vP), normalize(sunDir)), 0.0);
           c += sunCol * glow * (0.55 * pow(sd, 6.0) + 0.9 * pow(sd, 60.0)) * (1.0 - 0.6 * smoothstep(0.0, 0.5, e));
-          vec2 q = vec2(atan(vP.z, vP.x) * 3.0 + time * 0.004, e * 9.0);
+          vec2 q = vec2(atan(vP.z, vP.x) * 3.0 + time * 0.02, e * 9.0);
           float cl = smoothstep(0.55, 0.8, n2(q * 2.0) * 0.65 + n2(q * 5.0) * 0.35) * smoothstep(0.03, 0.12, e) * (1.0 - smoothstep(0.35, 0.6, e));
           c = mix(c, vec3(1.0, 0.98, 0.96) * (0.9 + 0.2 * e), cl * 0.75);
           if (vP.y < 0.0) c = hor;
@@ -177,8 +179,10 @@ export class World {
     for (let i = 0; i < 46; i++) {
       const x = -170 + i * 7.6 + r() * 2, z = -75 - r() * 4, y = groundAt(x, z), s = 0.9 + r() * 0.4;
       for (let k = 0; k < 7; k++) sol.cyl(0.17 * s, 0.21 * s, 1.3 * s, k % 2 ? "#8a6a44" : "#7a5a3a", x + Math.sin(k * 0.25) * 0.12 * k * s, y + (0.65 + k * 1.25) * s, z, 6);
-      const hx = x + Math.sin(1.75) * 0.84 * s, hy = y + 8.8 * s;
-      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, g = new THREE.ConeGeometry(0.35 * s, 3.8 * s, 4); g.rotateZ(Math.PI / 2 + 0.5); g.rotateY(a); g.translate(Math.cos(a) * 1.5 * s, -0.3 * s, -Math.sin(a) * 1.5 * s); sol.add(g, k % 2 ? "#3f8a3a" : "#4f9a40", hx, hy, z); }
+      const hx = x + Math.sin(1.75) * 0.84 * s, hy = y + 8.8 * s, crown = new Solids();
+      for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2, g = new THREE.ConeGeometry(0.35 * s, 3.8 * s, 4); g.rotateZ(Math.PI / 2 + 0.5); g.rotateY(a); g.translate(Math.cos(a) * 1.5 * s, -0.3 * s, -Math.sin(a) * 1.5 * s); crown.add(g, k % 2 ? "#3f8a3a" : "#4f9a40", 0, 0, 0); }
+      crown.ball(0.4 * s, "#7a5a2a", 0, -0.3 * s, 0, 0);
+      const cm = crown.mesh(); cm.position.set(hx, hy, z); shadows(cm); G.add(cm); this.crowns.push(cm);
     }
     // ---- the city's towers behind ----
     for (let i = 0; i < 60; i++) {
@@ -194,7 +198,55 @@ export class World {
       sol.cyl(0.07, 0.08, 4.5, "#6b4a32", bx, y + 3.2, bz, 6);
       const fl = new THREE.BoxGeometry(0.04, 0.6, 0.9); fl.translate(0, 0, 0.45); sol.add(fl, ["#d8392d", "#f2c230", "#2fa36b"][Math.floor(r() * 3)], bx, y + 5.1, bz, ry + 1.5);
     }
+    // ---- beach umbrellas, snack carts and stalls along the top of the beach ----
+    for (let i = 0; i < 22; i++) {
+      const x = -95 + i * 9 + r() * 4, z = -58 - r() * 9, y = groundAt(x, z), uc = ["#e94f3a", "#f2c230", "#2f78c4", "#2fa36b", "#e04f9f", "#f08a2c"][i % 6];
+      if (Math.abs(x - PILE.x) < 18) continue;
+      if (i % 3 === 2) { // a snack cart with a striped awning
+        sol.box(2.2, 1.0, 1.2, "#c9873e", x, y + 1.0, z); for (const dx of [-0.8, 0.8]) sol.cyl(0.35, 0.35, 0.12, "#2a2420", x + dx, y + 0.35, z + 0.62, 12);
+        for (const dx of [-1, 1]) sol.box(0.08, 1.6, 0.08, "#6b4a32", x + dx * 1.0, y + 2.3, z);
+        for (let k = 0; k < 6; k++) sol.box(0.4, 0.06, 1.5, k % 2 ? "#ffffff" : uc, x - 1.0 + k * 0.4, y + 3.1, z);
+      } else {
+        sol.cyl(0.05, 0.05, 2.6, "#e8e4dc", x, y + 1.3, z, 6);
+        const ug = new THREE.ConeGeometry(1.7, 0.7, 8); sol.add(ug, uc, x, y + 2.75, z);
+        sol.box(1.6, 0.08, 0.7, "#f6efe2", x + 0.9, y + 0.15, z + 0.6);
+      }
+    }
     const solid = sol.mesh(); shadows(solid); G.add(solid);
+    // ---- kites over the beach, ships on the horizon ----
+    for (let i = 0; i < 6; i++) {
+      const k = new THREE.Group(), c = ["#e94f3a", "#f2c230", "#2f78c4", "#e04f9f", "#2fa36b", "#f08a2c"][i];
+      const kg = new THREE.BufferGeometry(); kg.setAttribute("position", new THREE.Float32BufferAttribute([0, 0.8, 0, -0.55, 0, 0, 0, -1.0, 0, 0, 0.8, 0, 0, -1.0, 0, 0.55, 0, 0], 3)); kg.computeVertexNormals();
+      const km = new THREE.Mesh(kg, new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); k.add(km);
+      const tail = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 2.2), new THREE.MeshBasicMaterial({ color: "#ffffff", side: THREE.DoubleSide })); tail.position.y = -2.0; k.add(tail);
+      G.add(k); this.kites.push(k);
+    }
+    for (let i = 0; i < 4; i++) {
+      const sh = new THREE.Group(), m1 = lam({ color: ["#9a3a2a", "#2f4a6a", "#3a3f47", "#ffffff"][i] }), m2 = lam({ color: "#f2f2ee" });
+      const hull = new THREE.Mesh(new THREE.BoxGeometry(i < 3 ? 60 : 8, i < 3 ? 6 : 1.2, i < 3 ? 10 : 2.5), m1); hull.position.y = i < 3 ? 3 : 0.6; sh.add(hull);
+      if (i < 3) { const br = new THREE.Mesh(new THREE.BoxGeometry(10, 8, 9), m2); br.position.set(-20, 10, 0); sh.add(br); for (let c = 0; c < 4; c++) { const cb = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 8), lam({ color: ["#d8392d", "#2f78c4", "#f2c230", "#2fa36b"][c] })); cb.position.set(-6 + c * 9, 8, 0); sh.add(cb); } }
+      else { const sail = new THREE.Mesh(new THREE.ConeGeometry(2.2, 7, 3), m2); sail.position.y = 4.6; sail.scale.z = 0.1; sh.add(sail); }
+      sh.position.set(-300 + i * 190, 0, i < 3 ? 520 + i * 130 : 70); G.add(sh); this.ships.push(sh);
+    }
+    // ---- glints of sunlight on the water ----
+    const gl = new THREE.PlaneGeometry(1, 1); gl.rotateX(-Math.PI / 2);
+    this.glints = new THREE.InstancedMesh(gl, new THREE.MeshBasicMaterial({ color: "#fff6dc", transparent: true, opacity: 0.9, fog: false, depthWrite: false }), 700);
+    this.glints.layers.set(NOINK); this.glints.frustumCulled = false; G.add(this.glints);
+    this.sunDisc = glowSprite("#ffd9a0", 420); (this.sunDisc.material as THREE.SpriteMaterial).fog = false; this.sunDisc.renderOrder = -5; G.add(this.sunDisc);
+    const core = glowSprite("#ffffff", 0.5); (core.material as THREE.SpriteMaterial).fog = false; this.sunDisc.add(core);
+    // ---- people strolling and jogging along the beach (tiny, in the distance) ----
+    {
+      const NW = 160, bg = new THREE.CapsuleGeometry(0.24, 0.8, 3, 8); bg.translate(0, 0.75, 0); const hg = new THREE.SphereGeometry(0.17, 8, 6); hg.translate(0, 1.5, 0);
+      this.walkers = new THREE.InstancedMesh(bg, lam({ color: "#ffffff" }), NW); this.wheads = new THREE.InstancedMesh(hg, lam({ color: "#ffffff" }), NW);
+      this.walkers.castShadow = true; this.walkers.frustumCulled = this.wheads.frustumCulled = false;
+      for (let i = 0; i < NW; i++) {
+        const lane = r();
+        this.walkAt.push({ x: -150 + r() * 300, z: lane < 0.45 ? -1.5 - r() * 3 : lane < 0.8 ? -64 - r() * 4 : -20 - r() * 30, v: (r() < 0.5 ? -1 : 1) * (0.8 + r() * (r() < 0.2 ? 2.4 : 0.6)), ph: r() * 6, on: r() });
+        this.walkers.setColorAt(i, new THREE.Color(["#e94f3a", "#f2c230", "#2f78c4", "#fbf7ee", "#2fa36b", "#e04f9f", "#7a3fa0", "#f08a2c"][i % 8]));
+        this.wheads.setColorAt(i, new THREE.Color(["#a8714c", "#8a5a3c", "#c48a62", "#9a6544"][i % 4]));
+      }
+      G.add(this.walkers, this.wheads);
+    }
     for (const m of kit.meshes()) { shadows(m); G.add(m); }
     // ---- the plastic: every piece knows how far it lies from where the clean-up starts ----
     KINDS.forEach((K, ki) => {
@@ -265,7 +317,7 @@ export class World {
       this.nests.add(pit, rim);
     }
     G.add(this.nests);
-    const shellM = lam({ color: "#7d8a5a" }), skinM = lam({ color: "#9aa47a" }), scuteM = lam({ color: "#6b7a4a" });
+    const shellM = lam({ color: "#8f7a4a" }), skinM = lam({ color: "#d2c28e" }), scuteM = lam({ color: "#6f5a32" });
     for (let i = 0; i < 46; i++) {
       const [nx, nz] = NESTS[i % NESTS.length];
       const g = new THREE.Group(), fl: THREE.Mesh[] = [];
@@ -282,7 +334,7 @@ export class World {
       g.scale.setScalar(1.6); G.add(g);
     }
     // gulls
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 16; i++) {
       const b = new THREE.Group(), m = lam({ color: "#f4f4f2", side: THREE.DoubleSide });
       for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), m); w.position.x = s * 0.42; w.name = s < 0 ? "l" : "r"; b.add(w); }
       const bd = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), m); bd.scale.set(1, 0.8, 2.2); b.add(bd);
@@ -323,11 +375,11 @@ export class World {
     this.updateLitter(t);
     // the sea: grey-brown and littered, then clean blue (pink-gold at dusk)
     const sk = seaClean(t);
-    this.seaMat.color.copy(mixC("#6f7d78", mood === "dusk" ? "#3f86b8" : "#2aa3c4", sk));
+    this.seaMat.color.copy(mixC("#6f7d78", mood === "dusk" ? "#d98a74" : "#2aa3c4", sk));
     const P = this.sea.geometry.attributes.position as THREE.BufferAttribute, B = this.seaBase, tide = 0.035 * Math.sin(t * 1.3);
     for (let i = 0; i < P.count; i++) {
       const x = B[i * 3], z = B[i * 3 + 2], near = clamp(1 - z / 40);
-      P.setY(i, tide + near * (0.06 * Math.sin(z * 0.9 - t * 1.8 + x * 0.05) + 0.03 * Math.sin(x * 0.3 + t * 0.9)) + (1 - near) * 0.08 * Math.sin(x * 0.05 + z * 0.07 - t * 0.6));
+      P.setY(i, tide + near * (0.04 * Math.sin(z * 0.9 - t * 1.8 + x * 0.05) + 0.02 * Math.sin(x * 0.3 + t * 0.9)) + (1 - near) * 0.025 * Math.sin(x * 0.05 + z * 0.07 - t * 0.6));
     }
     P.needsUpdate = true; this.sea.geometry.computeVertexNormals();
     // foam: the swash line follows the tide up and down the sand; crests run in and break
@@ -380,10 +432,42 @@ export class World {
     });
     for (const L of this.litter) L.mesh.frustumCulled = false;
     this.sacks.frustumCulled = this.floating.frustumCulled = this.crowd.frustumCulled = this.heads.frustumCulled = false;
+    // palms sway in the sea breeze; kites dance; ships creep along the horizon
+    this.crowns.forEach((c, i) => { c.rotation.z = 0.06 * Math.sin(t * 1.3 + i * 0.7); c.rotation.x = 0.04 * Math.sin(t * 0.9 + i); });
+    this.kites.forEach((k, i) => {
+      const bx = -40 + i * 16, bz = -20 - (i % 3) * 8;
+      k.position.set(bx + 3 * Math.sin(t * 0.6 + i), 24 + (i % 3) * 5 + 2 * Math.sin(t * 0.8 + i * 2), bz);
+      k.rotation.set(0.2 * Math.sin(t * 1.1 + i), 0.5 * Math.sin(t * 0.4 + i), 0.35 * Math.sin(t * 1.7 + i));
+      k.children[1].rotation.z = 0.3 * Math.sin(t * 3 + i);
+    });
+    this.ships.forEach((sh, i) => (sh.position.x = -300 + i * 190 + t * (i < 3 ? 1.2 : 0.6)));
+    // glints: little flashes on the water, thickest on the path toward the sun
+    const toSun = new THREE.Vector2(sd.x, sd.z).normalize(), gm = new THREE.Matrix4(), gv = new THREE.Vector3(), gs = new THREE.Vector3(), gq = new THREE.Quaternion();
+    for (let i = 0; i < 700; i++) {
+      const along = 4 + Math.pow(hrand(i, 1), 1.6) * 260, side = (hrand(i, 2) - 0.5) * (i < 420 ? 10 + along * 0.15 : 300);
+      const gx = cam.position.x * 0 + toSun.x * along - toSun.y * side, gz = Math.max(1.5, toSun.y * along + toSun.x * side + 2);
+      const tw = Math.max(0, Math.sin(t * (3 + hrand(i, 3) * 5) + i)) ** 6;
+      const sz = tw * (0.2 + along * 0.012) * (mood === "dusk" ? 3.5 : mood === "haze" ? 0.7 : 1.4) * (0.4 + 0.6 * sk);
+      gm.compose(gv.set(gx, tide + 0.12, gz), gq, gs.set(sz * 3, 1, sz));
+      this.glints.setMatrixAt(i, gm);
+    }
+    this.glints.instanceMatrix.needsUpdate = true;
+    (this.glints.material as THREE.MeshBasicMaterial).color.set(mood === "dusk" ? "#ffd08a" : "#fffbea");
+    this.sunDisc.visible = mood === "dusk";
+    this.sunDisc.position.copy(cam.position).addScaledVector(sd, 3000);
+    // strollers and joggers
+    const crowdN = t < T.started ? 0.35 : t < T.andThen ? 0.6 : 0.45;
+    this.walkAt.forEach((w, i) => {
+      const on = w.on < crowdN, x = ((w.x + t * w.v + 150) % 300 + 300) % 300 - 150, bob = 0.06 * Math.abs(Math.sin(t * 6 * Math.abs(w.v) + w.ph));
+      const ss = on && Math.hypot(x - START.x, w.z - START.z) > 9 && !(Math.abs(x) < 6 && w.z > -16 && w.z < -2) ? 1 : 0;
+      gm.compose(gv.set(x, groundAt(x, w.z) + bob, w.z), gq.set(0, 0, 0, 1), gs.set(ss, ss, ss));
+      this.walkers.setMatrixAt(i, gm); this.wheads.setMatrixAt(i, gm);
+    });
+    this.walkers.instanceMatrix.needsUpdate = true; this.wheads.instanceMatrix.needsUpdate = true;
     // gulls wheeling over the water
     this.birds.forEach((b, i) => {
-      const a = t * (0.3 + i * 0.03) + i * 1.3, R = 10 + i * 4;
-      b.position.set(Math.cos(a) * R + (i - 3) * 6, 12 + i * 1.6 + Math.sin(t + i), 8 + Math.sin(a) * R * 0.5);
+      const a = t * (0.3 + i * 0.03) + i * 1.3, R = 10 + (i % 8) * 4;
+      b.position.set(Math.cos(a) * R + (i - 8) * 6, 9 + (i % 8) * 1.6 + Math.sin(t + i), (i < 8 ? 8 : -24) + Math.sin(a) * R * 0.5);
       b.rotation.y = -a; const f = Math.sin(t * 8 + i) * 0.5;
       b.children.forEach((w) => { if (w.name === "l") w.rotation.z = f; else if (w.name === "r") w.rotation.z = -f; });
     });
