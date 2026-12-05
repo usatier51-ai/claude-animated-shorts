@@ -227,6 +227,9 @@ def sfx():
 
 def voice():
     mp3 = os.path.join(PROJ, "voice", "brian.mp3")
+    if not os.path.exists(mp3):
+        print("  (no voice/brian.mp3 yet: mixing without the narration)")
+        return np.zeros(N)
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp3, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).astype(np.float64)

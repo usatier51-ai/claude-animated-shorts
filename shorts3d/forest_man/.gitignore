@@ -6,3 +6,4 @@ out/*.wav
 out/test
 out/dbg
 out/render.done
+out/*_preview*.mp4
