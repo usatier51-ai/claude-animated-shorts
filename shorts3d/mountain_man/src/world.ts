@@ -194,7 +194,7 @@ export class World {
     const V = VILLAGE;
     const HUTS: [number, number, number][] = [[9, -47.5, -0.2], [-12, -63, 0.3], [12, -53, -0.3], [-6, -60, 0.05], [7, -61, -0.1], [-22, -60, 0.4], [17, -59, -0.4], [0, -66, 0], [-24, -50, 0.5], [24, -50, -0.5], [-20, -44, 0.3]];
     HUTS.forEach(([x, z, ry]) => hut(V.x + x, z, 4 + r() * 1.5, 3.4 + r(), ry));
-    hut(-2.5, -49.5, 3.6, 3.0, 0.1); // their home, behind the cot
+    hut(-3.6, -50.2, 3.6, 3.0, 0.1); // their home, behind the cot
     // the cot outside the hut, the well, haystacks
     sol.box(2.0, 0.08, 1.0, "#d9c9a0", 1.2, groundAt(1.2, -51.8, 0) + 0.55, -51.8); for (const [dx, dz] of [[-0.9, -0.42], [0.9, -0.42], [-0.9, 0.42], [0.9, 0.42]]) sol.box(0.1, 0.55, 0.1, "#6b4a32", 1.2 + dx, groundAt(1.2, -51.8, 0) + 0.27, -51.8 + dz);
     sol.cyl(1.0, 1.0, 0.9, "#b8aa94", -8, groundAt(-8, -55, 0) + 0.45, -55, 16); sol.cyl(0.75, 0.75, 0.92, "#3a5a6a", -8, groundAt(-8, -55, 0) + 0.46, -55, 16);
@@ -319,7 +319,7 @@ export class World {
     // the map look: routes and labels only there
     const map = shotIdx === 3 || shotIdx === 9;
     this.mapLabels.visible = map;
-    this.routeRed.visible = map; this.routeGreen.visible = shotIdx === 9 && t > T.km15 - 0.6;
+    this.routeRed.visible = map && (shotIdx === 9 || t > T.around - 0.1); this.routeGreen.visible = shotIdx === 9 && t > T.km15 - 0.6;
     const red = shotIdx === 3 ? ease(seg(t, T.around - 0.1, T.km55 + 0.2)) : 1, green = ease(seg(t, T.km15 - 0.6, T.km15 + 0.1));
     const ri = this.routeRed.geometry.index!.count, gi = this.routeGreen.geometry.index!.count;
     this.routeRed.geometry.setDrawRange(0, Math.floor((ri * red) / 6) * 6); this.routeGreen.geometry.setDrawRange(0, Math.floor((gi * green) / 6) * 6);

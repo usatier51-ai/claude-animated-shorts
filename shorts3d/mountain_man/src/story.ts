@@ -51,7 +51,7 @@ export const PW = 4.5, PZ0 = -38, PZ1 = 38;
 /** how far he has carved (0..1): a dent by the time people laugh, the whole pass after 22 years */
 export function carveAt(t: number) {
   if (t < T.hammer) return 0;
-  if (t < T.for22) return 0.03 + 0.05 * seg(t, T.hammer, T.for22);
+  if (t < T.for22) return 0.08 * seg(t, T.hammer, T.for22);
   return Math.min(1, 0.08 + 0.92 * ease(seg(t, T.for22 + 0.1, T.about110 - 0.2)));
 }
 export const carveFront = (p: number) => lerp(PZ0, PZ1, p);
@@ -109,7 +109,7 @@ export const SHOTS: Shot[] = [
   // 4 the road around it, 55 km: a map-like look straight down, the red route drawing itself round the east end
   sh(T.road - 0.1, T.so - 0.1, [[T.road - 0.1, A(36, 340, 0), A(36, 0, 0)], [T.so - 0.1, A(40, 380, 0), A(40, 0, 0)]], "ridge", undefined, MAPUP),
   // 5 so in 1960 he picked up a hammer: Dashrath at the foot of the rock where the pass will be
-  sh(T.so - 0.1, T.people - 0.1, [[T.so - 0.1, A(1.5, 2.0, -48.6), A(0.8, 1.4, -40)], [T.people - 0.1, A(1.0, 2.0, -45.6), A(0.7, 1.5, -38)]], "ridge"),
+  sh(T.so - 0.1, T.people - 0.1, [[T.so - 0.1, A(1.5, 2.0, -48.6), A(0.8, 1.4, -40)], [T.people - 0.1, A(1.1, 2.1, -46.6), A(0.7, 1.8, -38)]], "ridge"),
   // 6 people called him crazy: the villagers laugh in front, he chips away behind them
   sh(T.people - 0.1, T.kept - 0.1, [[T.people - 0.1, G(9.2, 1.7, -57.2), G(1.4, 1.4, -42)], [T.kept - 0.1, G(8.6, 1.7, -56.4), G(1.2, 1.4, -42)]], "ridge"),
   // 7 he kept going: rain, then night, still hammering
