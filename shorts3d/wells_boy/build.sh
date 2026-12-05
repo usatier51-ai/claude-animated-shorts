@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build DR. DID YOU KNOW: THE 6-YEAR-OLD WHO BUILT WELLS: bundle, render 949 frames at 1440x2560 in headless Chromium,
+# Build DR. DID YOU KNOW: THE 6-YEAR-OLD WHO BUILT WELLS: bundle, render 1060 frames at 1440x2560 in headless Chromium,
 # mix sound under the ElevenLabs narration (voice/brian.mp3, voice Brian), mux.
 set -euo pipefail
 cd "$(dirname "$0")"
