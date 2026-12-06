@@ -111,7 +111,7 @@ export const SHOTS: Shot[] = [
   sh(T.petrov2 - 0.1, T.sometimes - 0.1, [[T.petrov2 - 0.1, Y(395.2, 1.3, 1.6), Y(399.2, 2.4, -3.2)], [T.world2 - 0.1, Y(395.8, 1.35, 0.9), Y(399.2, 2.4, -3.2)], [T.y98 + 0.4, Y(394, 6.5, 18), Y(400, 3.5, -6)], [T.sometimes - 0.1, Y(395, 5.5, 15), Y(400, 3.4, -6)]], "yard"),
   // 13 sometimes the bravest thing is not to press the button: the Dr. by the red button, finger raised
   sh(T.sometimes - 0.1, DUR + 0.1, [[T.sometimes - 0.1, A(-0.9, 1.75, 1.6), A(-0.55, 1.2, -1.0)], [DUR, A(-0.75, 1.7, 1.1), A(-0.55, 1.2, -1.0)]], "bunker",
-    { mode: "host", p: [0.1, -0.05, 2.4], h: 0.5, pop: T.sometimes - 0.08, salute: T.bravest, wink: T.follow + 0.2 }),
+    { mode: "host", p: [0.1, -0.05, 2.4], h: 0.5, pop: T.sometimes - 0.08, taps: [T.bravest, T.button], wink: T.follow + 0.2 }),
 ];
 export const KICKS: [number, number][] = [[T.alarm, 0.45], [T.five, 0.3], [T.hits, 0.25]];
 export const FLASHES: number[] = [];
