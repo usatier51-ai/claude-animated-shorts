@@ -268,6 +268,7 @@ export class World {
       g.fillStyle = "#8a5a0a"; g.font = "900 64px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("PEACE", 256, 220); g.font = "900 78px sans-serif"; g.fillText("2004", 256, 300);
     });
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.08, 40), [new THREE.MeshBasicMaterial({ color: "#d8a020" }), new THREE.MeshBasicMaterial({ map: face }), new THREE.MeshBasicMaterial({ map: face })]);
+    face.center.set(0.5, 0.5); face.rotation = Math.PI / 2; // cap UVs run sideways once the disc stands up: keep the text upright
     disc.rotation.x = Math.PI / 2; this.medal.add(disc);
     const rib = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.9), new THREE.MeshBasicMaterial({ color: "#2f78c4", side: THREE.DoubleSide })); rib.position.y = 0.95; this.medal.add(rib);
     const rib2 = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.9), new THREE.MeshBasicMaterial({ color: "#fbf7ee", side: THREE.DoubleSide })); rib2.position.set(0, 0.95, 0.002); this.medal.add(rib2);

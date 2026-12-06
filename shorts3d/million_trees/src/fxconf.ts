@@ -34,3 +34,31 @@ export function DRESS() {
   g.add(clutter(286, -4, gy, 5));
   return g;
 }
+
+// ---------------- macro close-ups and holograms ----------------
+import { Holo, type Insert } from "./lib/fx";
+import type { World } from "./world";
+const MY = groundY(MEDAL.x, MEDAL.z) + MEDAL.y;
+/** macro close-ups with a racked, very shallow focus */
+export const INSERTS: Insert[] = [
+  // the nursery: down among the seedling pots, focus racks from the seedlings out to the shade net and trees
+  { t0: T.y77 + 0.6, t1: T.green - 0.12, from: [[598.7, 0.5, -5.7], [600.4, 0.22, -7.3]], to: [[599.1, 0.46, -5.85], [600.6, 0.22, -7.3]], focus: [1.3, 9], rack: [T.y77 + 1.0, T.y77 + 1.4], cInf: 40 },
+  // the Nobel medal turning in close-up, the green hills melting behind it
+  { t0: T.nobel + 0.25, t1: T.her - 0.12, from: [[3.1, MY + 0.25, -3.8], [2.0, MY, -6.0]], to: [[2.85, MY + 0.15, -4.0], [2.0, MY, -6.0]], focus: [9, 2.3], rack: [T.nobel + 0.3, T.nobel + 0.75], cInf: 38 },
+];
+/** a cyan hologram of the forest that stood on the far slopes, rising over the stumps once it has gone */
+export function makeExtras(world: World) {
+  const group = new THREE.Group();
+  const src = new THREE.Group();
+  for (const f of (world as any).forest as { tree: THREE.Object3D }[]) { const c = f.tree.clone(); c.rotation.set(0, 0, 0); c.scale.setScalar(1); src.add(c); }
+  const ghost = new Holo(src, "#6ff4ff", false);
+  group.add(ghost.group);
+  return {
+    group,
+    update(t: number, _cam: THREE.Camera) {
+      const on = seg(t, T.forests + 0.2, T.forests + 0.45) * (1 - seg(t, T.women - 0.3, T.women - 0.1));
+      ghost.update(t, on, seg(t, T.forests + 0.2, T.forests + 1.1));
+    },
+  };
+}
+const seg = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));

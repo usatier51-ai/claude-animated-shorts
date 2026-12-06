@@ -41,64 +41,86 @@ export class MotionBlur extends Effect {
 // ---------------------------------------------------------------- camera rig
 export type CamOut = { pos: THREE.Vector3; look: THREE.Vector3; roll: number; up?: number[]; idx: number; t0: number; t1: number; [k: string]: any };
 export type RigOpts = { whip?: number; whipFrames?: number; push?: number; bank?: number; drift?: number; arrive?: number; arriveT?: number; noWhip?: number[]; noPush?: number[]; noArrive?: number[] };
+/** A macro close-up cut into a shot: the camera glides from -> to, with a very shallow depth of field whose focus
+ *  racks from focus[0] to focus[1] (metres along the view) between rack[0] and rack[1] (seconds). */
+export type Insert = { t0: number; t1: number; from: [number[], number[]]; to: [number[], number[]]; focus?: [number, number]; rack?: [number, number]; cInf?: number; fov?: number };
 /** Pose of the camera after the rig: base pose from cameraAt, then (in camera space) yaw for the whip, roll, FOV scale. */
-export type RigPose = CamOut & { yaw: number; pitch: number; fovK: number; yawRate: number };
+export type RigPose = CamOut & { yaw: number; pitch: number; fovK: number; yawRate: number; cut: number; focusD?: number; macro?: boolean };
+type Cut = { t0: number; t1: number; shot: number; ins: Insert | null; fresh: boolean };
 
 export class Rig {
   o: Required<RigOpts>;
-  constructor(public cameraAt: (t: number) => CamOut, public shots: { t0: number; t1: number }[], opts: RigOpts = {}) {
+  cuts: Cut[] = [];
+  constructor(public cameraAt: (t: number) => CamOut, public shots: { t0: number; t1: number }[], opts: RigOpts = {}, public inserts: Insert[] = []) {
     this.o = { whip: 0.55, whipFrames: 3, push: 0.13, bank: 0.1, drift: 0.005, arrive: 0.22, arriveT: 0.7, noWhip: [], noPush: [], noArrive: [], ...opts };
+    shots.forEach((s, i) => {
+      let t = s.t0, fresh = true;
+      for (const ins of [...inserts].sort((a, b) => a.t0 - b.t0)) {
+        if (ins.t0 < s.t0 || ins.t0 >= s.t1) continue;
+        if (ins.t0 > t) this.cuts.push({ t0: t, t1: ins.t0, shot: i, ins: null, fresh });
+        this.cuts.push({ t0: ins.t0, t1: Math.min(ins.t1, s.t1), shot: i, ins, fresh: false });
+        t = Math.min(ins.t1, s.t1); fresh = false;
+      }
+      if (t < s.t1) this.cuts.push({ t0: t, t1: s.t1, shot: i, ins: null, fresh });
+    });
   }
-  /** the story camera plus a fast settling 'arrival' swoop at the start of each shot (back, aside and up, eased out) */
-  base(t: number): CamOut {
-    const c = this.cameraAt(t);
-    const s = this.shots[c.idx];
-    if (c.idx > 0 && !this.o.noArrive.includes(c.idx)) {
-      const u = seg(t, s.t0, s.t0 + this.o.arriveT), k = Math.pow(1 - u, 3);
+  cutAt(t: number) { let i = this.cuts.findIndex((c) => t >= c.t0 && t < c.t1); if (i < 0) i = t < this.cuts[0].t0 ? 0 : this.cuts.length - 1; return i; }
+  /** the story camera (or an insert) plus a fast settling 'arrival' swoop at the start of each shot */
+  base(t: number): CamOut & { cut: number } {
+    const c = this.cameraAt(t) as CamOut & { cut: number };
+    const ci = this.cutAt(t), K = this.cuts[ci];
+    c.cut = ci;
+    if (K.ins) {
+      const I = K.ins, u = sm(seg(t, K.t0, K.t1));
+      c.pos = new THREE.Vector3().fromArray(I.from[0]).lerp(new THREE.Vector3().fromArray(I.to[0]), u);
+      c.look = new THREE.Vector3().fromArray(I.from[1]).lerp(new THREE.Vector3().fromArray(I.to[1]), u);
+      c.cInf = I.cInf ?? 34; (c as any).macro = true; (c as any).fovIns = I.fov ?? 1;
+      if (I.focus) { const r = I.rack ?? [K.t0 + 0.35 * (K.t1 - K.t0), K.t0 + 0.6 * (K.t1 - K.t0)]; (c as any).focusD = I.focus[0] + (I.focus[1] - I.focus[0]) * sm(seg(t, r[0], r[1])); }
+      return c;
+    }
+    if (ci > 0 && K.fresh && !this.o.noArrive.includes(K.shot)) {
+      const u = seg(t, K.t0, K.t0 + this.o.arriveT), k = Math.pow(1 - u, 3);
       if (k > 0) {
         const f = c.look.clone().sub(c.pos), d = f.length(); f.normalize();
         const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0));
         if (r.lengthSq() < 1e-6) r.set(1, 0, 0); else r.normalize();
-        const side = c.idx % 2 ? 1 : -1;
+        const side = K.shot % 2 ? 1 : -1;
         c.pos = c.pos.clone().addScaledVector(f, -this.o.arrive * d * k).addScaledVector(r, side * this.o.arrive * 0.8 * d * k).add(new THREE.Vector3(0, this.o.arrive * 0.35 * d * k, 0));
       }
     }
     return c;
   }
-  /** yaw offset (rad) of the whip at time t, for the shot `idx` that t falls in */
-  whipYaw(t: number, idx: number) {
-    const W = this.o.whipFrames / 30, A = this.o.whip, s = this.shots[idx];
+  /** no whip into a cut that continues its shot's move (listed in noWhip, by shot index) */
+  private whips(i: number) { const K = this.cuts[i]; return !(K.fresh && this.o.noWhip.includes(K.shot)); }
+  /** yaw offset (rad) of the whip at time t, inside cut ci */
+  whipYaw(t: number, ci: number) {
+    const W = this.o.whipFrames / 30, A = this.o.whip, s = this.cuts[ci];
     let y = 0;
-    const nxt = this.shots[idx + 1];
-    if (nxt && !this.o.noWhip.includes(idx + 1)) { const u = seg(t, s.t1 - W, s.t1); y += A * u * u * (idx % 2 ? -1 : 1) * (u > 0 ? 1 : 0); }
-    if (idx > 0 && !this.o.noWhip.includes(idx)) { const u = seg(t, s.t0, s.t0 + W); const v = 1 - u; y -= A * v * v * ((idx - 1) % 2 ? -1 : 1); }
+    if (this.cuts[ci + 1] && this.whips(ci + 1)) { const u = seg(t, s.t1 - W, s.t1); y += A * u * u * (ci % 2 ? -1 : 1); }
+    if (ci > 0 && this.whips(ci)) { const u = seg(t, s.t0, s.t0 + W); const v = 1 - u; y -= A * v * v * ((ci - 1) % 2 ? -1 : 1); }
     return y;
   }
   pose(t: number): RigPose {
     const c = this.base(t) as RigPose;
-    const s = this.shots[c.idx];
-    // push-in over the shot (narrowing FOV: no risk of flying through a set)
+    const s = this.cuts[c.cut];
     const L = s.t1 - s.t0;
-    c.fovK = this.o.noPush.includes(c.idx) ? 1 : 1 - this.o.push * Math.min(1, L / 3) * sm(seg(t, s.t0, s.t1));
-    // pan rate (rad/s) of the base camera inside this shot, for banking
+    c.fovK = (this.o.noPush.includes(s.shot) ? 1 : 1 - (s.ins ? 0.08 : this.o.push) * Math.min(1, L / 3) * sm(seg(t, s.t0, s.t1))) * ((c as any).fovIns ?? 1);
     const dt = 2 / 30, ta = Math.max(s.t0, t - dt), tb = Math.min(s.t1 - 1e-4, t + dt);
     let rate = 0;
     if (tb > ta) {
       const A = this.base(ta), B = this.base(tb);
-      if (A.idx === c.idx && B.idx === c.idx) {
+      if (A.cut === c.cut && B.cut === c.cut) {
         const fa = A.look.clone().sub(A.pos).normalize(), fb = B.look.clone().sub(B.pos).normalize();
         const right = new THREE.Vector3().crossVectors(fa, new THREE.Vector3(0, 1, 0));
         if (right.lengthSq() < 1e-6) right.set(1, 0, 0); else right.normalize();
         rate = fb.clone().sub(fa).dot(right) / (tb - ta);
       }
     }
-    c.yaw = this.whipYaw(t, c.idx);
-    const W = this.o.whipFrames / 30;
-    c.yawRate = (this.whipYaw(Math.min(t + 0.5 / 30, s.t1 - 1e-4), c.idx) - this.whipYaw(Math.max(t - 0.5 / 30, s.t0), c.idx)) / (1 / 30);
-    if (t - s.t0 < 0.5 / 30 && c.idx > 0) c.yawRate = (this.whipYaw(t + 1 / 30, c.idx) - c.yaw) * 30;
-    void W;
+    c.yaw = this.whipYaw(t, c.cut);
+    c.yawRate = (this.whipYaw(Math.min(t + 0.5 / 30, s.t1 - 1e-4), c.cut) - this.whipYaw(Math.max(t - 0.5 / 30, s.t0), c.cut)) / (1 / 30);
+    if (t - s.t0 < 0.5 / 30 && c.cut > 0) c.yawRate = (this.whipYaw(t + 1 / 30, c.cut) - c.yaw) * 30;
     c.pitch = 0;
-    c.roll = (c.roll ?? 0) + clamp(-this.o.bank * rate, -0.055, 0.055) + this.o.drift * Math.sin(t * 0.83 + c.idx) + 0.5 * this.o.drift * Math.sin(t * 1.9)
+    c.roll = (c.roll ?? 0) + clamp(-this.o.bank * rate, -0.055, 0.055) + this.o.drift * Math.sin(t * 0.83 + c.cut) + 0.5 * this.o.drift * Math.sin(t * 1.9)
       - 0.12 * Math.sign(c.yaw) * Math.min(1, Math.abs(c.yaw) / this.o.whip);
     return c;
   }
@@ -118,10 +140,9 @@ export class Rig {
     const hfov = 2 * Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect);
     const v = new THREE.Vector2(-(c.yawRate / 30) / hfov, 0);   // whip: positive yaw turns left, the picture slides right
     const p = this.pose(Math.max(0, t - 1 / 30));
-    if (p.idx === c.idx) {
+    if (p.cut === c.cut) {
       const prev = cam.clone(); this.apply(prev, { ...p, yaw: 0, roll: p.roll } as RigPose, fov0);
       const cur = cam.clone(); this.apply(cur, { ...c, yaw: 0 } as RigPose, fov0);
-      // screen motion of a point at the look distance in front of the current camera
       const fwd = new THREE.Vector3(); cur.getWorldDirection(fwd);
       const d = Math.max(0.5, c.look.clone().sub(c.pos).length());
       const P = cur.position.clone().addScaledVector(fwd, d);
@@ -133,6 +154,77 @@ export class Rig {
     if (v.length() < 0.004) v.set(0, 0);
     return v;
   }
+}
+
+// ---------------------------------------------------------------- holograms / x-ray ghosts
+const holoVert = /* glsl */ `
+varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main() {
+  vec4 w = modelMatrix * vec4(position, 1.0);
+  vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vV = cameraPosition - w.xyz;
+  gl_Position = projectionMatrix * viewMatrix * w;
+}`;
+const holoFrag = /* glsl */ `
+uniform vec3 uCol; uniform float uT; uniform float uAmt; uniform float uCut; uniform float uLine; uniform float uGain;
+varying vec3 vN; varying vec3 vV; varying vec3 vW;
+void main() {
+  if (vW.y > uCut) discard;
+  float fres = uLine > 0.5 ? 1.0 : pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.7);
+  float scan = 0.62 + 0.38 * sin(vW.y * 26.0 - uT * 7.0);
+  float band = smoothstep(uCut - 0.25, uCut, vW.y);
+  float a = uAmt * ((uLine > 0.5 ? 0.85 : 0.14 + 0.75 * fres) * scan + band * 0.9);
+  gl_FragColor = vec4(uCol * (1.0 + band * 1.6), min(1.0, a * uGain));
+}`;
+/** A glowing cyan hologram / x-ray ghost of a set of meshes (built from their geometries), revealed by a rising scan
+ *  line. xray = drawn through solid ground and walls. */
+export class Holo {
+  group = new THREE.Group();
+  mats: THREE.ShaderMaterial[] = [];
+  y0 = 0; y1 = 1;
+  constructor(src: THREE.Object3D, public color = "#5ff6ff", public xray = false, public gain = 1) {
+    const box = new THREE.Box3().setFromObject(src); this.y0 = box.min.y - 0.05; this.y1 = box.max.y + 0.3;
+    src.updateMatrixWorld(true);
+    const mk = (line: boolean) => {
+      const m = new THREE.ShaderMaterial({ vertexShader: holoVert, fragmentShader: holoFrag, transparent: true, depthWrite: false, depthTest: !xray, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+        uniforms: { uCol: { value: new THREE.Color(color) }, uT: { value: 0 }, uAmt: { value: 0 }, uCut: { value: 0 }, uLine: { value: line ? 1 : 0 }, uGain: { value: gain } } });
+      this.mats.push(m); return m;
+    };
+    const fill = mk(false), line = mk(true);
+    src.traverse((o: any) => {
+      if (!o.isMesh) return;
+      const m = new THREE.Mesh(o.geometry, fill); m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); m.matrixWorldNeedsUpdate = true; m.layers.set(NOINK); m.renderOrder = 50; m.frustumCulled = false;
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), line); e.matrixAutoUpdate = false; e.matrix.copy(o.matrixWorld); e.matrixWorldNeedsUpdate = true; e.layers.set(NOINK); e.renderOrder = 51; e.frustumCulled = false;
+      this.group.add(m, e);
+    });
+    this.group.visible = false;
+  }
+  /** amt 0..1 (with a flicker as it switches on), reveal 0..1 (the scan line rising through it) */
+  update(t: number, amt: number, reveal: number) {
+    this.group.visible = amt > 0.01;
+    const flick = amt < 1 && amt > 0 ? (Math.sin(t * 97) > 0 ? 1 : 0.45) : 1;
+    for (const m of this.mats) { m.uniforms.uT.value = t; m.uniforms.uAmt.value = amt * flick; m.uniforms.uCut.value = this.y0 + (this.y1 - this.y0) * reveal; }
+  }
+}
+
+/** a yellow tape measure laid from a to b (lifted dy above both), unrolling with update(u) */
+export class Tape {
+  mesh: THREE.Mesh; tex: THREE.CanvasTexture; L: number;
+  constructor(a: THREE.Vector3, b: THREE.Vector3, width = 0.6, ticks = 22) {
+    const cv = document.createElement("canvas"); cv.width = 512; cv.height = 64; const g = cv.getContext("2d")!;
+    g.fillStyle = "#ffd23a"; g.fillRect(0, 0, 512, 64); g.fillStyle = "#1b1b1b";
+    for (let i = 0; i < 16; i++) { const x = i * 32; g.fillRect(x, 0, 3, i % 4 === 0 ? 34 : 18); g.fillRect(x, 64 - (i % 4 === 0 ? 34 : 18), 3, 64); }
+    g.fillRect(0, 0, 512, 4); g.fillRect(0, 60, 512, 4);
+    this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.wrapS = THREE.RepeatWrapping; this.tex.anisotropy = 8;
+    this.L = a.distanceTo(b);
+    const geo = new THREE.PlaneGeometry(1, width); geo.translate(0.5, 0, 0); geo.rotateX(-Math.PI / 2);
+    this.mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: this.tex, emissive: new THREE.Color("#5a4400"), polygonOffset: true, polygonOffsetFactor: -4 }));
+    this.mesh.position.copy(a); this.mesh.receiveShadow = true;
+    const d = b.clone().sub(a); this.mesh.rotation.order = "YXZ"; this.mesh.rotation.y = -Math.atan2(d.z, d.x); this.mesh.rotation.z = Math.atan2(d.y, Math.hypot(d.x, d.z));
+    this.tex.repeat.x = ticks / 16;
+    this.mesh.visible = false;
+    void ticks;
+  }
+  update(u: number) { this.mesh.visible = u > 0.001; this.mesh.scale.x = Math.max(0.001, u * this.L); this.tex.repeat.x = (u * this.L) / (this.L / 4); }
 }
 
 // ---------------------------------------------------------------- clouds + moon

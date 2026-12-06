@@ -1,10 +1,11 @@
+import { buildHandProp, is3d, magnifier3d, piggy3d, sapling3d } from "./lib/props3d";
 import { hop as fxHop, sinceChange } from "./lib/fx";
 // The cast. Dr. Did You Know is the user's own picture cut out as a flat card (dr.png, plus blink, wink and salute
 // variants made by scripts/cutout.py and scripts/salute.py): a card standing in the set whose cut-off bottom is sunk
 // into a sand mound or a bush. Jadav (a teenager in 1979, older by today) and the animals are lit cards (cardShade,
 // NOINK, yaw-only billboards) with hidden sun-facing twins on layer 6 that cast their shadows.
 import * as THREE from "three";
-import { Pen, bodyFront, type Outfit, type Expr, type Prop } from "./lib/toon";
+import { HAND, Pen, bodyFront, type Outfit, type Expr, type Prop } from "./lib/toon";
 import { cardShade, CARD_K } from "./lib/cardshade";
 import { NOINK } from "./lib/ink";
 import { T, MAPB, CLR, J0, groundY, seg, ease, back, inT, lerp, type DrPose } from "./story";
@@ -66,7 +67,16 @@ class Person {
     const tilt = Math.round((s.tilt ?? 0) * 2) / 2;
     const pk = Array.isArray(s.prop) ? `${s.prop[0]}${Math.round(s.prop[1] * 10)}` : String(s.prop);
     const key = `${o === this.o ? 0 : 1}|${s.expr}|${s.facing ?? 0}|${wave}|${blink}|${s.look ?? 0}|${tilt}|${s.sit}|${pk}|${s.headTilt ?? 0}`;
-    this.card.draw(key, (p) => bodyFront(p, o, { mode: s.sit ? "sit" : "stand", expr: s.expr, facing: s.facing ?? 0, wave, blink, look: s.look ?? 0, tilt, prop: s.prop ?? null, headTilt: s.headTilt ?? 0, seed: this.seed }));
+    HAND.on = false;
+    this.card.draw(key, (p) => bodyFront(p, o, { hide3d: true, mode: s.sit ? "sit" : "stand", expr: s.expr, facing: s.facing ?? 0, wave, blink, look: s.look ?? 0, tilt, prop: s.prop ?? null, headTilt: s.headTilt ?? 0, seed: this.seed }));
+    { const self = this as any;
+      if (!self.pg) { self.pg = new THREE.Group(); self.pgIn = new THREE.Group(); self.pgIn.position.z = 0.045; self.pg.add(self.pgIn); this.group.add(self.pg); self.pk = ""; }
+      if (self.pk !== key) {
+        self.pk = key;
+        self.pgIn.traverse((q: any) => q.geometry?.dispose()); self.pgIn.clear();
+        if (HAND.on && is3d(s.prop ?? null)) self.pgIn.add(buildHandProp(s.prop ?? null, HAND.x, HAND.y, HAND.u, SU, HAND.rot));
+      }
+      self.pg.rotation.copy(this.card.mesh.rotation); self.pg.scale.set(s.mirror ? -1 : 1, 1, 1); }
   }
 }
 /** an animal card walking along x at its own pace between two times (side view, mirrored by screen direction) */
@@ -123,7 +133,7 @@ class Dr {
     const s = 0.9 / 512, gg = new THREE.PlaneGeometry(0.9, 0.9); gg.translate((256 - 412) * s, (444 - 256) * s, 0);
     const gm = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }));
     gm.layers.set(NOINK);
-    this.glass = new THREE.Group(); this.glass.add(gm); this.glass.position.set(FIST.x, FIST.y, 0.01);
+    this.glass = new THREE.Group(); this.glass.add(gm); gm.visible = false; { const m3 = magnifier3d(); m3.traverse((q: any) => { if (q.material) q.material = q.material.clone(); q.userData.p3 = true; }); this.glass.add(m3); } this.glass.position.set(FIST.x, FIST.y, 0.01);
     // what hides the cut-off bottom of his card: a sand mound (the bare island) or a leafy bush (the forest)
     this.mound = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: "#e6cf9a" }));
     this.mound.receiveShadow = true;
@@ -149,6 +159,7 @@ class Dr {
     const host = pose.mode === "host";
     [this.card, this.glass.children[0] as THREE.Mesh].forEach((o) => { const mm = o.material as THREE.MeshBasicMaterial; mm.depthTest = !host; o.renderOrder = host ? 990 : 0; });
     this.glass.children[0].renderOrder = host ? 991 : 1;
+    this.body.traverse((q: any) => { if (q.userData.p3 && q.material) { q.material.depthTest = !host; q.renderOrder = host ? 992 : 0; } });
     this.glass.visible = pose.prop === "glass" && !sal;
     this.glass.rotation.z = 0.1 * Math.sin(t * 1.7) - 0.05;
     const bob = 0.012 * Math.sin(t * 2.3), snap = sal ? 0.05 * Math.exp(-(t - pose.salute!) * 7) * Math.sin((t - pose.salute!) * 30) : 0;

@@ -34,3 +34,28 @@ export function DRESS() {
   g.add(poles([[880, -26], [897, -28], [914, -28], [931, -26]], gy, 7));
   return g;
 }
+
+// ---------------- macro close-ups and holograms ----------------
+import { Holo, Tape, type Insert } from "./lib/fx";
+import type { World } from "./world";
+const sg = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const hr = (i: number, k: number) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const JY = JAR.y + 0.3;
+export const INSERTS: Insert[] = [
+  // coins dropping into the jar, close and shallow; the porch melts behind
+  { t0: T.d70 + 0.1, t1: T.well + 0.3, from: [[3.3, JY + 0.4, -3.45], [2.4, JY + 0.1, -5.2]], to: [[3.15, JY + 0.35, -3.6], [2.4, JY + 0.1, -5.2]], focus: [6, 1.95], rack: [T.d70 + 0.2, T.d70 + 0.6], cInf: 38 },
+  // the first water out of the spout
+  { t0: T.opened + 0.05, t1: T.school + 0.35, from: [[899.15, 1.2, -2.25], [900.0, 0.85, -3.45]], to: [[899.3, 1.15, -2.4], [900.0, 0.85, -3.45]], focus: [6, 1.45], rack: [T.opened + 0.1, T.opened + 0.45], cInf: 36 },
+];
+/** an x-ray of the well: the pipe going down through the ground to the water underneath */
+export function makeExtras(_world: World) {
+  const group = new THREE.Group(), src = new THREE.Group(), y0 = gy(PUMP.x, PUMP.z);
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 7.5, 14)); pipe.position.set(PUMP.x, y0 - 3.5, PUMP.z); src.add(pipe);
+  const aq = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12)); aq.scale.set(5.5, 0.8, 4); aq.position.set(PUMP.x, y0 - 7.6, PUMP.z); src.add(aq);
+  for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.03, 6, 18)); r.rotation.x = Math.PI / 2; r.position.set(PUMP.x, y0 - 0.6 - i * 1.15, PUMP.z); src.add(r); }
+  const xr = new Holo(src, "#6ff4ff", true, 1.6); group.add(xr.group);
+  return { group, update(t: number, _cam: THREE.Camera) {
+    const on = sg(t, T.y1999 + 0.2, T.y1999 + 0.45) * (1 - sg(t, T.opened - 0.25, T.opened - 0.02));
+    xr.update(t, on, sg(t, T.y1999 + 0.2, T.y1999 + 1.0));
+  } };
+}

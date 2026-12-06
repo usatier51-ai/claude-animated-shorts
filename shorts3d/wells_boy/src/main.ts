@@ -7,9 +7,9 @@ import { LensBlur } from "./lib/lensblur";
 import { GradeEffect, GRADES } from "./lib/grade";
 import { World } from "./world";
 import { Cast, drReady } from "./cast";
-import { cameraAt, captionAt, hudAt, moodAt, FPS, NF, SHOTS } from "./story";
+import { cameraAt, captionAt, hudAt, moodAt, FPS, NF, SHOTS, T } from "./story";
 import { MotionBlur, Rig, Clouds, Motes, Chips } from "./lib/fx";
-import { RIG, fxAt, CHIPS, MOTE_KINDS, WARM_K, DRESS } from "./fxconf";
+import { RIG, fxAt, CHIPS, MOTE_KINDS, WARM_K, DRESS, INSERTS, makeExtras } from "./fxconf";
 
 const q = new URLSearchParams(location.search);
 const WIDTH = Number(q.get("w") ?? 1080), HEIGHT = Math.round((WIDTH * 16) / 9);
@@ -29,7 +29,8 @@ const world = new World();
 const cast = new Cast();
 const clouds = new Clouds(), motes = new Motes(MOTE_KINDS);
 scene.add(world.root, cast.group, clouds.group, motes.group, DRESS());
-const rig = new Rig(cameraAt as any, SHOTS, RIG);
+const rig = new Rig(cameraAt as any, SHOTS, RIG, INSERTS);
+const extras = makeExtras(world); scene.add(extras.group); (window as any).extras = extras;
 const mblur = new MotionBlur();
 const HAZE = new THREE.Color("#b9cce2");
 
@@ -61,6 +62,7 @@ function renderFrame(f: number) {
   cam.updateMatrixWorld();
   world.update(t, cam, scene, c.set, c.look, c.idx);
   cast.update(t, cam, world, c.set, c.dr);
+  extras.update(t, cam);
   const fx = fxAt(t, c.set, moodAt(t) as any);
   if (scene.fog instanceof THREE.Fog) { scene.fog.color.lerp(HAZE, fx.haze ?? 0.3); scene.fog.near *= 0.7; scene.fog.far *= 0.78; }
   clouds.update(t, cam, new THREE.Color(fx.cloud ?? "#ffffff"), fx.cloudAmt ?? 1, fx.moon ?? 0, fx.moonDir);
@@ -68,7 +70,8 @@ function renderFrame(f: number) {
   mblur.dir = rig.blur(cam, c, t, FOV0);
   noInkFallback(scene);
   cam.getWorldDirection(fwd);
-  lens.focus = Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
+  lens.focus = c.focusD ?? Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
+  lens.maxCoC = c.macro ? 46 : 24;
   // depth precision: wide shots look hundreds of metres away, so push the near plane out (ice, drift, lanes and
   // the lakebed are centimetres apart and z-fight far away with a 0.1 m near plane)
   const focusD = Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
@@ -101,7 +104,7 @@ function renderFrame(f: number) {
 
 (window as any).renderFrame = renderFrame;
 (window as any).NF = NF;
-(window as any).world = world; (window as any).SHOTS = SHOTS;
+(window as any).world = world; (window as any).SHOTS = SHOTS; (window as any).T = T;
 drReady.then(() => {
   (window as any).ready = true;
   const f0 = q.get("f");

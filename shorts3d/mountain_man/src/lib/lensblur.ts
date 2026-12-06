@@ -100,6 +100,7 @@ export class LensBlur {
   }
   set focus(v: number) { this.pre.focus = v; this.main.focus = v; }
   set cInf(v: number) { this.pre.cInf = v; this.main.cInf = v; }
+  set maxCoC(v: number) { this.pre.uniforms.get("maxCoC")!.value = v; this.main.uniforms.get("maxCoC")!.value = v; }
   dispose() { this.pre.dispose(); this.main.dispose(); }
 }
 

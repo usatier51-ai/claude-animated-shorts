@@ -1,3 +1,4 @@
+import { buildHandProp, is3d, magnifier3d, piggy3d, sapling3d } from "./lib/props3d";
 import { hop as fxHop, sinceChange } from "./lib/fx";
 // The cast. Dr. Did You Know is the user's own picture cut out as a flat card (dr.png, plus blink and wink variants):
 // a card standing in the set whose cut-off bottom is hidden behind a heap of dry, cracked clods (where green shoots
@@ -5,7 +6,7 @@ import { hop as fxHop, sinceChange } from "./lib/fx";
 // firewood, and the women planting are lit cards (cardShade, NOINK, yaw-only billboards) with hidden sun-facing twins
 // on layer 6 that cast their shadows.
 import * as THREE from "three";
-import { Pen, bodyFront, type Outfit, type Expr, type Prop } from "./lib/toon";
+import { HAND, Pen, bodyFront, type Outfit, type Expr, type Prop } from "./lib/toon";
 import { cardShade, CARD_K } from "./lib/cardshade";
 import { NOINK } from "./lib/ink";
 import { T, WANG_STREAM, WANG_NURSERY, WANG_HILL, ROW, plantT, groundY, seg, ease, back, inT, lerp, hrand, type DrPose } from "./story";
@@ -74,7 +75,16 @@ class Person {
     const pk = Array.isArray(s.prop) ? `${s.prop[0]}${Math.round(s.prop[1] * 10)}` : String(s.prop);
     const walk = s.walk === undefined ? undefined : Math.round((s.walk % 1) * 16) / 16;
     const key = `${o === this.o ? 0 : 1}|${walk}|${s.expr}|${s.facing ?? 0}|${wave}|${blink}|${s.look ?? 0}|${tilt}|${s.sit}|${pk}|${s.headTilt ?? 0}`;
-    this.card.draw(key, (p) => bodyFront(p, o, { mode: s.sit ? "sit" : walk !== undefined ? "march" : "stand", phase: walk ?? 0, expr: s.expr, facing: s.facing ?? 0, wave, blink, look: s.look ?? 0, tilt, prop: s.prop ?? null, headTilt: s.headTilt ?? 0, seed: this.seed }));
+    HAND.on = false;
+    this.card.draw(key, (p) => bodyFront(p, o, { hide3d: true, mode: s.sit ? "sit" : walk !== undefined ? "march" : "stand", phase: walk ?? 0, expr: s.expr, facing: s.facing ?? 0, wave, blink, look: s.look ?? 0, tilt, prop: s.prop ?? null, headTilt: s.headTilt ?? 0, seed: this.seed }));
+    { const self = this as any;
+      if (!self.pg) { self.pg = new THREE.Group(); self.pgIn = new THREE.Group(); self.pgIn.position.z = 0.045; self.pg.add(self.pgIn); this.group.add(self.pg); self.pk = ""; }
+      if (self.pk !== key) {
+        self.pk = key;
+        self.pgIn.traverse((q: any) => q.geometry?.dispose()); self.pgIn.clear();
+        if (HAND.on && is3d(s.prop ?? null)) self.pgIn.add(buildHandProp(s.prop ?? null, HAND.x, HAND.y, HAND.u, SU, HAND.rot));
+      }
+      self.pg.rotation.copy(this.card.mesh.rotation); self.pg.scale.set(s.mirror ? -1 : 1, 1, 1); }
   }
 }
 // ---------------- Dr. Did You Know ----------------
@@ -104,13 +114,13 @@ class Dr {
     const s = 0.9 / 512, gg = new THREE.PlaneGeometry(0.9, 0.9); gg.translate((256 - 412) * s, (444 - 256) * s, 0);
     const gm = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }));
     gm.layers.set(NOINK);
-    this.glass = new THREE.Group(); this.glass.add(gm); this.glass.position.set(FIST.x, FIST.y, 0.01);
+    this.glass = new THREE.Group(); this.glass.add(gm); gm.visible = false; { const m3 = magnifier3d(); m3.traverse((q: any) => { if (q.material) q.material = q.material.clone(); q.userData.p3 = true; }); this.glass.add(m3); } this.glass.position.set(FIST.x, FIST.y, 0.01);
     // a seedling in a ball of earth, held up in the same fist
     const pc = document.createElement("canvas"); pc.width = pc.height = 512; drawSapling(pc.getContext("2d")!);
     const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace;
     const pgg = new THREE.PlaneGeometry(0.62, 0.62); pgg.translate(0.05, 0.2, 0);
     this.piggy = new THREE.Mesh(pgg, new THREE.MeshBasicMaterial({ map: pt, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }));
-    this.piggy.layers.set(NOINK); this.piggy.position.set(FIST.x, FIST.y, 0.02); this.piggy.renderOrder = 2;
+    this.piggy.layers.set(NOINK); (this.piggy.material as THREE.Material).visible = false; { const m3 = sapling3d(); m3.traverse((q: any) => { if (q.material) q.material = q.material.clone(); q.userData.p3 = true; }); m3.position.z = -0.02; this.piggy.add(m3); } this.piggy.position.set(FIST.x, FIST.y, 0.02); this.piggy.renderOrder = 2;
     // a heap of plastic (the hook) or of clean sand (the end) hides the cut-off bottom of his card
     this.mound = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 4), new THREE.MeshLambertMaterial({ color: "#8a7f74" })); this.mound.visible = false;
     // dry, cracked clods (the hook); green shoots burst out of them on "trees"
@@ -183,6 +193,7 @@ class Dr {
     const host = pose.mode === "host";
     [this.card, this.glass.children[0] as THREE.Mesh].forEach((o) => { const mm = o.material as THREE.MeshBasicMaterial; mm.depthTest = !host; o.renderOrder = host ? 990 : 0; });
     this.glass.children[0].renderOrder = host ? 991 : 1;
+    this.body.traverse((q: any) => { if (q.userData.p3 && q.material) { q.material.depthTest = !host; q.renderOrder = host ? 992 : 0; } });
     this.glass.visible = pose.prop === "glass" && !sal;
     this.piggy.visible = pose.prop === "sapling" && t < T.plantOne + 0.25;
     this.piggy.rotation.z = 0.05 * Math.sin(t * 2) - 0.1;

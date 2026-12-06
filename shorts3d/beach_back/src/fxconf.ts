@@ -28,3 +28,26 @@ export function DRESS() {
   const g = new THREE.Group();
   return g;
 }
+
+// ---------------- macro close-ups and holograms ----------------
+import { Holo, Tape, type Insert } from "./lib/fx";
+import type { World } from "./world";
+const sg = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const hr = (i: number, k: number) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+export const INSERTS: Insert[] = [
+  // down in the litter at his feet; focus racks from the plastic up to Afroz and his neighbour picking it up
+  { t0: T.elderly - 0.2, t1: T.every - 0.15, from: [[3.7, gy(3.7, -9.9) + 0.4, -9.8], [3.2, gy(3.2, -11) + 0.18, -11.0]], to: [[3.55, gy(3.5, -10) + 0.38, -9.95], [3.2, gy(3.2, -11) + 0.2, -11.0]], focus: [1.15, 2.4], rack: [T.elderly + 0.2, T.neighbour + 0.1], cInf: 36 },
+];
+/** x-ray: the turtle eggs glowing under the sand before they hatch */
+export function makeExtras(_world: World) {
+  const group = new THREE.Group(), src = new THREE.Group();
+  const NESTS = [[-2.2, -9.5], [1.4, -10.4], [-0.2, -12.2], [3.0, -8.6], [-4.0, -11.0]];
+  NESTS.forEach(([nx, nz], k) => {
+    for (let i = 0; i < 14; i++) { const a = hr(i + k * 20, 1) * 6.28, r = hr(i + k * 20, 2) * 0.22; const e = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8)); e.position.set(nx + Math.cos(a) * r, gy(nx, nz) - 0.1 - hr(i + k * 20, 3) * 0.12, nz + Math.sin(a) * r); src.add(e); }
+  });
+  const xr = new Holo(src, "#5ff6ff", true, 3); group.add(xr.group);
+  return { group, update(t: number, _cam: THREE.Camera) {
+    const on = sg(t, T.andThen + 0.15, T.andThen + 0.4) * (1 - sg(t, T.hatched - 0.1, T.hatched + 0.2));
+    xr.update(t, on, sg(t, T.andThen + 0.15, T.andThen + 0.8));
+  } };
+}
