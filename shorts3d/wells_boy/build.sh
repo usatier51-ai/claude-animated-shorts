@@ -16,5 +16,5 @@ wait
 python3 scripts/audio.py out/mix.wav
 ffmpeg -y -loglevel error -framerate 30 -i out/frames/f%05d.jpg -i out/mix.wav \
   -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart \
-  -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -shortest out/wells_boy.mp4
+  -af "acompressor=threshold=-22dB:ratio=4:attack=5:release=150:makeup=5,loudnorm=I=-14:TP=-1.5:LRA=2" -c:a aac -b:a 192k -ar 48000 -shortest out/wells_boy.mp4
 echo "out/wells_boy.mp4"

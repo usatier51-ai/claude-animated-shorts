@@ -24,6 +24,7 @@ uniform vec3 gradeTintM;
 uniform vec3 gradeTintH;
 uniform vec2 gradeVig;      // x = strength k, y = start radius r0
 uniform float gradeAmount;
+uniform vec3 gradeWB;      // white balance gains on the encoded input (cools the warm sets)
 
 vec3 gradeEncode(vec3 c) {   // linear -> sRGB
   c = clamp(c, 0.0, 1.0);
@@ -48,7 +49,8 @@ float gradeCurve(float v) {
 
 void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
   vec3 src = gradeEncode(inputColor.rgb);
-  vec3 c = vec3(gradeCurve(src.r), gradeCurve(src.g), gradeCurve(src.b));
+  vec3 w = clamp(src * gradeWB, 0.0, 1.0);
+  vec3 c = vec3(gradeCurve(w.r), gradeCurve(w.g), gradeCurve(w.b));
   const vec3 W = vec3(0.2126, 0.7152, 0.0722);
   float y = dot(c, W);
   float wS = 1.0 - smoothstep(0.0, 0.55, y);
@@ -124,6 +126,7 @@ export class GradeEffect extends Effect {
         ["gradeTintH", new Uniform(tintRGB(...p.tintH))],
         ["gradeVig", new Uniform(new Vector2(...p.vig))],
         ["gradeAmount", new Uniform(amount)],
+        ["gradeWB", new Uniform(new Vector3(1, 1, 1))],
       ]),
     });
   }
@@ -145,6 +148,7 @@ export class GradeEffect extends Effect {
     u.get("gradeTintH")!.value = tintRGB(...r.tintH);
     (u.get("gradeVig")!.value as Vector2).set(...r.vig);
   }
+  set wb(v: number[]) { (this.uniforms.get("gradeWB")!.value as Vector3).set(v[0], v[1], v[2]); }
   get amount() { return this.uniforms.get("gradeAmount")!.value as number; }
   set amount(v: number) { this.uniforms.get("gradeAmount")!.value = v; }
 }
@@ -166,7 +170,22 @@ export const GRADE_GOLDEN2: GradeParams = {
   tintS: [0.02, 0.002], tintM: [0, 0], tintH: [-0.012, 0.006],
   vig: [0.2, 0.4],
 };
-export const GRADES: Record<"day" | "golden", GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2 };
+// Round 3 (style study 2, 2026-12-06): the reference shorts sit near-neutral (median R-B +0.03, mean luma ~0.42-0.48)
+// while ours ran orange (+0.18..+0.36) and bright (~0.6). Lower mids, deeper darks, blue shadows / cool mids, warmth only
+// left in the highlights (the sun-lit surfaces).
+export const GRADE_DAY3: GradeParams = {
+  ky: [0, 0.07, 0.2, 0.46, 0.75, 0.92, 1],
+  sat: [1.02, 1.06, 0.98],
+  tintS: [0.045, -0.018], tintM: [0.03, -0.022], tintH: [0.004, 0.006],
+  vig: [0.16, 0.42],
+};
+export const GRADE_GOLDEN3: GradeParams = {
+  ky: [0, 0.065, 0.19, 0.45, 0.74, 0.915, 1],
+  sat: [1.0, 1.1, 1.08],
+  tintS: [0.05, -0.006], tintM: [0.012, -0.006], tintH: [-0.012, 0.012],
+  vig: [0.22, 0.4],
+};
+export const GRADES: Record<"day" | "golden", GradeParams> = { day: GRADE_DAY3, golden: GRADE_GOLDEN3 };
 /** One strength (0..1, the effect's `amount`) per preset, set against the NEW world (bridge_world, 2026-10-31): full-strength
  *  presets overshot (day median Y' .59-.67 vs target .571, golden .58 vs .52); day 0.65 / golden 0.45 land at
  *  .54-.62 / ~.52. Re-fit the presets (grade.md 5.C) after the merge and raise these again. */

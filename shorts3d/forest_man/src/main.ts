@@ -8,6 +8,8 @@ import { GradeEffect, GRADES } from "./lib/grade";
 import { World } from "./world";
 import { Cast, drReady } from "./cast";
 import { cameraAt, captionAt, hudAt, moodAt, FPS, NF, SHOTS } from "./story";
+import { MotionBlur, Rig, Clouds, Motes, Chips } from "./lib/fx";
+import { RIG, fxAt, CHIPS, MOTE_KINDS, WARM_K, DRESS } from "./fxconf";
 
 const q = new URLSearchParams(location.search);
 const WIDTH = Number(q.get("w") ?? 1080), HEIGHT = Math.round((WIDTH * 16) / 9);
@@ -21,10 +23,15 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(36, WIDTH / HEIGHT, 0.1, 14000);
+const FOV0 = 36;
+const cam = new THREE.PerspectiveCamera(FOV0, WIDTH / HEIGHT, 0.1, 14000);
 const world = new World();
 const cast = new Cast();
-scene.add(world.root, cast.group);
+const clouds = new Clouds(), motes = new Motes(MOTE_KINDS);
+scene.add(world.root, cast.group, clouds.group, motes.group, DRESS());
+const rig = new Rig(cameraAt as any, SHOTS, RIG);
+const mblur = new MotionBlur();
+const HAZE = new THREE.Color("#b9cce2");
 
 const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
 const ink = new InkPass(scene, cam, { widthNear: 5.0, widthFar: 2.2, distNear: 4, distFar: 400, fadeNear: 1200, fadeFar: 3000 });
@@ -34,7 +41,7 @@ const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
 const grade = new GradeEffect(GRADES.day, 1);
 composer.addPass(new RenderPass(scene, cam));
 composer.addPass(ink);
-const fxPasses = [new EffectPass(cam, lens.pre), new EffectPass(cam, lens.main), new EffectPass(cam, bloom, tone, grade)];
+const fxPasses = [new EffectPass(cam, lens.pre), new EffectPass(cam, lens.main), new EffectPass(cam, mblur), new EffectPass(cam, bloom, tone, grade)];
 fxPasses.forEach((p) => composer.addPass(p));
 
 const capEl = document.getElementById("cap")!;
@@ -43,19 +50,22 @@ capEl.style.top = `${Math.round(HEIGHT * 0.64)}px`;
 const flashEl = document.getElementById("flash")!, fadeEl = document.getElementById("fade")!;
 const hudEls = [0, 1].map(() => { const d = document.createElement("div"); d.className = "hud"; d.style.display = "none"; document.body.insertBefore(d, flashEl); return d; });
 const fwd = new THREE.Vector3();
+const chips = new Chips(CHIPS, WIDTH, HEIGHT, flashEl);
 
 function renderFrame(f: number) {
   const t = f / FPS;
-  const c = cameraAt(t);
-  cam.position.copy(c.pos);
-  cam.up.set(...((c.up ?? [0, 1, 0]) as [number, number, number]));
-  cam.lookAt(c.look);
-  cam.rotateZ(c.roll);
+  const c = rig.pose(t);
+  rig.apply(cam, c, FOV0);
   const ov = q.get("cam");
   if (ov) { const v = ov.split(",").map(Number); cam.position.set(v[0], v[1], v[2]); cam.up.set(0, 1, 0); cam.lookAt(v[3], v[4], v[5]); }
   cam.updateMatrixWorld();
   world.update(t, cam, scene, c.set, c.look, c.idx);
   cast.update(t, cam, world, c.set, c.dr);
+  const fx = fxAt(t, c.set, moodAt(t) as any);
+  if (scene.fog instanceof THREE.Fog) { scene.fog.color.lerp(HAZE, fx.haze ?? 0.3); scene.fog.near *= 0.7; scene.fog.far *= 0.78; }
+  clouds.update(t, cam, new THREE.Color(fx.cloud ?? "#ffffff"), fx.cloudAmt ?? 1, fx.moon ?? 0, fx.moonDir);
+  motes.update(t, cam, fx.motes, fx.moteAmt ?? 1);
+  mblur.dir = rig.blur(cam, c, t, FOV0);
   noInkFallback(scene);
   cam.getWorldDirection(fwd);
   lens.focus = Math.max(0.3, c.look.clone().sub(cam.position).dot(fwd));
@@ -67,8 +77,10 @@ function renderFrame(f: number) {
   lens.cInf = c.cInf;
   const m = moodAt(t);
   const warm = (x: string) => (x === "hot" ? 0.42 : x === "forest" ? 0.18 : 0);
-  grade.set(GRADES.day, GRADES.golden, warm(m.a) * (1 - m.k) + warm(m.b) * m.k);
+  grade.set(GRADES.day, GRADES.golden, WARM_K * (warm(m.a) * (1 - m.k) + warm(m.b) * m.k));
+  grade.wb = fx.wb ?? [0.93, 0.99, 1.1];
   composer.render(1 / FPS);
+  chips.update(t, cam);
   const cap = captionAt(t);
   capEl.textContent = cap ? cap.word : "";
   capEl.style.color = cap?.hot ? "#ffd84a" : "#ffffff";

@@ -1,3 +1,4 @@
+import { hop as fxHop, sinceChange } from "./lib/fx";
 // The cast. Dr. Did You Know is the user's own picture cut out as a flat card (dr.png, plus blink and wink
 // variants): a card standing in the set whose cut-off bottom is hidden in a pile of autumn leaves (holding a piggy
 // bank in his raised fist) or behind the well's water trough. Ryan, his teacher and classmates, the children carrying
@@ -75,6 +76,7 @@ class Person {
     this.group.visible = !!s && (s.scale ?? 1) > 0.02;
     if (!s || !this.group.visible) return;
     this.group.position.copy(s.pos); this.group.scale.setScalar(s.scale ?? 1);
+    { const hp = fxHop(sinceChange(this.fn as any, t, s.expr), this.seed, t); this.group.position.y += hp.y * (s.scale ?? 1); this.group.scale.y *= hp.sq; }
     const c = cam.position.clone().sub(s.pos);
     this.card.mesh.rotation.set(0, Math.atan2(c.x, c.z), 0);
     this.card.mesh.scale.x = s.mirror ? -1 : 1;
