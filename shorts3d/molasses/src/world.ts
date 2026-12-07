@@ -112,7 +112,11 @@ const molassesTex = () => {
   const S = 512, [c, g] = canvas(S, S), r = rng(17);
   g.fillStyle = "#ffffff"; g.fillRect(0, 0, S, S);
   for (let i = 0; i < 70; i++) { const x = r() * S, y = r() * S; wrap9(S, S, (ox, oy) => blob(g, x + ox, y + oy, 2, 12 + r() * 50, "rgba(120,80,50,0.35)", "rgba(0,0,0,0)", 0.5, 2.2)); }
-  for (let i = 0; i < 90; i++) { const x = r() * S, y = r() * S, L = 40 + r() * 120; wrap9(S, S, (ox, oy) => { g.fillStyle = r() < 0.6 ? "rgba(255,210,150,0.55)" : "rgba(60,30,10,0.4)"; g.fillRect(x + ox, y + oy, 2 + r() * 3, L); }); }
+  // soft flow sheen: faint, wide, feathered ribbons (no hard bars, so the wide shots don't read as stripes)
+  for (let i = 0; i < 26; i++) { const x = r() * S, y = r() * S, L = 60 + r() * 140, w = 10 + r() * 22, lite = r() < 0.6; wrap9(S, S, (ox, oy) => {
+    const gr = g.createLinearGradient(x + ox - w, 0, x + ox + w, 0), c0 = lite ? "255,215,160" : "70,35,12", a = lite ? 0.16 : 0.12;
+    gr.addColorStop(0, `rgba(${c0},0)`); gr.addColorStop(0.5, `rgba(${c0},${a})`); gr.addColorStop(1, `rgba(${c0},0)`);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(x + ox, y + oy, w, L / 2, (r() - 0.5) * 0.3, 0, Math.PI * 2); g.fill(); }); }
   return tex(c);
 };
 /** the tank's steel: 6 courses of riveted plates. Grey at first with leaks running from the seams, then brown paint
@@ -436,7 +440,7 @@ export class World {
       shadows(g); g.position.set(20, 0, -20); g.rotation.y = 0.4; G.add(g); this.loose.push({ g, x: 20, z: -20, far: 6, k: 3, tilt: 0.3, spin: 0.8, sink: 0.3, dx: 2 }); }
 
     // THE FLOOD: two height fields (the street, the tank yard) moved every frame
-    this.floodTex = molassesTex(); this.floodTex.repeat.set(1, 4);
+    this.floodTex = molassesTex(); this.floodTex.repeat.set(1, 2);
     this.floodMat = molassesMat("#74300c", this.floodTex);
     const field = (x0: number, x1: number, z0: number, z1: number, nx: number, nz: number) => {
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);

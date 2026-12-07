@@ -61,7 +61,8 @@ export class Molasses {
     this.lipGeo = new THREE.BufferGeometry(); this.lipGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); this.lipGeo.setIndex(idx);
     this.lip = new THREE.Mesh(this.lipGeo, this.mat); this.lip.frustumCulled = false; this.lip.castShadow = true; this.lip.receiveShadow = true; this.group.add(this.lip);
     // droplets: stretched glossy blobs
-    this.drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), this.mat, this.NDROP); this.drops.frustumCulled = false; this.drops.castShadow = true; this.drops.layers.set(NOINK); this.group.add(this.drops);
+    const dropMat = molassesMat("#7c3410"); dropMat.emissive.set("#3c1605");   // lighter, so spray reads as glints, not holes
+    this.drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), dropMat, this.NDROP); this.drops.frustumCulled = false; this.drops.castShadow = false; this.drops.layers.set(NOINK); this.group.add(this.drops);
     // crowns: open, flared sheets thrown up where the wave hits something
     for (let k = 0; k < 24; k++) {
       const pts: THREE.Vector2[] = []; for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(new THREE.Vector2(0.35 + 0.65 * u + 0.25 * u * u * u, u)); }
@@ -102,7 +103,7 @@ export class Molasses {
     }
     // 2) spray off the running crest: each droplet re-spawns every P seconds at the front where it was then
     const P = 1.15;
-    for (let i = 0; i < 340; i++) {
+    for (let i = 0; i < 230; i++) {
       const ph = hrand(i, 11) * P, cyc = Math.floor((tau - ph) / P), t0 = cyc * P + ph, a = tau - t0;
       if (t0 < 0.15 || t0 > 10.5) continue;
       const x0 = (hrand(i + cyc * 7, 12) - 0.5) * 16, z0 = TF + frontAt(t0) + frontX(x0, t0) - 0.6, tf0 = t < T.january - 0.1 ? t0 - 3.2 : t0 + T.explodes;
