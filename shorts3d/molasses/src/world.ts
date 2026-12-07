@@ -204,6 +204,7 @@ export class World {
   fog = new THREE.Fog("#ffffff", 300, 4000);
   sets: Record<string, THREE.Group> = { street: new THREE.Group(), memo: new THREE.Group(), park: new THREE.Group() };
   // street
+  leaks: { g: THREE.Group; th: number; y0: number; L: number; w: number; t0: number; v: number; P: number; stream: THREE.Mesh; bead: THREE.Mesh; drop: THREE.Mesh; pool: THREE.Mesh }[] = []; leakMat!: THREE.MeshLambertMaterial;
   tankCv!: HTMLCanvasElement; tankG!: CanvasRenderingContext2D; tankTex!: THREE.CanvasTexture; tankKey = -1;
   panels: { pivot: THREE.Group; th: number }[] = []; roof!: THREE.Group; tankWhole!: THREE.Group;
   rivets!: THREE.InstancedMesh; mol!: Molasses; flood: { mesh: THREE.Mesh; base: Float32Array }[] = []; floodMat!: THREE.MeshLambertMaterial; floodTex!: THREE.Texture;
@@ -459,6 +460,34 @@ export class World {
     this.mol.addObstacle(-5.2, 12, 0.8); this.mol.addObstacle(5.6, 20, 0.6);
     this.mol.addObstacle(-24, -26, 2.0); this.mol.addObstacle(24, -21, 1.8); this.mol.addObstacle(14, -27, 1.2); this.mol.addObstacle(20, -20, 1.2);
     for (const L of this.loose) { const ry = L.g.rotation.y, dist = (L.v ?? 0) * (T.explodes - T.january); if (L.wheels) this.mol.addObstacle(L.x + Math.sin(ry) * dist, L.z + Math.cos(ry) * dist, 1.3); }
+    // real leaks: glossy molasses oozing out of the riveted seams and creeping down the grey steel, a bead
+    // swelling at each tip until it lets go, and a sticky pool spreading at the foot of the tank
+    {
+      this.leakMat = molassesMat("#5c2409"); this.leakMat.emissive.set("#2a0d02");
+      const sphere = new THREE.SphereGeometry(1, 16, 12);
+      const mk = (th: number, y0: number, L: number, w: number, t0: number, v: number, seed: number) => {
+        const g = new THREE.Group(); g.position.set(TANK.x + TANK.r * Math.sin(th), y0, TANK.z + TANK.r * Math.cos(th)); g.rotation.y = th; G.add(g);
+        const pts: THREE.Vector3[] = []; for (let k = 0; k <= 24; k++) { const u = k / 24; pts.push(new THREE.Vector3(0.12 * w * 4 * Math.sin(u * 7 + seed) * u, -u, 0)); }
+        const path = new THREE.CatmullRomCurve3(pts), TS = 48, RS = 10, geo = new THREE.TubeGeometry(path, TS, 1, RS, false);
+        const P = geo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i <= TS; i++) { const u = i / TS, c = path.getPointAt(u), rr = w * (0.6 + 0.5 * (1 - u) + 0.6 * Math.exp(-u * 18) + 0.2 * Math.max(0, Math.sin(u * 19 + seed)) * u);
+          for (let j = 0; j <= RS; j++) { const k = i * (RS + 1) + j, dx = P.getX(k) - c.x, dy = P.getY(k) - c.y, dz = P.getZ(k) - c.z; P.setXYZ(k, c.x + dx * rr, c.y + dy * rr, c.z + dz * rr * 0.3); } }
+        geo.computeVertexNormals();
+        const stream = new THREE.Mesh(geo, this.leakMat); stream.layers.set(NOINK); g.add(stream);
+        const ooze = new THREE.Mesh(sphere, this.leakMat); ooze.scale.set(w * 1.7, w * 1.0, w * 0.35); ooze.layers.set(NOINK); g.add(ooze);   // the swelling at the seam
+        const bead = new THREE.Mesh(sphere, this.leakMat); bead.layers.set(NOINK); g.add(bead);
+        const drop = new THREE.Mesh(sphere, this.leakMat); drop.layers.set(NOINK); g.add(drop);
+        const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 28), this.leakMat); pool.rotation.x = -Math.PI / 2; pool.position.set(TANK.x + (TANK.r + 0.5) * Math.sin(th), 0.03, TANK.z + (TANK.r + 0.5) * Math.cos(th)); pool.receiveShadow = true; pool.layers.set(NOINK); G.add(pool);
+        this.leaks.push({ g, th, y0, L, w, t0, v, P: 1.1 + hrand(seed, 3) * 0.8, stream, bead, drop, pool });
+      };
+      // the hero leak for the macro close-up, oozing through frame on "leaked"; a neighbour already dripping
+      mk(0.1, 5.0, 5.0, 0.055, T.leaked - 0.45, 0.42, 1);
+      mk(0.128, 5.0, 5.0, 0.045, T.theTank - 3, 0.5, 2);
+      mk(0.086, 5.0, 1.2, 0.03, T.leaked - 0.1, 0.25, 3);
+      // the rest, for the wide shot: long dark runs from the seams on the street side
+      const more: [number, number, number][] = [[-0.08, 7.5, 7.5], [0.2, 10, 10], [-0.2, 5, 5], [0.3, 7.5, 7.5], [0.0, 12.5, 9], [-0.3, 10, 10], [0.24, 2.5, 2.5], [-0.14, 2.5, 2.5], [0.36, 5, 5], [-0.04, 10, 6]];
+      more.forEach(([th, y, L], i) => mk(th, y, L, 0.1 + hrand(i, 7) * 0.07, T.theTank - 6 - hrand(i, 8) * 4, 0.6 + hrand(i, 9) * 0.5, 10 + i));
+    }
     this.rivets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 8, 6), lam({ color: "#3a3430" }), RIVETS.length); this.rivets.frustumCulled = false; G.add(this.rivets);
   }
 
@@ -467,6 +496,20 @@ export class World {
     // tank texture: leaks, then the paint
     const paint = t < T.january ? 1 : seg(t, T.fix, T.show + 0.4);
     const key = Math.round(paint * 40);
+    // leaks: grow at their ooze speed, bead swells at the tip and drops, pool spreads
+    for (const K of this.leaks) {
+      const on = t > T.january - 0.1 && t < T.explodes - 0.62 && t > K.t0 && (t < T.fix || K.y0 < TANK.h * (1 - paint) - 0.2);   // brushed over as the paint line passes
+      K.g.visible = on; K.pool.visible = on && K.y0 - K.L < 0.3;
+      if (!on) continue;
+      const a = t - K.t0, len = Math.min(K.L, 0.02 + K.v * a * (1 - Math.min(0.5, a * 0.04)));
+      K.stream.scale.y = len;
+      const P = K.P, c = (a % P) / P, sw = ease(clamp(c / 0.85)), rb = K.w * (0.75 + 0.55 * sw);
+      const tipY = -len, fall = c > 0.85 ? (c - 0.85) * P : -1;
+      K.bead.position.set(0, tipY - rb * 0.5 * sw, 0); K.bead.scale.set(rb, rb * (1 + 0.5 * sw), rb * 0.5);
+      K.drop.visible = fall >= 0;
+      if (fall >= 0) { const dy = 0.5 * 9.8 * fall * fall, r = K.w * 0.9; K.drop.position.set(0, tipY - rb - dy, 0.04 + fall * 0.3); K.drop.scale.set(r * 0.8, r * (1.3 + 3 * fall), r * 0.8); }
+      if (K.y0 - K.L < 0.3) { const pr = Math.min(1.4, 0.15 + 0.12 * Math.max(0, a - K.L / K.v)) * K.w * 9; K.pool.scale.set(pr, pr * 0.6, 1); }
+    }
     if (key !== this.tankKey) { this.tankKey = key; drawTank(this.tankG, 1024, 512, key / 40); this.tankTex.needsUpdate = true; }
     // the painter's plank lowers with the paint line
     this.scaffold.visible = inT2(t, T.theTank - 0.2, T.around);
