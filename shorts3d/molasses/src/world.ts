@@ -14,6 +14,7 @@ import { twoTone, TONE, CHAR, untone } from "./lib/shade";
 import { NOINK } from "./lib/ink";
 import { glowTex, starTex } from "./paint";
 import { Solids, CityKit } from "./city";
+import { Quad, Bird } from "./animals";
 import { T, TANK, RAIL, MEMO, PARK, tauAt, frontAt, floodH, thickAt, setMood, hrand, seg, ease, eout, clamp, lerp, deg, type Mood } from "./story";
 
 const rng = (seed: number) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -188,7 +189,7 @@ export function dragAt(t: number, x: number, z: number, far: number, k = 4) {
 /** rivets popping out of the seams in the last half-second before the burst */
 export const RIVETS = Array.from({ length: 40 }, (_, i) => ({ th: (hrand(i, 1) - 0.5) * 1.3, y: 1 + Math.floor(hrand(i, 2) * 5) * 2.5 + 0.1, t: -0.55 + hrand(i, 3) * 0.55, v: 4 + hrand(i, 4) * 6, up: 1 + hrand(i, 5) * 4 }));
 
-type Loose = { g: THREE.Group; x: number; z: number; far: number; k: number; tilt: number; spin: number; sink: number; dx: number };
+type Loose = { g: THREE.Group; x: number; z: number; far: number; k: number; tilt: number; spin: number; sink: number; dx: number; v?: number; horse?: Quad; wheels?: THREE.Mesh[]; u?: number };
 
 export class World {
   root = new THREE.Group();
@@ -207,6 +208,8 @@ export class World {
   candles: { flame: THREE.Mesh; glow: THREE.Sprite; t: number }[] = []; lampGlow!: THREE.Sprite;
   // park
   boats: THREE.Group[] = [];
+  // animals
+  dogs: { q: Quad; set: string }[] = []; gulls: { b: Bird; set: string; cx: number; cz: number; R: number; h: number; w: number }[] = []; pigeons: { b: Bird; x: number; z: number }[] = [];
 
   constructor() {
     const Rt = this.root;
@@ -396,31 +399,36 @@ export class World {
     const sm = sol.mesh(); shadows(sm); G.add(sm);
 
     // wagons with barrels, and their horses: each one a loose thing the flood can drag
-    const wagon = (x: number, z: number, ry: number, horse: boolean, seed: number) => {
-      const g = new THREE.Group(), wood = lam({ color: seed % 2 ? "#7a5232" : "#5e4a3a" });
+    const COATS: [string, string, boolean, boolean][] = [["#7a4a2a", "#2a1a12", true, false], ["#3a2a22", "#1a120e", false, true], ["#c8bfb0", "#8a8078", false, false], ["#9a6a3a", "#3a2416", true, true], ["#5a3a28", "#1a120e", true, false], ["#e0d8cc", "#a89a8a", false, false], ["#6a4a34", "#2a1a12", false, true]];
+    const wagon = (x: number, z: number, ry: number, horse: boolean, seed: number, v = 0) => {
+      const g = new THREE.Group(), wood = lam({ color: seed % 2 ? "#7a5232" : "#5e4a3a" }), wheels: THREE.Mesh[] = [];
       g.add(box(1.7, 0.3, 3.4, wood, 0, 1.0, 0));
       for (const sx of [-1, 1]) g.add(box(0.08, 0.5, 3.4, wood, sx * 0.85, 1.35, 0));
-      for (const [wx, wz] of [[-1, -1.1], [1, -1.1], [-1, 1.1], [1, 1.1]]) { const wg = new THREE.CylinderGeometry(0.55, 0.55, 0.1, 14); wg.rotateZ(Math.PI / 2); const w = new THREE.Mesh(wg, lam({ color: "#3a2a1e" })); w.position.set(wx * 0.92, 0.55, wz); g.add(w); }
-      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.9, 10), lam({ color: "#8a5a30" })); b.position.set((k % 2 - 0.5) * 0.75, 1.6, (Math.floor(k / 2) - 0.5) * 1.3); g.add(b); }
+      g.add(box(1.6, 0.5, 0.08, wood, 0, 1.35, 1.66)); g.add(box(1.2, 0.12, 0.5, lam({ color: "#4a3a2a" }), 0, 1.75, 1.45));
+      for (const [wx, wz] of [[-1, -1.1], [1, -1.1], [-1, 1.1], [1, 1.1]]) {
+        const wg = new THREE.CylinderGeometry(0.55, 0.55, 0.1, 18); wg.rotateZ(Math.PI / 2); const wh = new THREE.Mesh(wg, lam({ color: "#3a2a1e" })); wh.position.set(wx * 0.92, 0.55, wz);
+        for (let k = 0; k < 4; k++) { const sp = box(0.12, 1.0, 0.06, lam({ color: "#8a6a44" }), 0, 0, 0); sp.rotation.x = (k * Math.PI) / 4; wh.add(sp); }
+        g.add(wh); wheels.push(wh);
+      }
+      for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.9, 12), lam({ color: "#8a5a30" })); b.position.set((k % 2 - 0.5) * 0.75, 1.6, (Math.floor(k / 2) - 0.5) * 1.3 - 0.3); g.add(b); }
       for (const sx of [-1, 1]) g.add(box(0.06, 0.06, 2.4, wood, sx * 0.45, 0.95, 2.8));
+      let q: Quad | undefined;
       if (horse) {
-        const h = new THREE.Group(), hc = seed % 3 === 0 ? "#3a2a22" : seed % 3 === 1 ? "#7a4a2a" : "#c8bfb0", hm = lam({ color: hc });
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), hm); body.scale.set(0.9, 0.95, 2.0); body.position.set(0, 1.45, 0); h.add(body);
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.0, 8), hm); neck.position.set(0, 1.95, 0.95); neck.rotation.x = 0.7; h.add(neck);
-        const head = box(0.3, 0.32, 0.75, hm, 0, 2.35, 1.4); head.rotation.x = 0.4; h.add(head);
-        for (const sx of [-1, 1]) { const ear = box(0.06, 0.18, 0.06, hm, sx * 0.1, 2.6, 1.2); h.add(ear); }
-        const mane = box(0.08, 0.2, 0.9, lam({ color: "#2a1e18" }), 0, 2.15, 0.85); mane.rotation.x = 0.7; h.add(mane);
-        for (const [lx, lz] of [[-0.25, -0.7], [0.25, -0.7], [-0.25, 0.7], [0.25, 0.7]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 1.1, 6), hm); l.position.set(lx, 0.55, lz); h.add(l); const hoof = box(0.14, 0.1, 0.16, lam({ color: "#1a1410" }), lx, 0.05, lz); h.add(hoof); }
-        const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.8, 6), lam({ color: "#2a1e18" })); tail.position.set(0, 1.25, -1.05); tail.rotation.x = -0.4; h.add(tail);
-        const harness = box(0.95, 0.12, 0.2, lam({ color: "#2a1a10" }), 0, 1.6, 0.5); h.add(harness);
-        h.position.set(0, 0, 3.6); h.name = "horse"; g.add(h);
+        const [coat, mane, socks, blaze] = COATS[seed % COATS.length];
+        q = new Quad("horse", coat, seed, { mane, socks: socks ? "1" : undefined, blaze, harness: true });
+        q.root.position.set(0, 0, 3.0); q.root.name = "horse"; g.add(q.root);
       }
       g.rotation.y = ry; shadows(g);
       g.position.set(x, 0, z); G.add(g);
-      this.loose.push({ g, x, z, far: 14 + hrand(seed, 3) * 10, k: 5, tilt: 0.25 * (hrand(seed, 4) - 0.5), spin: (hrand(seed, 5) - 0.5) * 2.2, sink: 0.6, dx: (hrand(seed, 6) - 0.5) * 4 });
+      this.loose.push({ g, x, z, far: 14 + hrand(seed, 3) * 10, k: 5, tilt: 0.25 * (hrand(seed, 4) - 0.5), spin: (hrand(seed, 5) - 0.5) * 2.2, sink: 0.6, dx: (hrand(seed, 6) - 0.5) * 4, v, horse: q, wheels });
     };
-    wagon(-3, -14, 0.2, true, 1); wagon(2.6, -4, Math.PI - 0.1, true, 2); wagon(-3.4, 8, 0.05, true, 3); wagon(3, 20, Math.PI, false, 4); wagon(-2.6, 34, 0.1, true, 5);
-    wagon(-16, -36, 1.2, true, 6); wagon(16, -38, -1.0, false, 7);
+    wagon(-3, -20, 0.02, true, 1, 1.25); wagon(2.6, 14, Math.PI - 0.02, true, 2, 1.1); wagon(-3.4, 4, 0.03, true, 3, 1.4); wagon(3, 20, Math.PI, false, 4); wagon(-2.6, 30, 0.02, true, 5, 1.2);
+    wagon(-16, -36, 1.2, true, 6); wagon(16, -38, -1.0, true, 7);
+    // a loose horse tied by the firehouse, and a dog, pigeons on the cobbles, gulls over the harbour
+    { const q = new Quad("horse", "#e0d8cc", 8, { mane: "#a89a8a", harness: false }); const g = new THREE.Group(); g.add(q.root); g.rotation.y = -0.6; shadows(g); g.position.set(14, 0, -27); G.add(g); this.loose.push({ g, x: 14, z: -27, far: 9, k: 3, tilt: 0.1, spin: 1.2, sink: 0.4, dx: 2, horse: q }); }
+    { const q = new Quad("dog", "#8a5a34", 9, { mane: "#4a2e1a", socks: "#e8dcc8", collar: "#c8322a" }); shadows(q.root); G.add(q.root); this.dogs.push({ q, set: "street" }); }
+    for (let i = 0; i < 9; i++) { const b = new Bird("pigeon", i); G.add(b.root); this.pigeons.push({ b, x: -3 + hrand(i, 1) * 6, z: 0 + hrand(i, 2) * 14 }); }
+    for (let i = 0; i < 9; i++) { const b = new Bird("gull", i); b.root.scale.setScalar(1.6); G.add(b.root); this.gulls.push({ b, set: "street", cx: (hrand(i, 3) - 0.5) * 30, cz: -60 + hrand(i, 4) * 70, R: 8 + hrand(i, 5) * 14, h: 16 + hrand(i, 6) * 14, w: (0.2 + hrand(i, 7) * 0.2) * (i % 2 ? 1 : -1) }); }
     // a motor truck (1919) by the firehouse
     { const g = new THREE.Group(); g.add(box(2, 1.2, 4.6, lam({ color: "#2a3a2a" }), 0, 1.2, 0)); g.add(box(1.9, 1.0, 1.4, lam({ color: "#1a1a1a" }), 0, 2.2, 1.4));
       for (const [wx, wz] of [[-1, -1.5], [1, -1.5], [-1, 1.5], [1, 1.5]]) { const wg = new THREE.CylinderGeometry(0.45, 0.45, 0.25, 12); wg.rotateZ(Math.PI / 2); const w = new THREE.Mesh(wg, lam({ color: "#151515" })); w.position.set(wx, 0.45, wz); g.add(w); }
@@ -508,15 +516,50 @@ export class World {
       M.compose(v.set(x, Math.max(-1, y), z), q, new THREE.Vector3(sc, sc * 1.8, sc)); this.splash.setMatrixAt(i, M);
     }
     this.splash.instanceMatrix.needsUpdate = true;
-    // loose things: pushed down the flow, tilted, turned, sunk a little
+    // loose things: wagons drive along the street until the burst, then the flood pushes them on, tilts, turns, sinks them
+    const drove = t < T.january ? 0 : Math.min(t, T.explodes) - T.january;
     for (const L of this.loose) {
-      const d = dragAt(t, L.x, L.z, L.far, L.k), u = L.far > 0 ? d / L.far : 0;
-      const away = L.z < TANK.z + TANK.r + 4 && Math.abs(L.x) > 10 ? new THREE.Vector2(L.x - TANK.x, L.z - TANK.z).normalize() : new THREE.Vector2(0, 1);
-      L.g.position.set(L.x + away.x * d + L.dx * u, -L.sink * u + (u > 0 ? floodH(L.x, L.z + d, t) * 0.25 * (1 - thick) : 0), L.z + away.y * d);
+      const ry0 = (L.g.userData.ry0 ??= L.g.rotation.y);
+      const dist = (L.v ?? 0) * drove, bx = L.x + Math.sin(ry0) * dist, bz = L.z + Math.cos(ry0) * dist;
+      const d = dragAt(t, bx, bz, L.far, L.k), u = L.far > 0 ? d / L.far : 0; L.u = u;
+      const away = bz < TANK.z + TANK.r + 4 && Math.abs(bx) > 10 ? new THREE.Vector2(bx - TANK.x, bz - TANK.z).normalize() : new THREE.Vector2(0, 1);
+      L.g.position.set(bx + away.x * d + L.dx * u, -L.sink * u + (u > 0 ? floodH(bx, bz + d, t) * 0.25 * (1 - thick) : 0), bz + away.y * d);
       L.g.rotation.x = L.tilt * u; L.g.rotation.z = L.tilt * 0.6 * u;
-      const ry0 = (L.g.userData.ry0 ??= L.g.rotation.y); L.g.rotation.y = ry0 + L.spin * u;
-      const horse = L.g.getObjectByName("horse"); if (horse) horse.rotation.z = u > 0 ? 0.5 * Math.sin(t * 5) * (1 - thick) * u : 0;
+      L.g.rotation.y = ry0 + L.spin * u;
+      L.wheels?.forEach((wh) => (wh.rotation.x = (dist + d * 0.6) / 0.55));
+      if (L.horse) {
+        const moving = (L.v ?? 0) > 0 && t > T.january && t < T.explodes;
+        const fright = tau > -0.5 && tau > -9 && t > T.january - 9 ? clamp((tau + 0.5) / 0.4) : 0; // the groan, then the bang
+        const swim = u > 0 ? clamp(u * 6) * (1 - 0.65 * thick) : 0;
+        const rear = tau > -0.5 && u === 0 ? fright * (0.6 + 0.4 * Math.sin(t * 2.5 + L.x)) : 0;
+        L.horse.update(t + L.x * 0.37, { gait: moving ? 1 : 0, phase: moving ? dist * 3.2 : undefined, rear: Math.max(0, Math.min(1, rear)) * (1 - swim), swim, head: moving ? 0 : 0.1 });
+        L.horse.root.position.y = swim > 0 ? -0.3 * swim : 0;
+      }
     }
+    // the dog: trots ahead of a walker, startles at the groan, bolts down the street ahead of the wave
+    for (const D of this.dogs) {
+      if (D.set !== "street") continue;
+      const run = tau > 0.15, z0 = 6;
+      let x = 1.6, z = z0, gait = 0, ph = 0;
+      if (!run && t > T.january) { const a = t - T.january; z = z0 - 8 + a * 1.4; x = 1.6 + 0.3 * Math.sin(a * 0.8); gait = 1.6; ph = a * 7; }
+      if (run) { const a = tau - 0.15; z = (t > T.january ? z0 - 8 + (T.explodes - T.january) * 1.4 : z0) + 9.5 * a - 0.12 * a * a; x = 1.6 - 1.2 * Math.sin(a * 1.3); gait = 3; ph = a * 16; }
+      D.q.root.position.set(x, 0, z); D.q.root.rotation.y = run ? 0.15 * Math.sin(tau * 2) : 0.05;
+      D.q.update(t, { gait, phase: ph || undefined, wag: run ? 0.1 : 1, head: run ? 0.2 : 0.1, rear: tau > -0.6 && tau < 0.15 ? 0.35 : 0 });
+    }
+    // pigeons: pecking about the cobbles; at the bang they burst up and away over the roofs
+    this.pigeons.forEach((P, i) => {
+      const up = tau > 0 ? tau : tau > -0.6 ? 0 : -1;
+      if (up < 0 || up === 0) {
+        const hop = Math.floor(t * 0.9 + hrand(i, 3) * 5), hx = (hrand(hop, i) - 0.5) * 0.6, hz = (hrand(hop, i + 9) - 0.5) * 0.6;
+        P.b.root.position.set(P.x + hx, 0.11, P.z + hz); P.b.root.rotation.set(0, hrand(hop, i + 3) * 6.28, 0);
+        const pk = Math.max(0, Math.sin(t * 6 + i * 1.7)); P.b.update(t, 0, 0, pk > 0.6 ? 1 : 0);
+      } else {
+        const a = up;
+        P.b.root.position.set(P.x + (hrand(i, 4) - 0.5) * 6 * a, 0.11 + 3.2 * a + 1.2 * a * a, P.z + 8 * a);
+        P.b.root.rotation.set(-0.5, (hrand(i, 4) - 0.5) * 0.8, 0); P.b.update(t, 1, 0);
+      }
+      P.b.root.visible = up < 0 || up < 6;
+    });
     // the elevated railway bends where the wave hits it
     const bend = ease(clamp((tau - 0.6) / 2.6)) * 0.6 + 0.4 * ease(clamp((tau - 3) / 10));
     for (const b of this.railBend) {
@@ -528,6 +571,7 @@ export class World {
       b.g.position.set(p0.x + (b.along === "z" ? 2.2 * k : 0), p0.y - (p0.y > 1 ? 2.6 * k : 0), p0.z + (b.along === "x" ? 2.6 * k : 0));
       b.g.rotation.set(b.along === "x" ? 0.35 * k : 0, ry0, b.along === "z" ? -0.45 * k : 0);
     }
+    this.updateGulls(t, "street");
     this.smoke.forEach((s, i) => { s.position.y = 18 + ((t * 0.6 + i * 0.7) % 6); (s.material as THREE.SpriteMaterial).opacity = 0.3 * (1 - ((t * 0.6 + i * 0.7) % 6) / 6); });
     this.water.forEach((w) => ((w.material as THREE.MeshLambertMaterial).map!.offset.x = t * 0.01));
   }
@@ -619,8 +663,30 @@ export class World {
     { const cx = O.x - 4.2, cz = O.z - 1.8; sol.box(1.8, 0.9, 0.9, "#e8e8e4", cx, 0.9, cz); sol.cyl(0.03, 0.03, 1.8, "#9a9a9a", cx, 1.9, cz, 6); sol.ball(1.1, "#e0403a", cx, 2.8, cz, 1, 0.3); for (const dx of [-0.6, 0.6]) sol.cyl(0.3, 0.3, 0.06, "#1a1a1a", cx + dx, 0.3, cz + 0.48, 10); }
     for (const m of kit.meshes()) { shadows(m); G.add(m); }
     const m = sol.mesh(); shadows(m); G.add(m);
+    { const q = new Quad("dog", "#d8a060", 21, { mane: "#a86a34", socks: "#f4ece0", collar: "#2f6fc0" }); shadows(q.root); G.add(q.root); this.dogs.push({ q, set: "park" }); }
+    for (let i = 0; i < 6; i++) { const b = new Bird("gull", 30 + i); b.root.scale.setScalar(1.6); G.add(b.root); this.gulls.push({ b, set: "park", cx: (hrand(i, 13) - 0.5) * 40, cz: -50 + hrand(i, 14) * 30, R: 8 + hrand(i, 15) * 10, h: 10 + hrand(i, 16) * 10, w: (0.25 + hrand(i, 17) * 0.2) * (i % 2 ? 1 : -1) }); }
+  }
+  updateGulls(t: number, set: string) {
+    for (const G of this.gulls) {
+      if (G.set !== set) continue;
+      const a = t * G.w + G.cx, x = G.cx + (set === "park" ? PARK.x : 0) + Math.cos(a) * G.R, z = G.cz + Math.sin(a) * G.R, y = G.h + 1.5 * Math.sin(t * 0.7 + G.cx);
+      G.b.root.position.set(x, y, z);
+      G.b.root.rotation.set(0, Math.atan2(-Math.sin(a) * Math.sign(G.w), Math.cos(a) * Math.sign(G.w)), 0);
+      const flap = (t * 0.35 + G.cx * 0.1) % 3 < 1 ? 1 : 0;
+      G.b.update(t, flap, 1 - flap);
+    }
   }
   updatePark(t: number) {
+    this.updateGulls(t, "park");
+    for (const D of this.dogs) {
+      if (D.set !== "park") continue;
+      // a dog on a lead beside the walker, then sitting up, nose in the air, sniffing the sweet smell too
+      const sn = seg(t, T.smelled - 0.3, T.smelled + 0.2);
+      const walking = t < T.hot;
+      const x = walking ? PARK.x + 3.9 - (T.hot - t) * 1.2 : PARK.x + 0.9;
+      D.q.root.position.set(x, 0, PARK.z - 0.4); D.q.root.rotation.y = walking ? -Math.PI / 2 : -0.5 + 0.2 * sn;
+      D.q.update(t, { gait: walking ? 1.5 : 0, phase: walking ? t * 7 : undefined, wag: 1, sniff: sn, head: 0.2 + 0.3 * sn });
+    }
     this.boats.forEach((b, i) => { b.position.y = -0.3 + 0.08 * Math.sin(t * 1.3 + i); b.rotation.z = 0.04 * Math.sin(t * 1.1 + i * 2); });
     this.water.forEach((w) => ((w.material as THREE.MeshLambertMaterial).map!.offset.x = t * 0.012));
   }
