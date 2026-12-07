@@ -271,6 +271,14 @@ def sfx():
     for k in range(9):
         tr.add(T["explodes"] - 0.55 + k * 0.06 + rng.random() * 0.03, ping(2200 + rng.random() * 1600), 0.09)
     tr.add(T["explodes"] - 0.02, bang(), 0.55)
+    tr.add(T["explodes"] + 0.1, S(splat(0.9) * 1.4, lowpass(bandnoise(1.4, 100, 2500), 1200) * env(1.4, 0.02, 0.9)), 0.3)   # the eruption sloshes out
+    rs = np.random.default_rng(11)
+    t = T["explodes"] + 0.6
+    while t < T["inThe"] - 0.3:                                                   # wet impacts as the wave hits things
+        tr.add(t, splat(0.18 + rs.random() * 0.25), 0.05 + rs.random() * 0.06)
+        if rs.random() < 0.5:
+            tr.add(t + 0.04, bandnoise(0.25, 1500, 6000) * env(0.25, 0.005, 0.18), 0.02)  # spatter
+        t += 0.25 + rs.random() * 0.45
     tr.add(T["aWave"] - 0.1, roar(int(1.5 * SR), 40, 900) * np.hanning(int(1.5 * SR)), 0.2)
     tr.add(T["races"], whoosh(0.8, 200, 1200), 0.1)
     tr.add(T["faster"] + 0.1, whoosh(0.5, 1500, 300), 0.08)

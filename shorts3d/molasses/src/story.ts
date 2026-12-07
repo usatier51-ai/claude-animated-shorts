@@ -67,17 +67,23 @@ export function flowD(x: number, z: number) {
   if (Math.abs(x) < 8.2 && z > TANK.z) return Math.min(radial, z - (TANK.z + TANK.r));
   return z < -26 ? radial : 999; // off the street the blocks hold it back, except in the open tank yard
 }
-/** depth of molasses at a point (0 = dry): a crest up to 25 ft (7.6 m) at the front, a deep flood behind it */
+/** the front is not a straight line: it bulges and lags across the street */
+export const frontX = (x: number, tau: number) => (1.1 * Math.sin(x * 0.42 + tau * 1.3) + 0.6 * Math.sin(x * 1.27 - tau * 2.4 + 1.3)) * Math.min(1, tau);
+/** depth of molasses at a point (0 = dry): a crest up to 25 ft (7.6 m) at the front, rolling swells and a deep flood
+ *  behind it; it climbs the walls at the sides of the street */
 export function floodH(x: number, z: number, t: number) {
   const tau = tauAt(t);
   if (tau <= 0) return 0;
   const d = flowD(x, z);
   if (d < 0) return Math.max(1.6, TANK.h * (1 - tau / 1.1)); // inside the burst tank: the column collapses
-  const F = frontAt(tau), s = F - d;
+  const F = frontAt(tau) + (Math.abs(x) < 8.4 && z > TANK.z ? frontX(x, tau) : 0), s = F - d;
   if (s < 0) return 0;
   const crest = 6.6 * Math.exp(-tau / 8) + 1.0, floor = 0.55 + 1.2 * Math.exp(-tau / 7);
-  const front = Math.min(1, Math.pow(s / 5, 0.7)), lump = 1 + 0.12 * Math.sin(x * 1.1 + tau * 3) * Math.cos(z * 0.45 - tau * 2);
-  return front * lump * (floor + (crest - floor) * Math.exp(-s / (5 + 2.5 * tau)));
+  const front = Math.min(1, Math.pow(s / 4, 0.6));
+  const swell = 1 + 0.22 * Math.exp(-s / 14) * Math.sin(s * 0.75 - tau * 5.5) * Math.min(1, tau) * (1 - thickAt(t) * 0.8);
+  const lump = 1 + 0.1 * Math.sin(x * 1.1 + tau * 3) * Math.cos(z * 0.45 - tau * 2) + 0.05 * Math.sin(x * 3.1 - z * 1.7 + tau * 6);
+  const wall = 1 + 0.45 * clamp((Math.abs(x) - 6.2) / 2) * Math.exp(-s / 10);
+  return front * swell * lump * wall * (floor + (crest - floor) * Math.exp(-s / (5 + 2.5 * tau)));
 }
 /** how stiff the molasses has gone in the cold (0 runny .. 1 thick) */
 export const thickAt = (t: number) => clamp((t - T.inThe) / 3);

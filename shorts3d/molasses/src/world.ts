@@ -15,6 +15,7 @@ import { NOINK } from "./lib/ink";
 import { glowTex, starTex } from "./paint";
 import { Solids, CityKit } from "./city";
 import { Quad, Bird } from "./animals";
+import { Molasses, molassesMat, GLOSS } from "./molasses";
 import { T, TANK, RAIL, MEMO, PARK, tauAt, frontAt, floodH, thickAt, setMood, hrand, seg, ease, eout, clamp, lerp, deg, type Mood } from "./story";
 
 const rng = (seed: number) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -201,7 +202,7 @@ export class World {
   // street
   tankCv!: HTMLCanvasElement; tankG!: CanvasRenderingContext2D; tankTex!: THREE.CanvasTexture; tankKey = -1;
   panels: { pivot: THREE.Group; th: number }[] = []; roof!: THREE.Group; tankWhole!: THREE.Group;
-  rivets!: THREE.InstancedMesh; splash!: THREE.InstancedMesh; flood: { mesh: THREE.Mesh; base: Float32Array }[] = []; floodMat!: THREE.MeshLambertMaterial; floodTex!: THREE.Texture;
+  rivets!: THREE.InstancedMesh; mol!: Molasses; flood: { mesh: THREE.Mesh; base: Float32Array }[] = []; floodMat!: THREE.MeshLambertMaterial; floodTex!: THREE.Texture;
   loose: Loose[] = []; railBend: { g: THREE.Group; z: number; x: number; along: "z" | "x" }[] = [];
   scaffold!: THREE.Group; water: THREE.Mesh[] = []; smoke: THREE.Sprite[] = [];
   // memo
@@ -436,7 +437,7 @@ export class World {
 
     // THE FLOOD: two height fields (the street, the tank yard) moved every frame
     this.floodTex = molassesTex(); this.floodTex.repeat.set(1, 4);
-    this.floodMat = lam({ color: "#8a4614", emissive: new THREE.Color("#3a1604"), map: this.floodTex }, 0.4);
+    this.floodMat = molassesMat("#74300c", this.floodTex);
     const field = (x0: number, x1: number, z0: number, z1: number, nx: number, nz: number) => {
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
       const m = new THREE.Mesh(g, this.floodMat); m.receiveShadow = true; m.castShadow = false; m.frustumCulled = false; G.add(m);
@@ -444,9 +445,16 @@ export class World {
     };
     field(-8.4, 8.4, -34, 122, 34, 312);
     field(-46, 46, -64, -24, 92, 40);
-    // splashes at the front and rivets popping: instanced
-    const sg = new THREE.IcosahedronGeometry(0.16, 1);
-    this.splash = new THREE.InstancedMesh(sg, lam({ color: "#7a3a10", emissive: new THREE.Color("#2a1004") }, 0.4), 140); this.splash.frustumCulled = false; G.add(this.splash);
+    // the curling lip, the splashes and the crowns
+    this.mol = new Molasses(); G.add(this.mol.group);
+    for (let z = -27; z < 90; z += 8) for (const sx of [-1, 1]) this.mol.addObstacle(RAIL.x + sx * 1.9, z, 0.8);
+    for (let z = -12; z < 90; z += 16) for (const sx of [-1, 1]) this.mol.addObstacle(sx * 6.6, z + (sx > 0 ? 8 : 0), 0.6);
+    for (let z = -20; z < 90; z += 20) this.mol.addObstacle(-7.3, z, 0.7);
+    for (const z of [34, 42, 74, 82]) for (const sx of [-1, 1]) this.mol.addObstacle(sx * 7.9, z, 1.2);
+    for (const sx of [-1, 1]) this.mol.addObstacle(sx * 7.9, -16, 1.6);
+    this.mol.addObstacle(-5.2, 12, 0.8); this.mol.addObstacle(5.6, 20, 0.6);
+    this.mol.addObstacle(-24, -26, 2.0); this.mol.addObstacle(24, -21, 1.8); this.mol.addObstacle(14, -27, 1.2); this.mol.addObstacle(20, -20, 1.2);
+    for (const L of this.loose) { const ry = L.g.rotation.y, dist = (L.v ?? 0) * (T.explodes - T.january); if (L.wheels) this.mol.addObstacle(L.x + Math.sin(ry) * dist, L.z + Math.cos(ry) * dist, 1.3); }
     this.rivets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 8, 6), lam({ color: "#3a3430" }), RIVETS.length); this.rivets.frustumCulled = false; G.add(this.rivets);
   }
 
@@ -501,21 +509,9 @@ export class World {
       }
       mesh.visible = any; if (any) { pos.needsUpdate = true; mesh.geometry.computeVertexNormals(); }
     });
+    this.mol.update(t, thick);
     this.floodTex.offset.y = -(tau > 0 ? frontAt(Math.min(tau, 11)) * 0.02 + tau * 0.06 * (1 - thick) : 0);
-    this.floodMat.color.set(thick > 0 ? mixC("#8a4614", "#5a2a0a", thick).getStyle() : "#8a4614");
-    // splashes at the front
-    const F = frontAt(tau), Fz = TANK.z + TANK.r + F;
-    for (let i = 0; i < 140; i++) {
-      const ph = (t * 1.6 + hrand(i, 1)) % 1, live = tau > 0.05 && tau < 10.5;
-      if (!live) { M.compose(v.set(0, -10, 0), q, s0); this.splash.setMatrixAt(i, M); continue; }
-      const inYard = i < 45, crest = floodH(0, Fz - 1.5, t);
-      let x: number, z: number, y: number;
-      if (inYard) { const a = (hrand(i, 2) - 0.5) * Math.PI * 1.6, R = TANK.r + Math.min(F, 26) - 1 + ph * 3; x = TANK.x + Math.sin(a) * R; z = TANK.z + Math.cos(a) * R; y = floodH(x, z - 2, t) + 3 * ph - 4.5 * ph * ph; }
-      else { x = (hrand(i, 2) - 0.5) * 15; z = Fz - 1 + ph * 3.5 * hrand(i, 4); y = crest * (0.8 + 0.3 * hrand(i, 5)) + 3.2 * ph - 5 * ph * ph; }
-      const sc = (0.5 + hrand(i, 6)) * (1 - ph * 0.6) * Math.min(1, crest / 2 + 0.3);
-      M.compose(v.set(x, Math.max(-1, y), z), q, new THREE.Vector3(sc, sc * 1.8, sc)); this.splash.setMatrixAt(i, M);
-    }
-    this.splash.instanceMatrix.needsUpdate = true;
+    this.floodMat.color.set(thick > 0 ? mixC("#74300c", "#52200a", thick).getStyle() : "#74300c");
     // loose things: wagons drive along the street until the burst, then the flood pushes them on, tilts, turns, sinks them
     const drove = t < T.january ? 0 : Math.min(t, T.explodes) - T.january;
     for (const L of this.loose) {
@@ -710,7 +706,7 @@ export class World {
     const sc = this.sun.shadow.camera; sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.far = 1000; sc.updateProjectionMatrix();
     this.sun.color.set(A.sunCol); this.sun.intensity = 2.8;
     untone(A.top, this.skyU.top.value); untone(A.hor, this.skyU.hor.value);
-    this.skyU.sunDir.value.copy(sd); this.skyU.sunCol.value.set(A.sunCol).multiplyScalar(0.9); this.skyU.glow.value = A.glow; this.skyU.time.value = t;
+    this.skyU.sunDir.value.copy(sd); GLOSS.uSky.value.copy(untone(A.hor)).multiplyScalar(0.9); this.skyU.sunCol.value.set(A.sunCol).multiplyScalar(0.9); this.skyU.glow.value = A.glow; this.skyU.time.value = t;
     this.fog.color.copy(untone(A.fog)); this.fog.near = A.near; this.fog.far = A.far;
     scene.fog = this.fog;
     this.sky.position.copy(cam.position);
