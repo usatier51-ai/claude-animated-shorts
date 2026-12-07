@@ -680,7 +680,7 @@ export class World {
       const sn = seg(t, T.smelled - 0.3, T.smelled + 0.2);
       const walking = t < T.hot;
       const x = walking ? PARK.x + 3.9 - (T.hot - t) * 1.2 : PARK.x + 0.9;
-      D.q.root.position.set(x, 0, PARK.z - 0.4); D.q.root.rotation.y = walking ? -Math.PI / 2 : -0.5 + 0.2 * sn;
+      D.q.root.position.set(x, 0, PARK.z - 0.4); D.q.root.rotation.y = walking ? Math.PI / 2 : -0.5 + 0.2 * sn;
       D.q.update(t, { gait: walking ? 1.5 : 0, phase: walking ? t * 7 : undefined, wag: 1, sniff: sn, head: 0.2 + 0.3 * sn });
     }
     this.boats.forEach((b, i) => { b.position.y = -0.3 + 0.08 * Math.sin(t * 1.3 + i); b.rotation.z = 0.04 * Math.sin(t * 1.1 + i * 2); });
