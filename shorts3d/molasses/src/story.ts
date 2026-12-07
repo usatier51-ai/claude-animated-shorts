@@ -98,8 +98,7 @@ const W = (z: number) => z + (TANK.z + TANK.r); // street z of a front distance
 
 export const SHOTS: Shot[] = [
   // 1 the hook: the Dr., shocked, in the street; behind him a brown wave comes roaring down from the burst tank
-  sh(0, T.january - 0.1, [[0, A(-1.6, 7.5, 74), A(-0.4, 1.5, 0)], [T.january - 0.1, A(-1.4, 6.5, 68), A(-0.3, 1.8, 0)]], "street",
-    { mode: "host", p: [0.14, -0.22, 3], h: 0.44, pop: 0.2, prop: "glass", taps: [T.deadly, T.molasses] }),
+  sh(0, T.january - 0.1, [[0, A(-1.6, 7.5, 74), A(-0.4, 1.5, 0)], [T.january - 0.1, A(-1.4, 6.5, 68), A(-0.3, 1.8, 0)]], "street"),
   // 2 Boston, January 1919: high over the North End, the tank towering over the houses at the end of the street
   sh(T.january - 0.1, T.huge - 0.1, [[T.january - 0.1, A(7, 26, 62), A(0, 6, -40)], [T.huge - 0.1, A(4, 7, 26), A(0, 9, -40)]], "street"),
   // 3 a huge tank: a low hero angle up its riveted side; an x-ray shows 2 million gallons inside
@@ -119,8 +118,7 @@ export const SHOTS: Shot[] = [
   // 10 decades later, a hot summer day in the same neighbourhood: someone sniffs the sweet air
   sh(T.locals - 0.1, T.sweetest - 0.1, [[T.locals - 0.1, A(808, 9, 22), A(800, 1.5, -2)], [T.hot, A(803, 2.0, 7), A(800, 1.6, -1)], [T.sweetest - 0.1, A(801.8, 1.8, 4.4), A(800, 1.75, -1)]], "park"),
   // 11 the sweetest disaster, one of the deadliest: the Dr., finger raised, over the flooded street
-  sh(T.sweetest - 0.1, DUR + 0.1, [[T.sweetest - 0.1, A(0.6, 3.0, 40), A(0, 2.4, -20)], [DUR, A(0.3, 2.8, 34), A(0, 2.6, -20)]], "street",
-    { mode: "host", p: [0.1, -0.05, 2.4], h: 0.5, pop: T.sweetest - 0.08, taps: [T.disaster, T.deadliest], wink: T.follow + 0.2 }),
+  sh(T.sweetest - 0.1, DUR + 0.1, [[T.sweetest - 0.1, A(-2, 4, 30), A(0, 3, -40)], [DUR, A(-1, 14, 18), A(0, 2, -40)]], "street"),
 ];
 export const KICKS: [number, number][] = [[T.explodes, 0.9], [T.knocks, 0.4], [T.molasses, 0.35]];
 export const FLASHES: number[] = [T.explodes + 0.03];
