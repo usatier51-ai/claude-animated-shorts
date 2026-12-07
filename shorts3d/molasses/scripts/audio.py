@@ -144,7 +144,7 @@ def ambience():
         f = 120 + rng.random() * 160
         gurgle.add(t, sine(0.18, f, f * 1.8) * env(0.18, 0.02, 0.12), 0.05)
         t += 0.12 + rng.random() * 0.35
-    flood = rum * flood_env * 0.6 + gurgle.x + wind * 0.5
+    flood = rum * flood_env * 0.42 + gurgle.x + wind * 0.5
     hook_rum = roar(N, 25, 300) * 0.25 + wind * 0.6
     cold = wind * 1.4 + gurgle.x * 0.6 + roar(N, 25, 200) * 0.08
     memo = lowpass(bandnoise(N / SR, 40, 800), 300) * 0.03 + wind * 0.25
@@ -176,7 +176,7 @@ def music():
         t += beat / 2
         i += 1
     # the hook and the flood: a heavy low pulse in C minor with a rising string-like drone
-    for a, b, g in [(0.2, T["january"] - 0.2, 0.7), (T["explodes"] + 0.2, T["inThe"] - 0.2, 1.0)]:
+    for a, b, g in [(0.2, T["january"] - 0.2, 0.7), (T["explodes"] + 0.2, T["inThe"] - 0.2, 0.75)]:
         t, i = a, 0
         while t < b:
             tr.add(t, sine(0.3, midi(36), midi(35)) * env(0.3, 0.003, 0.22), 0.13 * g)
@@ -271,7 +271,7 @@ def sfx():
     for k in range(9):
         tr.add(T["explodes"] - 0.55 + k * 0.06 + rng.random() * 0.03, ping(2200 + rng.random() * 1600), 0.09)
     tr.add(T["explodes"] - 0.02, bang(), 0.55)
-    tr.add(T["aWave"] - 0.1, roar(int(1.5 * SR), 40, 900) * np.hanning(int(1.5 * SR)), 0.3)
+    tr.add(T["aWave"] - 0.1, roar(int(1.5 * SR), 40, 900) * np.hanning(int(1.5 * SR)), 0.2)
     tr.add(T["races"], whoosh(0.8, 200, 1200), 0.1)
     tr.add(T["faster"] + 0.1, whoosh(0.5, 1500, 300), 0.08)
     tr.add(T["knocks"] + 0.05, S(thud(0.9, 120) * 1.5, creak(1.0)), 0.25)          # buildings shift, the el bends
