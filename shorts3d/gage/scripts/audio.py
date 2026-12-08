@@ -49,10 +49,11 @@ T = {k: P(v, n) for k, (v, n) in dict(
     harvard=("Harvard.", 0), scientists=("scientists", 0), personality=("personality.", 0), oneAcc=("One accident", 0),
     forever=("forever.", 0), follow=("Follow for", 0)).items()}
 HOOK = T["rod"] - 0.35
+HOOK_X = 1.7
 SETS = [(0, T["sept"] - 0.1, "hook"), (T["sept"] - 0.1, T["early"] - 0.05, "hills"), (T["early"] - 0.05, T["andP"] - 0.1, "blast"),
         (T["andP"] - 0.1, T["rides"] - 0.1, "hills"), (T["rides"] - 0.1, T["doctor"] - 0.1, "road"), (T["doctor"] - 0.1, T["twist"] - 0.1, "village"),
         (T["twist"] - 0.1, T["today"] - 0.1, "andes"), (T["today"] - 0.1, DUR + 1, "museum")]
-CUTS = [T["sept"], T["job"], T["spark"], T["rockets"], T["entering"], T["lands"], T["andP"], T["rides"], T["doctor"], T["survived"],
+CUTS = [HOOK_X, T["sept"], T["job"], T["spark"], T["rockets"], T["entering"], T["lands"], T["andP"], T["rides"], T["doctor"], T["survived"],
         T["once"], T["twist"], T["today"], T["oneAcc"]]
 rng = np.random.default_rng(7)
 class Track:
@@ -185,7 +186,7 @@ def music():
         t += beat / 2
         i += 1
     # the hook and the blast: a heavy low pulse in E minor
-    for a, b, g in [(0.2, T["sept"] - 0.2, 0.4), (T["early"] + 0.4, T["andP"] - 0.2, 0.5)]:
+    for a, b, g in [(0.0, T["sept"] - 0.2, 0.4), (T["early"] + 0.4, T["andP"] - 0.2, 0.5)]:
         t, i = a, 0
         while t < b:
             tr.add(t, sine(0.3, midi(40), midi(39)) * env(0.3, 0.003, 0.22), 0.13 * g)
@@ -287,7 +288,10 @@ def sfx():
     tr = Track()
     for k, c in enumerate(CUTS):                                                   # a whoosh on every whip
         tr.add(c - 0.2, whoosh(0.4, 400 if k % 2 else 2400, 2400 if k % 2 else 400), 0.1)
-    for a, b in [(0.2, HOOK - 0.4), (T["job"], T["spark"] - 0.2)]:                 # the tamping iron: clink, clink
+    tr.add(0.0, S(thud(1.0, 80) * 1.6, sine(0.8, 70, 38) * env(0.8, 0.002, 0.5)), 0.3)   # the cold open: a bass hit and the x-ray zap
+    tr.add(0.0, zap(0.5), 0.07)
+    tr.add(0.1, whoosh(1.1, 300, 2500), 0.06)                                       # the iron slides through
+    for a, b in [(HOOK_X + 0.05, HOOK - 0.4), (T["job"], T["spark"] - 0.2)]:                 # the tamping iron: clink, clink
         t = a
         while t < b:
             tr.add(t, clink(2200 + rng.random() * 200), 0.05)

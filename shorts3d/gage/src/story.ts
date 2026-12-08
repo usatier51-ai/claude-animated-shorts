@@ -65,6 +65,8 @@ export const ROAD = { x0: 30, z: 40 };
 // ---------------- the blast and the flight of the rod ----------------
 /** seconds since the powder went off: in the hook a flash-forward of the same moment */
 export const HOOK_BLAST = T.rod - 0.35;
+/** the cold open: the x-ray of the skull with the iron through it, before the cut to the cut */
+export const HOOK_X = 1.7;
 export const blastAt = (t: number) => (t < T.sept - 0.1 ? t - HOOK_BLAST : t - T.early);
 /** the rod's flight: up out of the hole (through his head) and end over end down to LAND. Slow motion in the story
  *  (it rides up through "rockets up ... top of his head", then falls on "It lands"); quick in the hook. */
@@ -100,7 +102,9 @@ const TX = TOWN.x, CX = CHILE.x, MX = MUSEUM.x;
 
 export const SHOTS: Shot[] = [
   // 1 the hook: Phineas tamping on the ledge; the flash, the rod streaks up past his face into the sky; then he sits up, talking
-  sh(0, T.sept - 0.1, [[0, A(2.4, 1.5, 4.2), A(0, 1.25, 0)], [HOOK_BLAST, A(2.1, 1.4, 3.8), A(0, 1.4, 0)], [T.skull - 0.1, A(2.6, 1.0, 4.6), A(-0.6, 9, -3)], [T.andThen, A(2.0, 0.9, 3.6), A(0, 0.55, 0.3)], [T.sept - 0.1, A(1.7, 0.85, 3.2), A(0, 0.6, 0.3)]], "cut"),
+  // 0 the cold open: the glowing x-ray of his skull, the iron sliding through it; a hard punch-in
+  sh(0, HOOK_X, [[0, A(-30 + 1.7, 31.25, 5.0), A(-30, 31.1, 0)], [0.35, A(-30 + 1.4, 31.2, 4.3), A(-30, 31.1, 0)], [HOOK_X, A(-30 + 1.1, 31.15, 3.8), A(-30, 31.12, 0)]], "cut"),
+  sh(HOOK_X, T.sept - 0.1, [[HOOK_X, A(1.5, 1.35, 2.9), A(0, 1.15, 0)], [HOOK_BLAST, A(2.1, 1.4, 3.8), A(0, 1.4, 0)], [T.skull - 0.1, A(2.6, 1.0, 4.6), A(-0.6, 9, -3)], [T.andThen, A(2.0, 0.9, 3.6), A(0, 0.55, 0.3)], [T.sept - 0.1, A(1.7, 0.85, 3.2), A(0, 0.6, 0.3)]], "cut"),
   // 2 Vermont, 1848: over the green hills and the river to the railroad cut, down to the crew and their foreman
   sh(T.sept - 0.1, T.job - 0.1, [[T.sept - 0.1, A(90, 48, 120), A(0, 2, -10)], [T.phineas, A(26, 14, 34), A(0, 2, -4)], [T.foreman, A(6, 2.6, 9), A(0, 1.5, 0)], [T.job - 0.1, A(4.4, 2.0, 7), A(0, 1.4, 0)]], "cut"),
   // 3 his job: pack the powder with the tamping iron (a macro of the hole); the iron, measured: over a metre, 6 kg
@@ -130,7 +134,7 @@ export const SHOTS: Shot[] = [
   // 15 one accident changed how we understand the brain: back to the iron and the skull, the title
   sh(T.oneAcc - 0.1, DUR + 0.1, [[T.oneAcc - 0.1, A(MX + 0.9, 1.4, 1.5), A(MX, 1.3, 0)], [DUR, A(MX + 2.6, 1.9, 5.2), A(MX, 1.6, 0)]], "museum"),
 ];
-export const KICKS: [number, number][] = [[HOOK_BLAST, 1.0], [T.early, 1.0], [T.m25 + 0.15, 0.35]];
+export const KICKS: [number, number][] = [[0.02, 0.7], [HOOK_X, 0.5], [HOOK_BLAST, 1.0], [T.early, 1.0], [T.m25 + 0.15, 0.35]];
 export const FLASHES: number[] = [HOOK_BLAST + 0.02, T.early + 0.02];
 
 const v3 = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -149,8 +153,8 @@ export function cameraAt(t: number) {
   const dl = d(a.pos, b.pos), lin = dl < 0.3 * d(b.pos, k3.pos) || dl < 0.3 * d(k0.pos, a.pos);
   const pos = lin ? v3(a.pos).lerp(v3(b.pos), u) : new THREE.Vector3(...[0, 1, 2].map((j) => catmull(k0.pos[j], a.pos[j], b.pos[j], k3.pos[j], u)));
   let look = v3(a.look).lerp(v3(b.look), u);
-  if (SHOTS.indexOf(shot) === 0) { const R = rodAt(t); if (R && !R.landed) { const k = smoother(seg(t, HOOK_BLAST + 0.1, HOOK_BLAST + 0.45)) * (1 - smoother(seg(t, T.andThen - 0.6, T.andThen - 0.15))); look = look.lerp(R.pos, k); pos.lerp(R.pos.clone().add(new THREE.Vector3(2.0, -1.0, 2.6)), k); } }
-  if (SHOTS.indexOf(shot) === 4) { const R = rodAt(t); if (R) { const k = smoother(seg(t, shot.t0, shot.t0 + 0.5)); look = look.lerp(R.pos, k); pos.lerp(R.pos.clone().add(new THREE.Vector3(2.2, -0.9, 2.8)), k); } }
+  if (SHOTS.indexOf(shot) === 1) { const R = rodAt(t); if (R && !R.landed) { const k = smoother(seg(t, HOOK_BLAST + 0.1, HOOK_BLAST + 0.45)) * (1 - smoother(seg(t, T.andThen - 0.6, T.andThen - 0.15))); look = look.lerp(R.pos, k); pos.lerp(R.pos.clone().add(new THREE.Vector3(2.0, -1.0, 2.6)), k); } }
+  if (SHOTS.indexOf(shot) === 5) { const R = rodAt(t); if (R) { const k = smoother(seg(t, shot.t0, shot.t0 + 0.5)); look = look.lerp(R.pos, k); pos.lerp(R.pos.clone().add(new THREE.Vector3(2.2, -0.9, 2.8)), k); } }
   const cInf = lerp(a.cInf ?? 0, b.cInf ?? 0, u);
   const fwd = look.clone().sub(pos).normalize();
   let roll = 0;
@@ -165,7 +169,7 @@ export function cameraAt(t: number) {
   }
   let flash = 0;
   for (const tf of FLASHES) if (t >= tf - 1 / 30 && t < tf + 3 / 30) flash = Math.max(flash, 1 - ((t - tf + 1 / 30) / (4 / 30)) * 0.6);
-  const fade = (1 - seg(t, DUR - 0.6, DUR - 0.05)) * seg(t, 0, 0.35);
+  const fade = 1 - seg(t, DUR - 0.6, DUR - 0.05);
   return { pos, look, cInf, roll, flash, fade, up: shot.up, idx: SHOTS.indexOf(shot), set: shot.set, dr: shot.dr, t0: shot.t0, t1: shot.t1 };
 }
 
@@ -192,7 +196,8 @@ export function hudAt(t: number): Hud[] {
   const out: Hud[] = [];
   const pop = (t0: number) => back(seg(t, t0, t0 + 0.3));
   const pill = (a: number, b: number, text: string, size: number, top = 0.08) => { if (inT(t, a - 0.05, b)) out.push({ text, top, scale: pop(a - 0.05), size, style: "pill" }); };
-  pill(T.in1848, T.sept - 0.1, "1848", 0.12);
+  if (t < HOOK_X) out.push({ text: "IRON ROD<br>THROUGH HIS SKULL", top: 0.07, scale: back(seg(t, -0.12, 0.2)), size: 0.08, style: "title" });
+  pill(HOOK_X + 0.05, T.sept - 0.1, "1848", 0.12);
   pill(T.sept, T.phineas - 0.1, "VERMONT · SEPT 13, 1848", 0.075);
   pill(T.phineas, T.job - 0.1, "PHINEAS GAGE · 25", 0.085);
   pill(T.over, T.spark - 0.1, "TAMPING IRON · 1.1 M · 6 KG", 0.068);

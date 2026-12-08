@@ -17,7 +17,7 @@ import { glowTex, starTex } from "./paint";
 import { Solids } from "./city";
 import { Quad, Bird } from "./animals";
 import { Holo, Tape } from "./lib/fx";
-import { T, HOLE, LAND, ROAD, TOWN, CHILE, MUSEUM, HOOK_BLAST, blastAt, rodAt, setMood, hrand, seg, ease, eout, clamp, lerp, deg, type Mood } from "./story";
+import { HOOK_X, T, HOLE, LAND, ROAD, TOWN, CHILE, MUSEUM, HOOK_BLAST, blastAt, rodAt, setMood, hrand, seg, ease, eout, clamp, lerp, deg, type Mood } from "./story";
 
 const rng = (seed: number) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 const canvas = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")!] as const; };
@@ -306,7 +306,7 @@ export class World {
     // ---- the x-ray: a dark lightbox panel in the sky with a cyan skull, and the iron's path through it
     this.xray = new THREE.Group(); this.xray.position.set(-30, 31, 0); G.add(this.xray);
     const pc = (() => { const [c, g] = canvas(512, 512); g.fillStyle = "#06121c"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "rgba(90,220,255,0.12)"; g.lineWidth = 2; for (let k = 0; k <= 512; k += 32) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 512); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(512, k); g.stroke(); } const gr = g.createRadialGradient(256, 256, 40, 256, 256, 360); gr.addColorStop(0, "rgba(40,120,160,0.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-    this.xPanel = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), basic({ map: pc })); this.xPanel.position.set(0, 0, -0.9); this.xPanel.layers.set(NOINK); this.xray.add(this.xPanel);
+    this.xPanel = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 7.5), basic({ map: pc })); this.xPanel.position.set(0, 0, -0.9); this.xPanel.layers.set(NOINK); this.xray.add(this.xPanel);
     const sk = skullGeo(new THREE.MeshBasicMaterial(), new THREE.MeshBasicMaterial(), false); sk.scale.setScalar(5); sk.rotation.y = -0.35; sk.position.set(0, -0.15, 0); this.xray.add(sk); sk.updateMatrixWorld(true);
     this.xSkull = new Holo(sk, "#6ff0ff", true, 1.6); this.xSkull.y0 = 31 - 0.9; this.xSkull.y1 = 31 + 0.9; this.xray.remove(sk); this.xray.add(this.xSkull.group);
     const xr = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1 * 5, 12)); xr.updateMatrixWorld(true);
@@ -391,18 +391,18 @@ export class World {
     // the tape: unrolls once the iron is down
     this.tape.update(inT2(t, T.m25 - 0.1, T.andP) ? ease(seg(t, T.m25 - 0.1, T.m25 + 0.7)) : 0);
     // the x-ray: the skull scans in, then the iron slides up through it, under the left cheekbone and out the top
-    const xOn = inT2(t, T.entering - 0.12, T.lands - 0.05);
+    const xHook = t < HOOK_X + 0.02, xOn = xHook || inT2(t, T.entering - 0.12, T.lands - 0.05);
     this.xray.visible = xOn;
     if (xOn) {
-      this.xSkull.update(t, seg(t, T.entering - 0.12, T.entering + 0.1), seg(t, T.entering - 0.1, T.entering + 0.5));
-      const u = seg(t, T.cheek - 0.25, T.head + 0.1);
+      if (xHook) this.xSkull.update(t, 0.6 + 0.4 * seg(t, 0, 0.12), 1); else this.xSkull.update(t, seg(t, T.entering - 0.12, T.entering + 0.1), seg(t, T.entering - 0.1, T.entering + 0.5));
+      const u = xHook ? 0.15 + 0.85 * eout(seg(t, 0.0, 1.2)) : seg(t, T.cheek - 0.25, T.head + 0.1);
       // path: from below the jaw on his left, under the cheekbone (skull frame x 0.05, y -0.03, z 0.06) to the top (x 0, y 0.15, z 0.02)
       const a = new THREE.Vector3(0.05, -0.03, 0.06), b = new THREE.Vector3(-0.012, 0.15, 0.02), dir = b.clone().sub(a).normalize();
       const k = 5, c0 = a.clone().addScaledVector(dir, -0.75 + u * 1.25);
       const sk = new THREE.Vector3(c0.x * k, c0.y * k - 0.15, c0.z * k).applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.35);
       const qd = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.35));
       this.xRod.group.children.forEach((c) => { c.matrix.compose(sk, qd, new THREE.Vector3(1, 1, 1)); c.matrixWorldNeedsUpdate = true; });
-      this.xRod.update(t, seg(t, T.cheek - 0.3, T.cheek - 0.1), 1);
+      this.xRod.update(t, xHook ? 1 : seg(t, T.cheek - 0.3, T.cheek - 0.1), 1);
     }
     // the ox cart
     const cx = this.cartX(t);
