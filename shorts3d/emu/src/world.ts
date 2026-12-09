@@ -440,7 +440,7 @@ export class World {
     } else if (t < T.inNov - 0.1) {
     } else if (t < T.everything - 0.1) {
       const up = ease(seg(t, T.wrong - 0.1, T.wrong + 0.2));
-      out[0] = { pos: V(3.4, 23.6), yaw: 0, pose: { graze: 1 - up, up, peck: t * 8, tilt: 0.25 * ease(seg(t, T.wrong + 0.3, T.wrong + 0.6)), blink: inT(t, T.wrong + 0.7, T.wrong + 0.85) ? 1 : 0 } };
+      out[0] = { pos: V(3.3, 26.4), yaw: 0.1, pose: { graze: 1 - up, up, peck: t * 8, tilt: 0.25 * ease(seg(t, T.wrong + 0.3, T.wrong + 0.6)), blink: inT(t, T.wrong + 0.7, T.wrong + 0.85) ? 1 : 0 } };
       out[1] = { pos: V(6.8, 22.2), yaw: -0.9, pose: { graze: 1, peck: t * 7 } };
       out[2] = { pos: V(9.6, 23.8), yaw: 2.4, pose: { graze: clamp((Math.sin(t * 1.1) + 0.4) * 2), peck: t * 9 } };
       out[3] = { pos: V(0.4, 21.4), yaw: 1.2, pose: { graze: 1, peck: t * 8.5 } };

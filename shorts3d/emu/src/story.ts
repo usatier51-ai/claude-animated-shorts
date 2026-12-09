@@ -123,7 +123,7 @@ export const SHOTS: Shot[] = [
   // 7 Perth: the farmers plead in a government office; "send in the army"
   sh(T.farmers - 0.1, T.inNov - 0.1, [[T.farmers - 0.1, A(OX + 0.2, 1.65, 5.6), A(OX, 1.25, -0.4)], [T.answer, A(OX + 0.6, 1.5, 3.6), A(OX + 0.7, 1.3, -1.0)], [T.inNov - 0.1, A(OX + 1.0, 1.45, 2.4), A(OX + 1.0, 1.35, -1.3)]], "office"),
   // 8 November 1932: the army truck rolls in; Major Meredith and two soldiers march up the road
-  sh(T.inNov - 0.1, T.everything - 0.1, [[T.inNov - 0.1, A(-6, 7, ROADZ + 14), A(16, 1, ROADZ)], [T.major, A(5.5, 1.7, ROADZ + 7.5), A(10.6, 1.3, ROADZ)], [T.tenk, A(3.6, 1.55, ROADZ + 6.0), A(8.2, 1.2, ROADZ)], [T.what, A(2.6, 1.45, ROADZ + 4.4), A(5.0, 1.4, ROADZ - 0.6)], [T.everything - 0.1, A(2.9, 1.4, ROADZ + 3.8), A(4.6, 1.4, ROADZ - 2)]], "farm"),
+  sh(T.inNov - 0.1, T.everything - 0.1, [[T.inNov - 0.1, A(3, 6, ROADZ + 9), A(26, 1.4, ROADZ)], [T.major, A(5.5, 1.7, ROADZ + 7.5), A(10.6, 1.3, ROADZ)], [T.tenk, A(3.6, 1.55, ROADZ + 6.0), A(8.2, 1.2, ROADZ)], [T.what, A(5.4, 1.5, ROADZ + 5.4), A(4.2, 1.4, ROADZ - 4)], [T.everything - 0.1, A(5.6, 1.45, ROADZ + 4.8), A(4.0, 1.5, ROADZ - 4)]], "farm"),
   // 9 "Everything.": the gun pit, the field full of emus; the shooting starts
   sh(T.everything - 0.1, T.split - 0.3, [[T.everything - 0.1, A(0.2, 2.35, GZ + 2.4), A(0, -2.2, -25)], [T.split - 0.3, A(0.15, 2.2, GZ + 2.0), A(0, -1.8, -25)]], "farm"),
   // 10 the emus split into small groups and run in all directions: straight down from high above

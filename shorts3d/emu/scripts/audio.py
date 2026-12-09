@@ -219,7 +219,7 @@ def music():
     # the hook: a snare roll into a big brassy hit, then the march kicks in under the gunfire
     tr.add(0.0, roll(0.7), 0.07)
     tr.add(0.7, S(tuba(34, 0.6), tuba(41, 0.6) * 0.6, kick() * 1.5), 0.2)
-    march(tr, 0.75, HOOK_END - 0.1, 132, 58, 0.9)
+    march(tr, 0.75, HOOK_END - 0.1, 132, 58, 0.6)
     # "...and lost": the march stumbles into a wonky tuba slide
     tr.add(T["lost"] - 0.05, trombone(46, 40, 0.9), 0.08)
     # "Birds.": a dry pizzicato blink
@@ -348,7 +348,7 @@ def sfx():
     while t < DUR:
         if firing(t):
             near = t < HOOK_END or inT(t, T["everything"], T["split"] - 0.3)
-            g = 0.32 if near else 0.2 if inT(t, T["so"], T["even"]) else 0.12
+            g = 0.15 if t < HOOK_END else 0.26 if near else 0.2 if inT(t, T["so"], T["even"]) else 0.12
             tr.add(t, shot(), g * (0.85 + 0.3 * rng.random()))
             if near and k % 2 == 0:
                 tr.add(t + 0.35 + rng.random() * 0.2, tink(3200 + rng.random() * 1800), 0.04)
