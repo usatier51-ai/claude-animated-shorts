@@ -81,9 +81,8 @@ def paste_scaled(base, layer, cx, top, scale, anchor_y=0.0):
 
 def frame(f):
     t = f / timing.FPS
-    # frames are rendered "on twos": a missing frame holds the last rendered one
-    p = next((q for q in (os.path.join(FR, f"f{g:05d}.png") for g in range(f, max(-1, f - 3), -1)) if os.path.exists(q)), None)
-    src = Image.open(p).convert("RGB") if p else Image.new("RGB", (576, 1024), (40, 40, 40))
+    p = os.path.join(FR, f"f{f:05d}.png")
+    src = Image.open(p).convert("RGB") if os.path.exists(p) else Image.new("RGB", (576, 1024), (40, 40, 40))
     im = src.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2)).convert("RGBA")
     for h in timing.hud_at(t):
         lay = hud_layer(h["text"], h["style"], h["size"])
