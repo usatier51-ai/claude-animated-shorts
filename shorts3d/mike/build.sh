@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 BPY=${BPY:-python3}
 python3 scripts/tex.py
 mkdir -p out/frames
-(cd scripts/blender && TAA=4 "$BPY" render.py ../../out/frames 0 1942 1 576 1024)
+(cd scripts/blender && TAA=4 "$BPY" render.py ../../out/frames 0 1942 2 576 1024)
 python3 scripts/audio.py out/mix.wav
 python3 scripts/overlay.py | ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1440x2560 -framerate 30 -i - -i out/mix.wav \
   -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart \
