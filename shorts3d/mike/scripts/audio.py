@@ -181,7 +181,7 @@ def ambience():
         clock.add(t, tick(), 0.05)
         t += 0.5
     kitchen = clock.x + lowpass(bandnoise(N / SR, 40, 400), 200) * 0.02 + birds.x * 0.25
-    road = lowpass(bandnoise(N / SR, 80, 3000), 1200) * 0.09
+    road = lowpass(bandnoise(N / SR, 80, 3000), 1200) * 0.05
     murmur = Track()
     t = 0.0
     while t < DUR:
@@ -378,7 +378,7 @@ def sfx():
     tr.add(T["eight"] + 0.25, bell(2093, 0.8), 0.05)
     tr.add(T["eight"] + 0.05, flap(0.6), 0.07)
     # on tour: the pickup, a honk
-    a, x = engine(T["tour"] - 0.2, T["people"], 0.12)
+    a, x = engine(T["tour"] - 0.2, T["people"], 0.06)
     tr.add(a, x)
     tr.add(T["america"] + 0.1, S(sine(0.25, 392), sine(0.25, 494), sine(0.25, 784) * 0.3) * env(0.25, 0.01, 0.2), 0.05)
     tr.add(T["america"] + 0.45, S(sine(0.35, 392), sine(0.35, 494), sine(0.35, 784) * 0.3) * env(0.35, 0.01, 0.3), 0.05)
