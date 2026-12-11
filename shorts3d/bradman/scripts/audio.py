@@ -228,7 +228,7 @@ def crowd_events():
         tr.add(a, x * e, g)
 
     swell(7.4, 12.6, 0.18, 700, 1.4, 1.5, 1)                                   # he walks out to the wicket
-    swell(T["crowd"] - 0.1, T["first"] - 0.1, 0.3, 1600, 0.6, 0.9, 2)         # the whole ground rises
+    swell(T["crowd"] - 0.1, T["first"] - 0.1, 0.26, 1600, 0.6, 0.9, 2)        # the whole ground rises
     r = roar(T["first"] - T["crowd"])
     ts = np.arange(len(r)) / SR
     tr.add(T["crowd"], r * np.clip(ts / 0.8, 0, 1) * np.clip((len(r) / SR - ts) / 1.0, 0, 1), 0.07)
@@ -236,7 +236,7 @@ def crowd_events():
         h = roar(0.55, 10 + k) * env(0.55, 0.06, 0.5, 2.5)
         tr.add(c - 0.1, h, 0.12)
     swell(T["safely"] + 0.25, T["safely"] + 2.0, 0.08, 400, 0.2, 0.8, 3)       # polite applause for the block
-    tr.add(HIT2 + 0.15, roar(1.2, 4) * env(1.2, 0.05, 0.9, 3), 0.1)            # the gasp
+    tr.add(HIT2 + 0.15, roar(1.2, 4) * env(1.2, 0.05, 0.9, 3), 0.06)           # the gasp
     swell(T["australia"] + 0.2, T["career"] + 0.6, 0.16, 900, 1.0, 1.4, 5)     # applause as he walks off
     swell(T["greatest2"] - 0.1, DUR, 0.12, 700, 1.4, 1.6, 6)
     return tr.x
@@ -339,7 +339,7 @@ def music():
     tr.add(T["later"] - 0.15, pad([60, 64, 67], T["today"] - T["later"]), 0.06)
     t, i = T["today"] - 0.1, 0
     while t < T["many"] - 0.2:
-        tr.add(t, pluck(midi(72 + [0, 7, 4, 7, 2, 7, 4, 7][i % 8]), 0.3, bright=0.5) * env(0.3, 0.002, 0.2), 0.035)
+        tr.add(t, pluck(midi(72 + [0, 7, 4, 7, 2, 7, 4, 7][i % 8]), 0.3, bright=0.5) * env(0.3, 0.002, 0.2), 0.05)
         if i % 4 == 0:
             tr.add(t, pluck(midi(48 + [0, 5, 7, 0][(i // 4) % 4]), 0.9, bright=0.3) * env(0.9, 0.003, 0.6), 0.05)
         t += 0.3
@@ -463,12 +463,12 @@ def sfx():
     tr.add(REL2 - 0.05, whoosh(0.6, 1800, 400), 0.05)
     tr.add(PITCH2, S(thud(0.5, 200) * 1.2, bandnoise(0.15, 300, 2500) * env(0.15, 0.002, 0.08) * 0.3), 0.14)
     tr.add(PITCH2 + 0.1, whirr(HIT2 - PITCH2 - 0.1), 0.09)
-    tr.add(HIT2, wood_clatter(2.6), 0.34)
-    tr.add(HIT2 + 0.05, bail_tinkle(2.6), 0.12)
+    tr.add(HIT2, wood_clatter(2.6), 0.26)
+    tr.add(HIT2 + 0.05, bail_tinkle(2.6), 0.1)
     # the duck
     tr.add(T["duck1"] - 0.05, pop(700, 0.1), 0.06)
-    tr.add(T["duck1"] + 0.02, quack(), 0.14)
-    tr.add(T["duck1"] + 0.32, quack(), 0.1)
+    tr.add(T["duck1"] + 0.02, quack(), 0.11)
+    tr.add(T["duck1"] + 0.32, quack(), 0.08)
     tr.add(T["duck2"] + 0.02, quack(), 0.12)
     tr.add(T["duck2"] + 0.3, quack(), 0.08)
     # the post office: a tick per digit, the brass door, the decimal point
