@@ -224,8 +224,8 @@ def build_room():
     R = {}
     prim("plane", "rfloor", (8, 8, 1), (X, 0, 0), mat=toon("carpet", "#6a4a5a", 0.55, 0.05, col2="#5a3a4a", nscale=4), smooth=False)
     wall = toon("rwall", "#c8b898", 0.6, 0.05, col2="#b8a888", nscale=3)
-    prim("plane", "rback", (8, 3.2, 1), (X, -2.4, 1.6), (math.pi / 2, 0, 0), mat=wall, smooth=False)
-    prim("plane", "rside", (8, 3.2, 1), (X + 2.6, 0, 1.6), (math.pi / 2, 0, math.pi / 2), mat=wall, smooth=False)
+    prim("plane", "rback", (8, 7, 1), (X, -2.4, 3.5), (math.pi / 2, 0, 0), mat=wall, smooth=False)
+    prim("plane", "rside", (8, 7, 1), (X + 2.6, 0, 3.5), (math.pi / 2, 0, math.pi / 2), mat=wall, smooth=False)
     # the window with neon light coming through blinds
     prim("cube", "rwin", (1.4, 0.04, 1.2), (X + 2.58, -0.4, 1.7), (0, 0, math.pi / 2), mat=glow("rwing", "#ff6ab8", 1.2), smooth=False)
     for k in range(7):

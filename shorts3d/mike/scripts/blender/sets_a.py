@@ -13,7 +13,7 @@ def gable_roof(name, cx, cy, w, d, z, h, mat, wall=None, over=0.4, c=None):
     a = math.atan2(h, w / 2)
     L = half / math.cos(a)
     for s in (-1, 1):
-        prim("cube", f"{name}_r{s}", (L, d + 2 * over, 0.18), (cx + s * half / 2, cy, z + h - (half / 2) * math.tan(a) + 0.09), (0, -s * a, 0),
+        prim("cube", f"{name}_r{s}", (L, d + 2 * over, 0.18), (cx + s * half / 2, cy, z + h - (half / 2) * math.tan(a) + 0.09), (0, s * a, 0),
              mat=mat, ink=INK, smooth=False, c=c)
     for s in (-1, 1):
         me = bpy.data.meshes.new(name + f"_g{s}")
@@ -94,11 +94,11 @@ def build_farm():
     rock = toon("rock", "#c0623a", 0.55, 0.15, col2="#a04a2a", nscale=0.05)
     rock2 = toon("rock2", "#d8845a", 0.6, 0.1, col2="#c06a44", nscale=0.05)
     for k in range(14):
-        x = X - 260 + k * 40 + (k % 3) * 9
+        x = X - 260 + k * 40 + (k % 3) * 9  # 56 wide: neighbours overlap, no sky gaps
         h = 24 + (k * 37 % 19)
         y = -240 - (k * 53 % 30)
-        prim("cube", f"mesa{k}", (46, 30, h), (x, y, h / 2 - 2), (0, 0, (k % 5 - 2) * 0.06), mat=rock, smooth=False)
-        prim("cube", f"mesatop{k}", (48, 31, 4), (x, y + 0.5, h), (0, 0, (k % 5 - 2) * 0.06), mat=rock2, smooth=False)
+        prim("cube", f"mesa{k}", (56, 30, h), (x, y, h / 2 - 2), (0, 0, (k % 5 - 2) * 0.06), mat=rock, smooth=False)
+        prim("cube", f"mesatop{k}", (58, 31, 4), (x, y + 0.5, h), (0, 0, (k % 5 - 2) * 0.06), mat=rock2, smooth=False)
         prim("cone", f"talus{k}", (60, 44, 10), (x, y + 6, 3), mat=rock2, r2=0.6, seg=8, smooth=False)
     for k in range(10):
         prim("sphere", f"book{k}", (120, 40, 50), (X - 500 + k * 110, -420, 0), mat=toon("haze", "#b8b4b8", 0.75, 0.05), seg=10, ring=6)
