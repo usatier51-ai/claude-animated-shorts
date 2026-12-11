@@ -434,11 +434,14 @@ def fest(t, name, t0, t1):
         if name == "end":
             # the live (cartoon) Mike struts in under his statue and flaps
             u = seg(t, t0, t0 + 1.6)
-            mk.pose(t, at=(X + lerp(-1.8, 0.3, u), 10.0, 0), yaw=face(1, -0.6) if u < 1 else face(0, -1), speed=1.0 if u < 1 else 0.0,
+            mk.pose(t, at=(X + lerp(-0.4, 1.7, u), 8.4, 0), yaw=face(1, -0.6) if u < 1 else face(0, -1), speed=1.0 if u < 1 else 0.0,
                     flap=0.9 * (t > t0 + 1.8) * (math.sin(t * 2.2) > 0), puff=1.2)
         a = lerp(-0.5, 0.35, ease(seg(t, t0, t1))) if name == "legend" else lerp(0.35, 0.55, seg(t, t0, t1))
-        r = 5.2 if name == "legend" else 4.2
-        aim(cam, (X + r * math.sin(a), 12 - r * math.cos(a), 0.9 if name == "legend" else 1.4), (X, 11.4, 2.9 if name == "legend" else 1.7), lens=26 if name == "legend" else 24)
+        if name == "legend":
+            aim(cam, (X + 5.2 * math.sin(a), 12 - 5.2 * math.cos(a), 0.9), (X, 11.4, 2.9), lens=26)
+        else:
+            # pulled back so the live Mike stands whole in the lower third, his statue above him
+            aim(cam, (X + 6.6 * math.sin(a), 12 - 6.6 * math.cos(a), 1.1), (X + 0.15, 10.9, 1.55), lens=27)
 
 
 def apply(t):
