@@ -306,7 +306,7 @@ export function hudAt(t: number): Hud[] {
   pill(T.career, T.n4 - 0.05, "CAREER AVERAGE", 0.085);
   if (inT(t, T.n4 - 0.05, T.later - 0.15)) out.push({ text: "99.94", top: 0.07, scale: pop(T.n4 - 0.05), size: 0.2, style: "title" });
   pill(T.said, T.today - 0.12, `“…NEITHER WAS I AWARE…<br>THAT I WANTED FOUR RUNS…”<br>${small("DON BRADMAN")}`, 0.058);
-  pill(T.national - 0.05, T.uses - 0.15, `THE ABC<br>${small("AUSTRALIA'S NATIONAL BROADCASTER")}`, 0.1);
+  pill(T.national - 0.05, T.uses - 0.15, `THE ABC<br>${small("AUSTRALIA'S NATIONAL<br>BROADCASTER")}`, 0.1);
   if (inT(t, T.po - 0.05, T.many - 0.15)) {
     const digits = [T.d1, T.d2, T.d3, T.d4].filter((x) => t >= x - 0.03).length, num = "9994".slice(0, digits);
     out.push({ text: `P.O. BOX ${num}${"<span style='opacity:.25'>" + "····".slice(digits) + "</span>"}`, top: 0.08, scale: pop(T.po - 0.05), size: 0.1, style: "pill" });
