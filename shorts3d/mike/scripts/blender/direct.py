@@ -73,6 +73,7 @@ def farm(t, name, t0, t1):
     R["mug"].location = HIDE
     R["blockaxe"].location = (X - 2.55, -5.0, 0.5); R["blockaxe"].rotation_euler = (0.4, 0.5, 0.3)
     hen.root.location = HIDE; mk.root.location = HIDE; fa.root.location = HIDE
+    R["axe"].location = (0, 0, 0); R["axe"].rotation_euler = (0, 0, 0)
     R["axe"].hide_render = False
     for ch in R["axe"].children:
         ch.hide_render = False
@@ -97,6 +98,8 @@ def farm(t, name, t0, t1):
         # golden hour: crane down from above the yard, mesas behind; Lloyd walks out and picks up a white chicken
         sun_dir(sun, 250, 12, 2.6, (1, 0.78, 0.55)); set_sky(sky, "#ffb070", "#6a78c0")
         set_emit(R["winmat"], 1.6)
+        # both hands carry the hen here: the axe is already waiting on the block, so it is not in his hand
+        R["axe"].location = HIDE
         hx, hy = 2.6, -5.6
         tp = T["picked"]
         # Lloyd: porch -> hen -> crouch, lift -> walks toward the chopping block
