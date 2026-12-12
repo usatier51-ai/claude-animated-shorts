@@ -188,7 +188,7 @@ export const SHOTS: Shot[] = [
   // 0 the hook: the little scoreboard, INDIA 9 for 4 rolling to 17 for 5; pushing in
   sh(0, T.then0 - 0.12, [[0, bp(15.5, 3.3, 0.5), bp(0, 3.45, 0)], [T.then0 - 0.12, bp(13.6, 3.35, 0.15), bp(0, 3.5, 0)]], "nevill"),
   // 1 and then came one of the greatest innings ever: low at the crease, Kapil swings, the ball climbs over the trees
-  sh(T.then0 - 0.12, T.nobody - 0.15, [[T.then0 - 0.12, A(2.6, 0.5, 4.6), A(gx - 0.1, 1.2, gz - 0.2)], [T.greatest + 0.05, A(2.3, 0.55, 4.2), A(gx - 0.2, 1.4, gz + 0.3)], [T.ever, A(2.0, 0.6, 3.9), A(-6, 14, 30)], [T.nobody - 0.15, A(1.9, 0.62, 3.8), A(-10, 22, 50)]], "nevill"),
+  sh(T.then0 - 0.12, T.nobody - 0.15, [[T.then0 - 0.12, A(2.6, 0.5, 4.6), A(gx - 0.1, 1.2, gz - 0.2)], [T.greatest + 0.05, A(2.3, 0.55, 4.2), A(gx - 0.2, 1.4, gz + 0.3)], [T.ever, A(2.35, 0.5, 4.35), A(gx + 0.1, 1.3, gz + 0.2)], [T.nobody - 0.15, A(2.45, 0.48, 4.5), A(gx + 0.05, 1.42, gz + 0.1)]], "nevill"),
   // 2 that nobody can watch: an old TV set showing only snow; pushing in
   sh(T.nobody - 0.15, T.june - 0.15, [[T.nobody - 0.15, A(HX + 0.35, 1.05, 2.6), A(HX, 0.85, -0.6)], [T.june - 0.15, A(HX + 0.12, 0.92, 1.55), A(HX, 0.84, -0.6)]], "home"),
   // 3 June 1983, a World Cup match at a tiny ground: high over the Nevill, its trees and rhododendrons, descending
