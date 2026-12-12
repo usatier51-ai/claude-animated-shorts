@@ -1,0 +1,10 @@
+{
+  "name": "kapil-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild src/main.ts --bundle --format=iife --outfile=dist/app.js --loader:.png=dataurl --log-level=warning && cp src/index.html dist/index.html"
+  },
+  "dependencies": { "three": "0.170.0", "postprocessing": "6.36.4" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
