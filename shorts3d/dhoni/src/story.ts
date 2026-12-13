@@ -247,8 +247,8 @@ export const SHOTS: Shot[] = [
   sh(T.india1 - 0.12, T.noTeam - 0.15, [[T.india1 - 0.12, sp(47, 26, 0.6), SCL], [T.noTeam - 0.15, sp(43, 27, 0.2), SCL]], "night"),
   // 12 no team had ever chased that much in a final: the openers walk out under the lights, the camera backing away ahead of them
   sh(T.noTeam - 0.15, T.secondBall - 0.12, [[T.noTeam - 0.15, A(1.25, 1.45, -1.4), A(1.17, 1.25, -10)], [T.secondBall - 0.12, A(1.1, 1.4, -1.9), A(1.17, 1.25, -10)]], "night", (t) => V(0, 0, Math.max(0, t - T.noTeam) * 1.05)),
-  // 13 Second ball: Sehwag, out: side-on at point, Malinga's sling, the pad, the finger
-  sh(T.secondBall - 0.12, T.then - 0.12, [[T.secondBall - 0.12, A(4.6, 1.25, 8.6), A(-0.3, 1.0, 8.0)], [32.0, A(4.4, 1.2, 4.6), A(gx, 1.1, gz + 0.8)], [T.then - 0.12, A(3.6, 1.3, 3.3), A(gx, 1.3, gz)]], "night"),
+  // 13 Second ball: Sehwag, out: front-on at short cover, the ball into the pad, the finger
+  sh(T.secondBall - 0.12, T.then - 0.12, [[T.secondBall - 0.12, A(4.1, 1.25, 4.4), A(gx, 1.1, gz + 0.8)], [T.then - 0.12, A(3.6, 1.3, 3.3), A(gx, 1.3, gz)]], "night"),
   // 14 Then Tendulkar, on his home ground, gone for eighteen: square of the keeper, the edge, the catch, the walk off
   sh(T.then - 0.12, T.n31 - 0.12, [[T.then - 0.12, A(1.0, 1.7, -17.6), A(0.0, 1.1, 0.5)], [T.n31 - 0.12, A(0.9, 1.65, -16.8), A(0.0, 1.05, 0.2)]], "night"),
   // 15 thirty-one for two: the giant screen
@@ -258,7 +258,7 @@ export const SHOTS: Shot[] = [
   // 17 Gambhir dug in, with a young Virat Kohli: side-on, wide; they run
   sh(T.gambhir - 0.12, T.when2 - 0.12, [[T.gambhir - 0.12, A(11.5, 2.3, 1.3), A(0, 1.0, 1.3)], [T.when2 - 0.12, A(11.5, 2.3, -1.0), A(0, 1.0, -1.0)]], "night", runRel),
   // 18 When Kohli fell: behind the bowler's end, the return catch
-  sh(T.when2 - 0.12, T.everyone - 0.12, [[T.when2 - 0.12, A(5.4, 1.15, 13.6), A(-0.6, 0.9, 17.2)], [43.6, A(5.2, 1.1, 13.4), A(-0.7, 0.8, 16.0)], [T.everyone - 0.12, A(4.9, 1.05, 13.4), A(-0.8, 0.85, 15.6)]], "night"),
+  sh(T.when2 - 0.12, T.everyone - 0.12, [[T.when2 - 0.12, A(8.9, 1.3, 15.9), A(-0.75, 0.8, 16.75)], [T.everyone - 0.12, A(8.3, 1.25, 15.9), A(-0.8, 0.8, 16.45)]], "night"),
   // 19 everyone expected Yuvraj: the dressing room, Yuvraj gets up, padded
   sh(T.everyone - 0.12, T.instead - 0.12, [[T.everyone - 0.12, A(DX + 1.4, 1.5, 4.6), A(DX + 0.2, 1.35, 1.0)], [T.instead - 0.12, A(DX + 1.2, 1.5, 4.1), A(DX + 0.2, 1.4, 1.0)]], "dress"),
   // 20 Instead... the captain walked out: down the steps and through the gate, the camera backing away ahead of him

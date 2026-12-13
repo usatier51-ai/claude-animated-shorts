@@ -606,7 +606,9 @@ def main(path):
     k = int(0.15 * SR)
     e = np.convolve(e, np.ones(k) / k, "same")
     duck = 1 - 0.55 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
-    under = bed * duck + fx * (0.6 + 0.4 * duck)
+    # the six and the celebration: he talks straight through them, so the roar sits back under the words
+    held = curve([(0, 1), (DELS[6][0], 1), (DELS[6][0] + 0.3, 0.42), (SHOT[30] - 0.3, 0.42), (SHOT[30], 1), (DUR + 2, 1)])
+    under = bed * duck * held + fx * (0.6 + 0.4 * duck) * (0.4 + 0.6 * held)
     mono = under + v
     marks = [0, SHOT[2], SHOT[4], SHOT[8], SHOT[11], SHOT[13], SHOT[16], SHOT[17], SHOT[20], SHOT[22], SHOT[25], SHOT[27], SHOT[29], SHOT[30], VEND]
     worst = 99

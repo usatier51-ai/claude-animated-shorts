@@ -23,10 +23,10 @@ const head = (p: { x: number; z: number }, y = 2.15, dx = 0): [number, number, n
 export const CHIPS: Chip[] = [
   { t0: T.heads - 0.05, t1: T.match - 0.15, at: head(SANGA_T, 2.15, 0.1), text: "HEADS!", kind: "tape" },
   { t0: T.hear - 0.05, t1: T.dhoni0 - 0.15, at: head(CROWE_T, 1.95, 0.42), text: "???", kind: "val" },
-  { t0: T.tails - 0.05, t1: T.so - 0.15, at: head(DHONI_T, 2.15, -0.1), text: "TAILS?", kind: "val" },
+  { t0: T.tails - 0.05, t1: T.so - 0.15, at: head(DHONI_T, 1.8, 0.25), text: "TAILS?", kind: "val" },
   { t0: DELS[1].hit + 0.15, t1: T.then - 0.2, at: [GUARD.x + 0.3, 0.55, GUARD.z + 0.25], text: "LBW!", kind: "val" },
-  { t0: DELS[2].hit + 0.5, t1: T.n31 - 0.2, at: [KEEPER.x - 0.45, 1.55, KEEPER.z + 0.5], text: "CAUGHT!", kind: "tape" },
-  { t0: DELS[3].hit + 0.45, t1: T.everyone - 0.2, at: [CATCH.x + 0.2, 2.2, CATCH.z + 0.3], text: "CAUGHT!", kind: "tape" },
+  { t0: DELS[2].hit + 0.5, t1: T.n31 - 0.2, at: [KEEPER.x + 0.55, 1.5, KEEPER.z + 0.5], text: "CAUGHT!", kind: "tape" },
+  { t0: DELS[3].hit + 0.45, t1: T.everyone - 0.2, at: [CATCH.x + 0.2, 1.55, CATCH.z + 0.9], text: "CAUGHT!", kind: "tape" },
   { t0: T.idea - 0.15, t1: T.dhoni1 - 0.2, at: [DR.x - 1.9, 1.95, 1.0], text: "IDEA!", kind: "tape" },
   { t0: DELS[4].hit + 0.1, t1: T.dhoni2 - 0.2, at: [0.0, 1.05, 0.3], text: "BOWLED!", kind: "tape" },
 ];
