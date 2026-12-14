@@ -602,8 +602,9 @@ def main(path):
     e = np.convolve(e, np.ones(k) / k, "same")
     duck = 1 - 0.55 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
     # the hundred and the ovation: he talks straight through them, so the roar sits back under the words
-    held = curve([(0, 1), (T["hundred"] - 0.2, 1), (T["hundred"] + 0.2, 0.5), (SHOT[16] + 0.6, 0.5), (SHOT[16] + 1.2, 1),
-                  (SHOT[23] - 0.2, 1), (SHOT[23] + 0.3, 0.6), (SHOT[25] - 0.2, 0.6), (SHOT[25], 1), (DUR + 2, 1)])
+    held = curve([(0, 0.62), (SHOT[2] - 0.2, 0.62), (SHOT[2] + 0.2, 1), (T["hundred"] - 0.2, 1), (T["hundred"] + 0.2, 0.5),
+                  (SHOT[16] + 0.6, 0.5), (SHOT[16] + 1.2, 1), (SHOT[23] - 0.2, 1), (SHOT[23] + 0.3, 0.6), (SHOT[25] - 0.4, 0.6),
+                  (SHOT[25] - 0.2, 1), (T["twist"] - 0.15, 1), (T["twist"] + 0.1, 0.7), (SHOT[27] - 0.3, 0.7), (SHOT[27], 1), (DUR + 2, 1)])
     under = bed * duck * held + fx * (0.6 + 0.4 * duck) * (0.4 + 0.6 * held)
     mono = under + v
     marks = [0, SHOT[2], SHOT[3], SHOT[5], SHOT[7], SHOT[9], SHOT[11], SHOT[13], SHOT[15], SHOT[16], SHOT[19], SHOT[21], SHOT[23], SHOT[25], SHOT[27], SHOT[29], SHOT[31], VEND]
