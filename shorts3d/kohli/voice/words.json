@@ -1,0 +1,826 @@
+{
+"source": "ElevenLabs eleven_multilingual_v2, voice Brian (premade), flow Hn3iFmnLl9YLx1fOXRwj",
+"duration": 66.038,
+"words": [
+{
+"w": "Zero.",
+"start": 0.0,
+"end": 0.65
+},
+{
+"w": "Then",
+"start": 0.929,
+"end": 1.126
+},
+{
+"w": "five.",
+"start": 1.242,
+"end": 1.811
+},
+{
+"w": "People",
+"start": 2.194,
+"end": 2.543
+},
+{
+"w": "asked:",
+"start": 2.589,
+"end": 3.03
+},
+{
+"w": "is",
+"start": 3.088,
+"end": 3.239
+},
+{
+"w": "Virat",
+"start": 3.32,
+"end": 3.68
+},
+{
+"w": "Kohli",
+"start": 3.75,
+"end": 4.04
+},
+{
+"w": "finished?",
+"start": 4.11,
+"end": 4.621
+},
+{
+"w": "Last",
+"start": 5.224,
+"end": 5.538
+},
+{
+"w": "month",
+"start": 5.608,
+"end": 5.793
+},
+{
+"w": "in",
+"start": 5.84,
+"end": 5.898
+},
+{
+"w": "New",
+"start": 5.933,
+"end": 6.049
+},
+{
+"w": "Zealand,",
+"start": 6.118,
+"end": 6.502
+},
+{
+"w": "he",
+"start": 6.536,
+"end": 6.606
+},
+{
+"w": "scored",
+"start": 6.664,
+"end": 6.954
+},
+{
+"w": "eighty-six",
+"start": 7.036,
+"end": 7.535
+},
+{
+"w": "runs",
+"start": 7.616,
+"end": 7.906
+},
+{
+"w": "in",
+"start": 7.953,
+"end": 8.022
+},
+{
+"w": "four",
+"start": 8.092,
+"end": 8.278
+},
+{
+"w": "innings.",
+"start": 8.348,
+"end": 8.87
+},
+{
+"w": "With",
+"start": 9.253,
+"end": 9.416
+},
+{
+"w": "the",
+"start": 9.451,
+"end": 9.52
+},
+{
+"w": "World",
+"start": 9.567,
+"end": 9.787
+},
+{
+"w": "Cup",
+"start": 9.834,
+"end": 10.008
+},
+{
+"w": "next",
+"start": 10.089,
+"end": 10.298
+},
+{
+"w": "year,",
+"start": 10.333,
+"end": 10.553
+},
+{
+"w": "the",
+"start": 10.577,
+"end": 10.646
+},
+{
+"w": "question",
+"start": 10.693,
+"end": 11.018
+},
+{
+"w": "got",
+"start": 11.064,
+"end": 11.215
+},
+{
+"w": "louder:",
+"start": 11.273,
+"end": 11.749
+},
+{
+"w": "should",
+"start": 12.028,
+"end": 12.272
+},
+{
+"w": "he",
+"start": 12.295,
+"end": 12.341
+},
+{
+"w": "still",
+"start": 12.388,
+"end": 12.597
+},
+{
+"w": "be",
+"start": 12.655,
+"end": 12.736
+},
+{
+"w": "in",
+"start": 12.771,
+"end": 12.817
+},
+{
+"w": "the",
+"start": 12.852,
+"end": 12.922
+},
+{
+"w": "team?",
+"start": 12.957,
+"end": 13.433
+},
+{
+"w": "On",
+"start": 14.129,
+"end": 14.28
+},
+{
+"w": "the",
+"start": 14.315,
+"end": 14.384
+},
+{
+"w": "thirteenth",
+"start": 14.466,
+"end": 14.977
+},
+{
+"w": "of",
+"start": 15.023,
+"end": 15.069
+},
+{
+"w": "December,",
+"start": 15.127,
+"end": 15.743
+},
+{
+"w": "in",
+"start": 15.789,
+"end": 15.917
+},
+{
+"w": "Visakhapatnam,",
+"start": 15.975,
+"end": 17.09
+},
+{
+"w": "against",
+"start": 17.171,
+"end": 17.508
+},
+{
+"w": "Sri",
+"start": 17.542,
+"end": 17.682
+},
+{
+"w": "Lanka\u2026",
+"start": 17.751,
+"end": 18.297
+},
+{
+"w": "he",
+"start": 18.622,
+"end": 18.703
+},
+{
+"w": "answered.",
+"start": 18.785,
+"end": 19.226
+},
+{
+"w": "He",
+"start": 19.737,
+"end": 19.841
+},
+{
+"w": "was",
+"start": 19.888,
+"end": 19.992
+},
+{
+"w": "dropped",
+"start": 20.039,
+"end": 20.34
+},
+{
+"w": "early,",
+"start": 20.375,
+"end": 20.654
+},
+{
+"w": "and",
+"start": 20.677,
+"end": 20.747
+},
+{
+"w": "Sri",
+"start": 20.793,
+"end": 20.944
+},
+{
+"w": "Lanka",
+"start": 21.014,
+"end": 21.281
+},
+{
+"w": "paid",
+"start": 21.327,
+"end": 21.513
+},
+{
+"w": "for",
+"start": 21.559,
+"end": 21.687
+},
+{
+"w": "it.",
+"start": 21.745,
+"end": 21.919
+},
+{
+"w": "Fifty,",
+"start": 22.302,
+"end": 22.813
+},
+{
+"w": "off",
+"start": 22.883,
+"end": 23.08
+},
+{
+"w": "forty-one",
+"start": 23.138,
+"end": 23.614
+},
+{
+"w": "balls,",
+"start": 23.661,
+"end": 24.148
+},
+{
+"w": "and",
+"start": 24.357,
+"end": 24.497
+},
+{
+"w": "out",
+"start": 24.555,
+"end": 24.694
+},
+{
+"w": "came",
+"start": 24.752,
+"end": 24.938
+},
+{
+"w": "the",
+"start": 24.961,
+"end": 25.031
+},
+{
+"w": "celebration:",
+"start": 25.066,
+"end": 25.843
+},
+{
+"w": "let",
+"start": 26.169,
+"end": 26.343
+},
+{
+"w": "the",
+"start": 26.378,
+"end": 26.447
+},
+{
+"w": "bat",
+"start": 26.505,
+"end": 26.668
+},
+{
+"w": "do",
+"start": 26.714,
+"end": 26.795
+},
+{
+"w": "the",
+"start": 26.854,
+"end": 26.923
+},
+{
+"w": "talking.",
+"start": 26.958,
+"end": 27.457
+},
+{
+"w": "Then",
+"start": 27.84,
+"end": 28.015
+},
+{
+"w": "a",
+"start": 28.061,
+"end": 28.084
+},
+{
+"w": "hundred,",
+"start": 28.165,
+"end": 28.548
+},
+{
+"w": "off",
+"start": 28.583,
+"end": 28.757
+},
+{
+"w": "eighty-three.",
+"start": 28.815,
+"end": 29.489
+},
+{
+"w": "His",
+"start": 29.767,
+"end": 29.93
+},
+{
+"w": "fifty-sixth",
+"start": 30.0,
+"end": 30.673
+},
+{
+"w": "in",
+"start": 30.731,
+"end": 30.812
+},
+{
+"w": "one-day",
+"start": 30.894,
+"end": 31.23
+},
+{
+"w": "internationals.",
+"start": 31.277,
+"end": 32.148
+},
+{
+"w": "His",
+"start": 32.473,
+"end": 32.635
+},
+{
+"w": "eleventh",
+"start": 32.705,
+"end": 33.134
+},
+{
+"w": "against",
+"start": 33.181,
+"end": 33.436
+},
+{
+"w": "Sri",
+"start": 33.471,
+"end": 33.622
+},
+{
+"w": "Lanka:",
+"start": 33.692,
+"end": 34.214
+},
+{
+"w": "the",
+"start": 34.597,
+"end": 34.69
+},
+{
+"w": "most",
+"start": 34.748,
+"end": 34.934
+},
+{
+"w": "by",
+"start": 34.98,
+"end": 35.12
+},
+{
+"w": "anyone,",
+"start": 35.189,
+"end": 35.723
+},
+{
+"w": "against",
+"start": 36.002,
+"end": 36.374
+},
+{
+"w": "a",
+"start": 36.432,
+"end": 36.466
+},
+{
+"w": "single",
+"start": 36.559,
+"end": 36.931
+},
+{
+"w": "team.",
+"start": 36.966,
+"end": 37.43
+},
+{
+"w": "And",
+"start": 37.755,
+"end": 37.918
+},
+{
+"w": "counting",
+"start": 37.987,
+"end": 38.301
+},
+{
+"w": "domestic",
+"start": 38.359,
+"end": 38.812
+},
+{
+"w": "games,",
+"start": 38.858,
+"end": 39.415
+},
+{
+"w": "his",
+"start": 39.473,
+"end": 39.624
+},
+{
+"w": "sixty-first",
+"start": 39.694,
+"end": 40.391
+},
+{
+"w": "one-day",
+"start": 40.483,
+"end": 40.878
+},
+{
+"w": "hundred:",
+"start": 40.936,
+"end": 41.401
+},
+{
+"w": "one",
+"start": 41.726,
+"end": 41.958
+},
+{
+"w": "more",
+"start": 42.004,
+"end": 42.19
+},
+{
+"w": "than",
+"start": 42.225,
+"end": 42.353
+},
+{
+"w": "Sachin",
+"start": 42.411,
+"end": 42.713
+},
+{
+"w": "Tendulkar.",
+"start": 42.771,
+"end": 43.491
+},
+{
+"w": "With",
+"start": 43.932,
+"end": 44.106
+},
+{
+"w": "Rohit",
+"start": 44.164,
+"end": 44.547
+},
+{
+"w": "Sharma,",
+"start": 44.617,
+"end": 45.163
+},
+{
+"w": "who",
+"start": 45.198,
+"end": 45.349
+},
+{
+"w": "made",
+"start": 45.395,
+"end": 45.546
+},
+{
+"w": "a",
+"start": 45.569,
+"end": 45.592
+},
+{
+"w": "hundred",
+"start": 45.674,
+"end": 45.964
+},
+{
+"w": "too,",
+"start": 46.01,
+"end": 46.428
+},
+{
+"w": "he",
+"start": 46.637,
+"end": 46.73
+},
+{
+"w": "added",
+"start": 46.8,
+"end": 47.032
+},
+{
+"w": "two",
+"start": 47.067,
+"end": 47.229
+},
+{
+"w": "hundred",
+"start": 47.322,
+"end": 47.578
+},
+{
+"w": "and",
+"start": 47.612,
+"end": 47.682
+},
+{
+"w": "thirty.",
+"start": 47.729,
+"end": 48.193
+},
+{
+"w": "Kohli",
+"start": 48.576,
+"end": 48.89
+},
+{
+"w": "finished",
+"start": 48.959,
+"end": 49.261
+},
+{
+"w": "on",
+"start": 49.296,
+"end": 49.377
+},
+{
+"w": "one",
+"start": 49.47,
+"end": 49.644
+},
+{
+"w": "hundred",
+"start": 49.702,
+"end": 50.027
+},
+{
+"w": "and",
+"start": 50.097,
+"end": 50.178
+},
+{
+"w": "thirty-six,",
+"start": 50.236,
+"end": 51.072
+},
+{
+"w": "off",
+"start": 51.281,
+"end": 51.513
+},
+{
+"w": "ninety-six",
+"start": 51.664,
+"end": 52.268
+},
+{
+"w": "balls.",
+"start": 52.338,
+"end": 52.872
+},
+{
+"w": "And",
+"start": 53.15,
+"end": 53.301
+},
+{
+"w": "the",
+"start": 53.348,
+"end": 53.417
+},
+{
+"w": "twist?",
+"start": 53.464,
+"end": 54.01
+},
+{
+"w": "India",
+"start": 54.451,
+"end": 54.811
+},
+{
+"w": "still",
+"start": 54.857,
+"end": 55.089
+},
+{
+"w": "lost.",
+"start": 55.147,
+"end": 55.635
+},
+{
+"w": "Sri",
+"start": 56.076,
+"end": 56.262
+},
+{
+"w": "Lanka",
+"start": 56.343,
+"end": 56.657
+},
+{
+"w": "chased",
+"start": 56.715,
+"end": 57.028
+},
+{
+"w": "three",
+"start": 57.063,
+"end": 57.295
+},
+{
+"w": "hundred",
+"start": 57.353,
+"end": 57.678
+},
+{
+"w": "and",
+"start": 57.736,
+"end": 57.818
+},
+{
+"w": "forty-one,",
+"start": 57.888,
+"end": 58.619
+},
+{
+"w": "with",
+"start": 58.793,
+"end": 58.991
+},
+{
+"w": "forty-seven",
+"start": 59.072,
+"end": 59.71
+},
+{
+"w": "balls",
+"start": 59.768,
+"end": 60.059
+},
+{
+"w": "to",
+"start": 60.105,
+"end": 60.175
+},
+{
+"w": "spare.",
+"start": 60.244,
+"end": 60.755
+},
+{
+"w": "But",
+"start": 61.197,
+"end": 61.359
+},
+{
+"w": "the",
+"start": 61.382,
+"end": 61.452
+},
+{
+"w": "question",
+"start": 61.533,
+"end": 61.963
+},
+{
+"w": "about",
+"start": 62.009,
+"end": 62.23
+},
+{
+"w": "Kohli?",
+"start": 62.288,
+"end": 62.892
+},
+{
+"w": "Answered.",
+"start": 63.066,
+"end": 63.693
+},
+{
+"w": "Follow",
+"start": 64.134,
+"end": 64.471
+},
+{
+"w": "for",
+"start": 64.529,
+"end": 64.645
+},
+{
+"w": "more",
+"start": 64.703,
+"end": 64.888
+},
+{
+"w": "true",
+"start": 64.935,
+"end": 65.179
+},
+{
+"w": "stories!",
+"start": 65.202,
+"end": 66.038
+}
+]
+}
