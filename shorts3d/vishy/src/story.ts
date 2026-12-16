@@ -224,7 +224,7 @@ export const SHOTS: Shot[] = [
   // 27 Some are won in the heart: Viswanath and Taylor in the evening light, the crowd on its feet
   sh(c("some2"), c("follow") - 0.03, [[c("some2"), A(5.6, 1.3, 6.3), A(0, 1.5, 6.3)], [c("follow") - 0.03, A(5.0, 1.35, 6.3), A(0, 1.55, 6.3)]], "late"),
   // 28 crane up over the ground by the sea
-  sh(c("follow") - 0.03, DUR + 0.1, [[c("follow") - 0.03, A(14, 6, -40), A(0, 6, 10)], [DUR, A(40, 70, -150), A(0, 0, 14)]], "late"),
+  sh(c("follow") - 0.03, DUR + 0.1, [[c("follow") - 0.03, A(14, 6, -40), A(0, 6, 10)], [DUR, A(18, 48, -52), A(0, 0, 14)]], "late"),
 ];
 export const KICKS: [number, number][] = [[T.out0, 0.35], [T.come, 0.25], [T.n5, 0.3], [22.86, 0.3], [T.appeal, 0.45], [T.finger, 0.4], [T.withdrew, 0.3], [T.reversed, 0.4], [T.n114, 0.35], [T.heart, 0.3]];
 
