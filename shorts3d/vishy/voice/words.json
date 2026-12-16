@@ -1,0 +1,760 @@
+{
+ "text": "The umpire said out. India's captain said: come back.\n\nBombay, February 1980. The Golden Jubilee Test, fifty years of Indian cricket.\n\nIndia made 242. England crashed to 58 for 5.\n\nThen Ian Botham and wicketkeeper Bob Taylor dug in. They added 85.\n\nKapil Dev ran in. The ball flew to the keeper. Appeal! The finger went up.\n\nBut Taylor was sure he had not touched it.\n\nAt slip stood India's captain, Gundappa Viswanath. He believed him. So he walked to the umpire and withdrew the appeal.\n\nThe decision was reversed. Taylor stayed.\n\nTheir stand grew to 171. Botham made 114, and took 13 wickets in the match. England won by ten wickets.\n\nVishy's kindness cost India the Test.\n\nYears later, he said he had no regrets. As captain, he did what was right.\n\nSome matches are won on the scoreboard. Some are won in the heart.\n\nFollow for more true stories!",
+ "words": [
+  {
+   "w": "The",
+   "start": 0.058,
+   "end": 0.151
+  },
+  {
+   "w": "umpire",
+   "start": 0.209,
+   "end": 0.557
+  },
+  {
+   "w": "said",
+   "start": 0.592,
+   "end": 0.755
+  },
+  {
+   "w": "out.",
+   "start": 0.801,
+   "end": 1.068
+  },
+  {
+   "w": "India's",
+   "start": 1.451,
+   "end": 1.823
+  },
+  {
+   "w": "captain",
+   "start": 1.869,
+   "end": 2.218
+  },
+  {
+   "w": "said:",
+   "start": 2.276,
+   "end": 2.601
+  },
+  {
+   "w": "come",
+   "start": 2.694,
+   "end": 2.902
+  },
+  {
+   "w": "back.",
+   "start": 2.937,
+   "end": 3.332
+  },
+  {
+   "w": "Bombay,",
+   "start": 3.657,
+   "end": 4.47
+  },
+  {
+   "w": "February",
+   "start": 4.551,
+   "end": 5.027
+  },
+  {
+   "w": "1980.",
+   "start": 5.074,
+   "end": 5.898
+  },
+  {
+   "w": "The",
+   "start": 6.107,
+   "end": 6.223
+  },
+  {
+   "w": "Golden",
+   "start": 6.304,
+   "end": 6.641
+  },
+  {
+   "w": "Jubilee",
+   "start": 6.699,
+   "end": 7.105
+  },
+  {
+   "w": "Test,",
+   "start": 7.163,
+   "end": 7.593
+  },
+  {
+   "w": "fifty",
+   "start": 7.709,
+   "end": 8.046
+  },
+  {
+   "w": "years",
+   "start": 8.092,
+   "end": 8.324
+  },
+  {
+   "w": "of",
+   "start": 8.382,
+   "end": 8.44
+  },
+  {
+   "w": "Indian",
+   "start": 8.499,
+   "end": 8.777
+  },
+  {
+   "w": "cricket.",
+   "start": 8.835,
+   "end": 9.288
+  },
+  {
+   "w": "India",
+   "start": 9.985,
+   "end": 10.368
+  },
+  {
+   "w": "made",
+   "start": 10.437,
+   "end": 10.612
+  },
+  {
+   "w": "242.",
+   "start": 10.658,
+   "end": 11.773
+  },
+  {
+   "w": "England",
+   "start": 12.156,
+   "end": 12.481
+  },
+  {
+   "w": "crashed",
+   "start": 12.527,
+   "end": 12.852
+  },
+  {
+   "w": "to",
+   "start": 12.875,
+   "end": 12.934
+  },
+  {
+   "w": "58",
+   "start": 13.015,
+   "end": 13.514
+  },
+  {
+   "w": "for",
+   "start": 13.56,
+   "end": 13.665
+  },
+  {
+   "w": "5.",
+   "start": 13.735,
+   "end": 14.222
+  },
+  {
+   "w": "Then",
+   "start": 14.605,
+   "end": 14.791
+  },
+  {
+   "w": "Ian",
+   "start": 14.907,
+   "end": 15.174
+  },
+  {
+   "w": "Botham",
+   "start": 15.244,
+   "end": 15.65
+  },
+  {
+   "w": "and",
+   "start": 15.72,
+   "end": 15.813
+  },
+  {
+   "w": "wicketkeeper",
+   "start": 15.871,
+   "end": 16.44
+  },
+  {
+   "w": "Bob",
+   "start": 16.533,
+   "end": 16.823
+  },
+  {
+   "w": "Taylor",
+   "start": 16.893,
+   "end": 17.218
+  },
+  {
+   "w": "dug",
+   "start": 17.299,
+   "end": 17.52
+  },
+  {
+   "w": "in.",
+   "start": 17.601,
+   "end": 17.961
+  },
+  {
+   "w": "They",
+   "start": 18.286,
+   "end": 18.437
+  },
+  {
+   "w": "added",
+   "start": 18.483,
+   "end": 18.704
+  },
+  {
+   "w": "85.",
+   "start": 18.774,
+   "end": 19.493
+  },
+  {
+   "w": "Kapil",
+   "start": 19.818,
+   "end": 20.213
+  },
+  {
+   "w": "Dev",
+   "start": 20.283,
+   "end": 20.492
+  },
+  {
+   "w": "ran",
+   "start": 20.561,
+   "end": 20.747
+  },
+  {
+   "w": "in.",
+   "start": 20.817,
+   "end": 21.154
+  },
+  {
+   "w": "The",
+   "start": 21.432,
+   "end": 21.56
+  },
+  {
+   "w": "ball",
+   "start": 21.63,
+   "end": 21.862
+  },
+  {
+   "w": "flew",
+   "start": 21.92,
+   "end": 22.106
+  },
+  {
+   "w": "to",
+   "start": 22.152,
+   "end": 22.21
+  },
+  {
+   "w": "the",
+   "start": 22.257,
+   "end": 22.326
+  },
+  {
+   "w": "keeper.",
+   "start": 22.361,
+   "end": 22.895
+  },
+  {
+   "w": "Appeal!",
+   "start": 23.22,
+   "end": 24.01
+  },
+  {
+   "w": "The",
+   "start": 24.253,
+   "end": 24.37
+  },
+  {
+   "w": "finger",
+   "start": 24.428,
+   "end": 24.66
+  },
+  {
+   "w": "went",
+   "start": 24.718,
+   "end": 24.869
+  },
+  {
+   "w": "up.",
+   "start": 24.915,
+   "end": 25.217
+  },
+  {
+   "w": "But",
+   "start": 25.426,
+   "end": 25.589
+  },
+  {
+   "w": "Taylor",
+   "start": 25.635,
+   "end": 25.914
+  },
+  {
+   "w": "was",
+   "start": 25.972,
+   "end": 26.088
+  },
+  {
+   "w": "sure",
+   "start": 26.157,
+   "end": 26.436
+  },
+  {
+   "w": "he",
+   "start": 26.494,
+   "end": 26.564
+  },
+  {
+   "w": "had",
+   "start": 26.622,
+   "end": 26.726
+  },
+  {
+   "w": "not",
+   "start": 26.773,
+   "end": 26.912
+  },
+  {
+   "w": "touched",
+   "start": 26.959,
+   "end": 27.26
+  },
+  {
+   "w": "it.",
+   "start": 27.295,
+   "end": 27.504
+  },
+  {
+   "w": "At",
+   "start": 27.783,
+   "end": 27.945
+  },
+  {
+   "w": "slip",
+   "start": 28.015,
+   "end": 28.294
+  },
+  {
+   "w": "stood",
+   "start": 28.352,
+   "end": 28.607
+  },
+  {
+   "w": "India's",
+   "start": 28.688,
+   "end": 29.048
+  },
+  {
+   "w": "captain,",
+   "start": 29.106,
+   "end": 29.722
+  },
+  {
+   "w": "Gundappa",
+   "start": 29.896,
+   "end": 30.36
+  },
+  {
+   "w": "Viswanath.",
+   "start": 30.407,
+   "end": 31.057
+  },
+  {
+   "w": "He",
+   "start": 31.382,
+   "end": 31.498
+  },
+  {
+   "w": "believed",
+   "start": 31.556,
+   "end": 31.881
+  },
+  {
+   "w": "him.",
+   "start": 31.916,
+   "end": 32.148
+  },
+  {
+   "w": "So",
+   "start": 32.531,
+   "end": 32.671
+  },
+  {
+   "w": "he",
+   "start": 32.752,
+   "end": 32.81
+  },
+  {
+   "w": "walked",
+   "start": 32.88,
+   "end": 33.123
+  },
+  {
+   "w": "to",
+   "start": 33.147,
+   "end": 33.205
+  },
+  {
+   "w": "the",
+   "start": 33.251,
+   "end": 33.321
+  },
+  {
+   "w": "umpire",
+   "start": 33.379,
+   "end": 33.82
+  },
+  {
+   "w": "and",
+   "start": 33.867,
+   "end": 33.971
+  },
+  {
+   "w": "withdrew",
+   "start": 34.029,
+   "end": 34.343
+  },
+  {
+   "w": "the",
+   "start": 34.389,
+   "end": 34.459
+  },
+  {
+   "w": "appeal.",
+   "start": 34.505,
+   "end": 35.028
+  },
+  {
+   "w": "The",
+   "start": 35.539,
+   "end": 35.655
+  },
+  {
+   "w": "decision",
+   "start": 35.713,
+   "end": 36.154
+  },
+  {
+   "w": "was",
+   "start": 36.2,
+   "end": 36.328
+  },
+  {
+   "w": "reversed.",
+   "start": 36.409,
+   "end": 37.025
+  },
+  {
+   "w": "Taylor",
+   "start": 37.35,
+   "end": 37.698
+  },
+  {
+   "w": "stayed.",
+   "start": 37.745,
+   "end": 38.232
+  },
+  {
+   "w": "Their",
+   "start": 38.615,
+   "end": 38.813
+  },
+  {
+   "w": "stand",
+   "start": 38.848,
+   "end": 39.103
+  },
+  {
+   "w": "grew",
+   "start": 39.149,
+   "end": 39.312
+  },
+  {
+   "w": "to",
+   "start": 39.358,
+   "end": 39.416
+  },
+  {
+   "w": "171.",
+   "start": 39.567,
+   "end": 40.694
+  },
+  {
+   "w": "Botham",
+   "start": 41.019,
+   "end": 41.367
+  },
+  {
+   "w": "made",
+   "start": 41.413,
+   "end": 41.588
+  },
+  {
+   "w": "114,",
+   "start": 41.622,
+   "end": 42.598
+  },
+  {
+   "w": "and",
+   "start": 42.772,
+   "end": 42.911
+  },
+  {
+   "w": "took",
+   "start": 42.957,
+   "end": 43.132
+  },
+  {
+   "w": "13",
+   "start": 43.178,
+   "end": 43.584
+  },
+  {
+   "w": "wickets",
+   "start": 43.654,
+   "end": 43.944
+  },
+  {
+   "w": "in",
+   "start": 43.979,
+   "end": 44.037
+  },
+  {
+   "w": "the",
+   "start": 44.072,
+   "end": 44.142
+  },
+  {
+   "w": "match.",
+   "start": 44.177,
+   "end": 44.583
+  },
+  {
+   "w": "England",
+   "start": 45.024,
+   "end": 45.349
+  },
+  {
+   "w": "won",
+   "start": 45.396,
+   "end": 45.535
+  },
+  {
+   "w": "by",
+   "start": 45.605,
+   "end": 45.697
+  },
+  {
+   "w": "ten",
+   "start": 45.756,
+   "end": 45.918
+  },
+  {
+   "w": "wickets.",
+   "start": 45.976,
+   "end": 46.487
+  },
+  {
+   "w": "Vishy's",
+   "start": 46.812,
+   "end": 47.311
+  },
+  {
+   "w": "kindness",
+   "start": 47.369,
+   "end": 47.799
+  },
+  {
+   "w": "cost",
+   "start": 47.857,
+   "end": 48.147
+  },
+  {
+   "w": "India",
+   "start": 48.228,
+   "end": 48.519
+  },
+  {
+   "w": "the",
+   "start": 48.588,
+   "end": 48.658
+  },
+  {
+   "w": "Test.",
+   "start": 48.704,
+   "end": 49.192
+  },
+  {
+   "w": "Years",
+   "start": 49.796,
+   "end": 50.086
+  },
+  {
+   "w": "later,",
+   "start": 50.156,
+   "end": 50.446
+  },
+  {
+   "w": "he",
+   "start": 50.469,
+   "end": 50.539
+  },
+  {
+   "w": "said",
+   "start": 50.585,
+   "end": 50.759
+  },
+  {
+   "w": "he",
+   "start": 50.794,
+   "end": 50.841
+  },
+  {
+   "w": "had",
+   "start": 50.899,
+   "end": 51.05
+  },
+  {
+   "w": "no",
+   "start": 51.108,
+   "end": 51.189
+  },
+  {
+   "w": "regrets.",
+   "start": 51.27,
+   "end": 51.92
+  },
+  {
+   "w": "As",
+   "start": 52.245,
+   "end": 52.42
+  },
+  {
+   "w": "captain,",
+   "start": 52.501,
+   "end": 53.0
+  },
+  {
+   "w": "he",
+   "start": 53.035,
+   "end": 53.116
+  },
+  {
+   "w": "did",
+   "start": 53.186,
+   "end": 53.313
+  },
+  {
+   "w": "what",
+   "start": 53.348,
+   "end": 53.488
+  },
+  {
+   "w": "was",
+   "start": 53.534,
+   "end": 53.65
+  },
+  {
+   "w": "right.",
+   "start": 53.731,
+   "end": 54.173
+  },
+  {
+   "w": "Some",
+   "start": 54.614,
+   "end": 54.869
+  },
+  {
+   "w": "matches",
+   "start": 54.916,
+   "end": 55.264
+  },
+  {
+   "w": "are",
+   "start": 55.31,
+   "end": 55.438
+  },
+  {
+   "w": "won",
+   "start": 55.485,
+   "end": 55.763
+  },
+  {
+   "w": "on",
+   "start": 55.879,
+   "end": 56.007
+  },
+  {
+   "w": "the",
+   "start": 56.042,
+   "end": 56.111
+  },
+  {
+   "w": "scoreboard.",
+   "start": 56.146,
+   "end": 56.831
+  },
+  {
+   "w": "Some",
+   "start": 57.272,
+   "end": 57.528
+  },
+  {
+   "w": "are",
+   "start": 57.563,
+   "end": 57.69
+  },
+  {
+   "w": "won",
+   "start": 57.737,
+   "end": 57.923
+  },
+  {
+   "w": "in",
+   "start": 57.981,
+   "end": 58.039
+  },
+  {
+   "w": "the",
+   "start": 58.074,
+   "end": 58.143
+  },
+  {
+   "w": "heart.",
+   "start": 58.19,
+   "end": 58.584
+  },
+  {
+   "w": "Follow",
+   "start": 59.095,
+   "end": 59.502
+  },
+  {
+   "w": "for",
+   "start": 59.583,
+   "end": 59.711
+  },
+  {
+   "w": "more",
+   "start": 59.792,
+   "end": 60.012
+  },
+  {
+   "w": "true",
+   "start": 60.059,
+   "end": 60.303
+  },
+  {
+   "w": "stories!",
+   "start": 60.326,
+   "end": 60.941
+  }
+ ]
+}
