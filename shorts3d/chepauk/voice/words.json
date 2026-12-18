@@ -1,0 +1,775 @@
+{
+ "text": "A king died. The cricket stopped. Days later, India won its first Test ever.\n\nMadras, February 1952. India had played Test cricket for twenty years. Twenty-four Tests. Not one win.\n\nEngland's captain is ill, so Donald Carr leads them out at Chepauk. Then, that afternoon, news arrives from England. King George the Sixth has died.\n\nThe next day's play is called off. It becomes a rest day, in mourning.\n\nBut Vinoo Mankad's left-arm spin is waiting. 8 wickets for 55. England, all out for 266.\n\nThen India bat. Pankaj Roy makes a hundred. Polly Umrigar makes his first Test hundred, 130 not out. Captain Vijay Hazare declares at 457 for 9.\n\nMankad takes four more. Ghulam Ahmed takes four. England crumble for 183.\n\nIndia win by an innings and 8 runs. Mankad's match haul: 12 wickets. The series is drawn, one all.\n\nTwenty years. Twenty-five Tests. One first victory.\n\nFollow for more true stories!",
+ "words": [
+  {
+   "w": "A",
+   "start": 0.046,
+   "end": 0.104
+  },
+  {
+   "w": "king",
+   "start": 0.186,
+   "end": 0.372
+  },
+  {
+   "w": "died.",
+   "start": 0.43,
+   "end": 0.882
+  },
+  {
+   "w": "The",
+   "start": 1.207,
+   "end": 1.312
+  },
+  {
+   "w": "cricket",
+   "start": 1.358,
+   "end": 1.649
+  },
+  {
+   "w": "stopped.",
+   "start": 1.695,
+   "end": 2.218
+  },
+  {
+   "w": "Days",
+   "start": 2.601,
+   "end": 2.868
+  },
+  {
+   "w": "later,",
+   "start": 2.937,
+   "end": 3.262
+  },
+  {
+   "w": "India",
+   "start": 3.309,
+   "end": 3.587
+  },
+  {
+   "w": "won",
+   "start": 3.646,
+   "end": 3.785
+  },
+  {
+   "w": "its",
+   "start": 3.843,
+   "end": 3.947
+  },
+  {
+   "w": "first",
+   "start": 3.994,
+   "end": 4.226
+  },
+  {
+   "w": "Test",
+   "start": 4.272,
+   "end": 4.516
+  },
+  {
+   "w": "ever.",
+   "start": 4.586,
+   "end": 4.981
+  },
+  {
+   "w": "Madras,",
+   "start": 5.306,
+   "end": 6.084
+  },
+  {
+   "w": "February",
+   "start": 6.142,
+   "end": 6.711
+  },
+  {
+   "w": "1952.",
+   "start": 6.78,
+   "end": 7.837
+  },
+  {
+   "w": "India",
+   "start": 8.44,
+   "end": 8.928
+  },
+  {
+   "w": "had",
+   "start": 8.998,
+   "end": 9.125
+  },
+  {
+   "w": "played",
+   "start": 9.183,
+   "end": 9.416
+  },
+  {
+   "w": "Test",
+   "start": 9.451,
+   "end": 9.671
+  },
+  {
+   "w": "cricket",
+   "start": 9.729,
+   "end": 10.019
+  },
+  {
+   "w": "for",
+   "start": 10.066,
+   "end": 10.17
+  },
+  {
+   "w": "twenty",
+   "start": 10.217,
+   "end": 10.461
+  },
+  {
+   "w": "years.",
+   "start": 10.507,
+   "end": 11.029
+  },
+  {
+   "w": "Twenty-four",
+   "start": 11.413,
+   "end": 11.9
+  },
+  {
+   "w": "Tests.",
+   "start": 11.958,
+   "end": 12.423
+  },
+  {
+   "w": "Not",
+   "start": 12.864,
+   "end": 13.061
+  },
+  {
+   "w": "one",
+   "start": 13.131,
+   "end": 13.317
+  },
+  {
+   "w": "win.",
+   "start": 13.363,
+   "end": 13.746
+  },
+  {
+   "w": "England's",
+   "start": 14.129,
+   "end": 14.524
+  },
+  {
+   "w": "captain",
+   "start": 14.571,
+   "end": 14.942
+  },
+  {
+   "w": "is",
+   "start": 14.988,
+   "end": 15.07
+  },
+  {
+   "w": "ill,",
+   "start": 15.139,
+   "end": 15.569
+  },
+  {
+   "w": "so",
+   "start": 15.72,
+   "end": 15.882
+  },
+  {
+   "w": "Donald",
+   "start": 15.952,
+   "end": 16.277
+  },
+  {
+   "w": "Carr",
+   "start": 16.312,
+   "end": 16.533
+  },
+  {
+   "w": "leads",
+   "start": 16.602,
+   "end": 16.788
+  },
+  {
+   "w": "them",
+   "start": 16.823,
+   "end": 16.939
+  },
+  {
+   "w": "out",
+   "start": 16.985,
+   "end": 17.113
+  },
+  {
+   "w": "at",
+   "start": 17.159,
+   "end": 17.217
+  },
+  {
+   "w": "Chepauk.",
+   "start": 17.252,
+   "end": 17.798
+  },
+  {
+   "w": "Then,",
+   "start": 18.239,
+   "end": 18.448
+  },
+  {
+   "w": "that",
+   "start": 18.471,
+   "end": 18.634
+  },
+  {
+   "w": "afternoon,",
+   "start": 18.692,
+   "end": 19.4
+  },
+  {
+   "w": "news",
+   "start": 19.574,
+   "end": 19.783
+  },
+  {
+   "w": "arrives",
+   "start": 19.818,
+   "end": 20.166
+  },
+  {
+   "w": "from",
+   "start": 20.201,
+   "end": 20.329
+  },
+  {
+   "w": "England.",
+   "start": 20.387,
+   "end": 20.782
+  },
+  {
+   "w": "King",
+   "start": 21.165,
+   "end": 21.374
+  },
+  {
+   "w": "George",
+   "start": 21.42,
+   "end": 21.652
+  },
+  {
+   "w": "the",
+   "start": 21.676,
+   "end": 21.745
+  },
+  {
+   "w": "Sixth",
+   "start": 21.792,
+   "end": 22.07
+  },
+  {
+   "w": "has",
+   "start": 22.117,
+   "end": 22.245
+  },
+  {
+   "w": "died.",
+   "start": 22.314,
+   "end": 22.813
+  },
+  {
+   "w": "The",
+   "start": 23.197,
+   "end": 23.313
+  },
+  {
+   "w": "next",
+   "start": 23.382,
+   "end": 23.591
+  },
+  {
+   "w": "day's",
+   "start": 23.626,
+   "end": 23.823
+  },
+  {
+   "w": "play",
+   "start": 23.87,
+   "end": 24.056
+  },
+  {
+   "w": "is",
+   "start": 24.102,
+   "end": 24.172
+  },
+  {
+   "w": "called",
+   "start": 24.23,
+   "end": 24.497
+  },
+  {
+   "w": "off.",
+   "start": 24.555,
+   "end": 24.926
+  },
+  {
+   "w": "It",
+   "start": 25.043,
+   "end": 25.159
+  },
+  {
+   "w": "becomes",
+   "start": 25.205,
+   "end": 25.484
+  },
+  {
+   "w": "a",
+   "start": 25.53,
+   "end": 25.553
+  },
+  {
+   "w": "rest",
+   "start": 25.635,
+   "end": 25.844
+  },
+  {
+   "w": "day,",
+   "start": 25.89,
+   "end": 26.064
+  },
+  {
+   "w": "in",
+   "start": 26.087,
+   "end": 26.145
+  },
+  {
+   "w": "mourning.",
+   "start": 26.192,
+   "end": 26.633
+  },
+  {
+   "w": "But",
+   "start": 27.016,
+   "end": 27.179
+  },
+  {
+   "w": "Vinoo",
+   "start": 27.214,
+   "end": 27.434
+  },
+  {
+   "w": "Mankad's",
+   "start": 27.492,
+   "end": 28.038
+  },
+  {
+   "w": "left-arm",
+   "start": 28.108,
+   "end": 28.537
+  },
+  {
+   "w": "spin",
+   "start": 28.595,
+   "end": 28.839
+  },
+  {
+   "w": "is",
+   "start": 28.897,
+   "end": 28.967
+  },
+  {
+   "w": "waiting.",
+   "start": 29.036,
+   "end": 29.478
+  },
+  {
+   "w": "8",
+   "start": 29.919,
+   "end": 30.07
+  },
+  {
+   "w": "wickets",
+   "start": 30.139,
+   "end": 30.476
+  },
+  {
+   "w": "for",
+   "start": 30.511,
+   "end": 30.615
+  },
+  {
+   "w": "55.",
+   "start": 30.673,
+   "end": 31.474
+  },
+  {
+   "w": "England,",
+   "start": 31.857,
+   "end": 32.345
+  },
+  {
+   "w": "all",
+   "start": 32.368,
+   "end": 32.624
+  },
+  {
+   "w": "out",
+   "start": 32.682,
+   "end": 32.821
+  },
+  {
+   "w": "for",
+   "start": 32.867,
+   "end": 32.96
+  },
+  {
+   "w": "266.",
+   "start": 33.018,
+   "end": 34.133
+  },
+  {
+   "w": "Then",
+   "start": 34.574,
+   "end": 34.737
+  },
+  {
+   "w": "India",
+   "start": 34.806,
+   "end": 35.039
+  },
+  {
+   "w": "bat.",
+   "start": 35.085,
+   "end": 35.491
+  },
+  {
+   "w": "Pankaj",
+   "start": 35.816,
+   "end": 36.327
+  },
+  {
+   "w": "Roy",
+   "start": 36.397,
+   "end": 36.571
+  },
+  {
+   "w": "makes",
+   "start": 36.618,
+   "end": 36.78
+  },
+  {
+   "w": "a",
+   "start": 36.815,
+   "end": 36.838
+  },
+  {
+   "w": "hundred.",
+   "start": 36.896,
+   "end": 37.302
+  },
+  {
+   "w": "Polly",
+   "start": 37.686,
+   "end": 38.034
+  },
+  {
+   "w": "Umrigar",
+   "start": 38.104,
+   "end": 38.556
+  },
+  {
+   "w": "makes",
+   "start": 38.614,
+   "end": 38.789
+  },
+  {
+   "w": "his",
+   "start": 38.823,
+   "end": 38.916
+  },
+  {
+   "w": "first",
+   "start": 38.963,
+   "end": 39.172
+  },
+  {
+   "w": "Test",
+   "start": 39.218,
+   "end": 39.45
+  },
+  {
+   "w": "hundred,",
+   "start": 39.497,
+   "end": 39.95
+  },
+  {
+   "w": "130",
+   "start": 40.159,
+   "end": 40.809
+  },
+  {
+   "w": "not",
+   "start": 40.878,
+   "end": 41.041
+  },
+  {
+   "w": "out.",
+   "start": 41.087,
+   "end": 41.412
+  },
+  {
+   "w": "Captain",
+   "start": 41.854,
+   "end": 42.214
+  },
+  {
+   "w": "Vijay",
+   "start": 42.272,
+   "end": 42.539
+  },
+  {
+   "w": "Hazare",
+   "start": 42.585,
+   "end": 42.945
+  },
+  {
+   "w": "declares",
+   "start": 42.991,
+   "end": 43.398
+  },
+  {
+   "w": "at",
+   "start": 43.444,
+   "end": 43.502
+  },
+  {
+   "w": "457",
+   "start": 43.549,
+   "end": 44.35
+  },
+  {
+   "w": "for",
+   "start": 44.466,
+   "end": 44.57
+  },
+  {
+   "w": "9.",
+   "start": 44.628,
+   "end": 45.046
+  },
+  {
+   "w": "Mankad",
+   "start": 45.488,
+   "end": 45.917
+  },
+  {
+   "w": "takes",
+   "start": 45.952,
+   "end": 46.161
+  },
+  {
+   "w": "four",
+   "start": 46.207,
+   "end": 46.393
+  },
+  {
+   "w": "more.",
+   "start": 46.451,
+   "end": 46.892
+  },
+  {
+   "w": "Ghulam",
+   "start": 47.275,
+   "end": 47.693
+  },
+  {
+   "w": "Ahmed",
+   "start": 47.786,
+   "end": 48.111
+  },
+  {
+   "w": "takes",
+   "start": 48.158,
+   "end": 48.367
+  },
+  {
+   "w": "four.",
+   "start": 48.413,
+   "end": 48.831
+  },
+  {
+   "w": "England",
+   "start": 49.214,
+   "end": 49.527
+  },
+  {
+   "w": "crumble",
+   "start": 49.585,
+   "end": 49.887
+  },
+  {
+   "w": "for",
+   "start": 49.922,
+   "end": 50.027
+  },
+  {
+   "w": "183.",
+   "start": 50.143,
+   "end": 51.257
+  },
+  {
+   "w": "India",
+   "start": 51.698,
+   "end": 52.023
+  },
+  {
+   "w": "win",
+   "start": 52.082,
+   "end": 52.221
+  },
+  {
+   "w": "by",
+   "start": 52.279,
+   "end": 52.395
+  },
+  {
+   "w": "an",
+   "start": 52.441,
+   "end": 52.499
+  },
+  {
+   "w": "innings",
+   "start": 52.581,
+   "end": 52.883
+  },
+  {
+   "w": "and",
+   "start": 52.917,
+   "end": 52.999
+  },
+  {
+   "w": "8",
+   "start": 53.057,
+   "end": 53.173
+  },
+  {
+   "w": "runs.",
+   "start": 53.231,
+   "end": 53.695
+  },
+  {
+   "w": "Mankad's",
+   "start": 54.078,
+   "end": 54.694
+  },
+  {
+   "w": "match",
+   "start": 54.752,
+   "end": 54.984
+  },
+  {
+   "w": "haul:",
+   "start": 55.019,
+   "end": 55.402
+  },
+  {
+   "w": "12",
+   "start": 55.681,
+   "end": 56.017
+  },
+  {
+   "w": "wickets.",
+   "start": 56.052,
+   "end": 56.54
+  },
+  {
+   "w": "The",
+   "start": 56.865,
+   "end": 56.969
+  },
+  {
+   "w": "series",
+   "start": 57.016,
+   "end": 57.283
+  },
+  {
+   "w": "is",
+   "start": 57.341,
+   "end": 57.41
+  },
+  {
+   "w": "drawn,",
+   "start": 57.445,
+   "end": 57.933
+  },
+  {
+   "w": "one",
+   "start": 58.177,
+   "end": 58.421
+  },
+  {
+   "w": "all.",
+   "start": 58.455,
+   "end": 58.815
+  },
+  {
+   "w": "Twenty",
+   "start": 59.14,
+   "end": 59.547
+  },
+  {
+   "w": "years.",
+   "start": 59.628,
+   "end": 60.15
+  },
+  {
+   "w": "Twenty-five",
+   "start": 60.534,
+   "end": 61.068
+  },
+  {
+   "w": "Tests.",
+   "start": 61.114,
+   "end": 61.59
+  },
+  {
+   "w": "One",
+   "start": 61.973,
+   "end": 62.217
+  },
+  {
+   "w": "first",
+   "start": 62.263,
+   "end": 62.484
+  },
+  {
+   "w": "victory.",
+   "start": 62.542,
+   "end": 63.123
+  },
+  {
+   "w": "Follow",
+   "start": 63.506,
+   "end": 63.808
+  },
+  {
+   "w": "for",
+   "start": 63.866,
+   "end": 63.97
+  },
+  {
+   "w": "more",
+   "start": 64.04,
+   "end": 64.249
+  },
+  {
+   "w": "true",
+   "start": 64.307,
+   "end": 64.562
+  },
+  {
+   "w": "stories!",
+   "start": 64.585,
+   "end": 65.178
+  }
+ ]
+}
