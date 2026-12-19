@@ -1,0 +1,810 @@
+{
+ "text": "Sixty-seven years ago today, India had never beaten Australia. Not once.\n\nKanpur, December 1959. Richie Benaud's Australians were the best team in the world. And the Green Park pitch was brand-new turf.\n\nSelector Lala Amarnath knew that pitch. So he picked a thirty-five-year-old off-spinner with an unusual action: Jasu Patel.\n\nDay one went badly. India, all out for 152. At lunch on day two, Australia were cruising at 128 for 1.\n\nThen Patel started turning it. Wicket. Wicket. Wicket. Australia crashed to 219, and Patel took nine of them, for 69 runs.\n\nAlan Davidson took twelve wickets for Australia. But India batted again, and set them 225.\n\nOn Christmas Eve, Australia were bowled out for 105. Patel five, Polly Umrigar four.\n\nIndia won by 119 runs. Their first Test win over Australia.\n\nFourteen wickets in one match. And no Indian bettered his nine in an innings for almost forty years, until Anil Kumble took all ten.\n\nFollow for more true stories!",
+ "words": [
+  {
+   "w": "Sixty-seven",
+   "start": 0.035,
+   "end": 0.743
+  },
+  {
+   "w": "years",
+   "start": 0.789,
+   "end": 0.987
+  },
+  {
+   "w": "ago",
+   "start": 1.022,
+   "end": 1.184
+  },
+  {
+   "w": "today,",
+   "start": 1.242,
+   "end": 1.753
+  },
+  {
+   "w": "India",
+   "start": 1.962,
+   "end": 2.31
+  },
+  {
+   "w": "had",
+   "start": 2.38,
+   "end": 2.519
+  },
+  {
+   "w": "never",
+   "start": 2.67,
+   "end": 2.961
+  },
+  {
+   "w": "beaten",
+   "start": 3.03,
+   "end": 3.274
+  },
+  {
+   "w": "Australia.",
+   "start": 3.32,
+   "end": 3.982
+  },
+  {
+   "w": "Not",
+   "start": 4.226,
+   "end": 4.435
+  },
+  {
+   "w": "once.",
+   "start": 4.516,
+   "end": 4.981
+  },
+  {
+   "w": "Kanpur,",
+   "start": 5.422,
+   "end": 6.327
+  },
+  {
+   "w": "December",
+   "start": 6.653,
+   "end": 7.047
+  },
+  {
+   "w": "1959.",
+   "start": 7.094,
+   "end": 8.255
+  },
+  {
+   "w": "Richie",
+   "start": 8.696,
+   "end": 8.975
+  },
+  {
+   "w": "Benaud's",
+   "start": 9.021,
+   "end": 9.451
+  },
+  {
+   "w": "Australians",
+   "start": 9.52,
+   "end": 10.228
+  },
+  {
+   "w": "were",
+   "start": 10.344,
+   "end": 10.507
+  },
+  {
+   "w": "the",
+   "start": 10.542,
+   "end": 10.612
+  },
+  {
+   "w": "best",
+   "start": 10.67,
+   "end": 10.879
+  },
+  {
+   "w": "team",
+   "start": 10.913,
+   "end": 11.053
+  },
+  {
+   "w": "in",
+   "start": 11.099,
+   "end": 11.146
+  },
+  {
+   "w": "the",
+   "start": 11.18,
+   "end": 11.25
+  },
+  {
+   "w": "world.",
+   "start": 11.285,
+   "end": 11.726
+  },
+  {
+   "w": "And",
+   "start": 12.051,
+   "end": 12.19
+  },
+  {
+   "w": "the",
+   "start": 12.225,
+   "end": 12.295
+  },
+  {
+   "w": "Green",
+   "start": 12.341,
+   "end": 12.585
+  },
+  {
+   "w": "Park",
+   "start": 12.655,
+   "end": 12.887
+  },
+  {
+   "w": "pitch",
+   "start": 12.957,
+   "end": 13.224
+  },
+  {
+   "w": "was",
+   "start": 13.282,
+   "end": 13.421
+  },
+  {
+   "w": "brand-new",
+   "start": 13.491,
+   "end": 13.92
+  },
+  {
+   "w": "turf.",
+   "start": 13.978,
+   "end": 14.501
+  },
+  {
+   "w": "Selector",
+   "start": 15.197,
+   "end": 15.697
+  },
+  {
+   "w": "Lala",
+   "start": 15.778,
+   "end": 16.091
+  },
+  {
+   "w": "Amarnath",
+   "start": 16.161,
+   "end": 16.66
+  },
+  {
+   "w": "knew",
+   "start": 16.695,
+   "end": 16.822
+  },
+  {
+   "w": "that",
+   "start": 16.88,
+   "end": 17.02
+  },
+  {
+   "w": "pitch.",
+   "start": 17.078,
+   "end": 17.577
+  },
+  {
+   "w": "So",
+   "start": 17.902,
+   "end": 18.041
+  },
+  {
+   "w": "he",
+   "start": 18.111,
+   "end": 18.192
+  },
+  {
+   "w": "picked",
+   "start": 18.262,
+   "end": 18.483
+  },
+  {
+   "w": "a",
+   "start": 18.517,
+   "end": 18.552
+  },
+  {
+   "w": "thirty-five-year-old",
+   "start": 18.622,
+   "end": 19.516
+  },
+  {
+   "w": "off-spinner",
+   "start": 19.597,
+   "end": 20.247
+  },
+  {
+   "w": "with",
+   "start": 20.305,
+   "end": 20.456
+  },
+  {
+   "w": "an",
+   "start": 20.503,
+   "end": 20.572
+  },
+  {
+   "w": "unusual",
+   "start": 20.642,
+   "end": 21.176
+  },
+  {
+   "w": "action:",
+   "start": 21.246,
+   "end": 21.803
+  },
+  {
+   "w": "Jasu",
+   "start": 22.314,
+   "end": 22.709
+  },
+  {
+   "w": "Patel.",
+   "start": 22.778,
+   "end": 23.37
+  },
+  {
+   "w": "Day",
+   "start": 23.695,
+   "end": 23.916
+  },
+  {
+   "w": "one",
+   "start": 24.009,
+   "end": 24.171
+  },
+  {
+   "w": "went",
+   "start": 24.206,
+   "end": 24.369
+  },
+  {
+   "w": "badly.",
+   "start": 24.415,
+   "end": 25.019
+  },
+  {
+   "w": "India,",
+   "start": 25.832,
+   "end": 26.493
+  },
+  {
+   "w": "all",
+   "start": 26.528,
+   "end": 26.807
+  },
+  {
+   "w": "out",
+   "start": 26.877,
+   "end": 27.016
+  },
+  {
+   "w": "for",
+   "start": 27.062,
+   "end": 27.178
+  },
+  {
+   "w": "152.",
+   "start": 27.295,
+   "end": 28.363
+  },
+  {
+   "w": "At",
+   "start": 28.874,
+   "end": 29.048
+  },
+  {
+   "w": "lunch",
+   "start": 29.164,
+   "end": 29.431
+  },
+  {
+   "w": "on",
+   "start": 29.489,
+   "end": 29.582
+  },
+  {
+   "w": "day",
+   "start": 29.64,
+   "end": 29.814
+  },
+  {
+   "w": "two,",
+   "start": 29.884,
+   "end": 30.36
+  },
+  {
+   "w": "Australia",
+   "start": 30.452,
+   "end": 31.137
+  },
+  {
+   "w": "were",
+   "start": 31.196,
+   "end": 31.335
+  },
+  {
+   "w": "cruising",
+   "start": 31.381,
+   "end": 31.753
+  },
+  {
+   "w": "at",
+   "start": 31.799,
+   "end": 31.869
+  },
+  {
+   "w": "128",
+   "start": 31.95,
+   "end": 33.007
+  },
+  {
+   "w": "for",
+   "start": 33.053,
+   "end": 33.169
+  },
+  {
+   "w": "1.",
+   "start": 33.227,
+   "end": 33.645
+  },
+  {
+   "w": "Then",
+   "start": 34.249,
+   "end": 34.435
+  },
+  {
+   "w": "Patel",
+   "start": 34.493,
+   "end": 34.853
+  },
+  {
+   "w": "started",
+   "start": 34.922,
+   "end": 35.224
+  },
+  {
+   "w": "turning",
+   "start": 35.259,
+   "end": 35.526
+  },
+  {
+   "w": "it.",
+   "start": 35.572,
+   "end": 35.77
+  },
+  {
+   "w": "Wicket.",
+   "start": 36.211,
+   "end": 36.687
+  },
+  {
+   "w": "Wicket.",
+   "start": 37.291,
+   "end": 37.767
+  },
+  {
+   "w": "Wicket.",
+   "start": 38.579,
+   "end": 39.102
+  },
+  {
+   "w": "Australia",
+   "start": 39.915,
+   "end": 40.46
+  },
+  {
+   "w": "crashed",
+   "start": 40.518,
+   "end": 40.878
+  },
+  {
+   "w": "to",
+   "start": 40.913,
+   "end": 40.971
+  },
+  {
+   "w": "219,",
+   "start": 41.052,
+   "end": 41.923
+  },
+  {
+   "w": "and",
+   "start": 42.167,
+   "end": 42.318
+  },
+  {
+   "w": "Patel",
+   "start": 42.364,
+   "end": 42.701
+  },
+  {
+   "w": "took",
+   "start": 42.771,
+   "end": 42.945
+  },
+  {
+   "w": "nine",
+   "start": 43.014,
+   "end": 43.212
+  },
+  {
+   "w": "of",
+   "start": 43.235,
+   "end": 43.281
+  },
+  {
+   "w": "them,",
+   "start": 43.328,
+   "end": 43.63
+  },
+  {
+   "w": "for",
+   "start": 43.908,
+   "end": 44.048
+  },
+  {
+   "w": "69",
+   "start": 44.129,
+   "end": 44.733
+  },
+  {
+   "w": "runs.",
+   "start": 44.802,
+   "end": 45.278
+  },
+  {
+   "w": "Alan",
+   "start": 45.72,
+   "end": 46.033
+  },
+  {
+   "w": "Davidson",
+   "start": 46.091,
+   "end": 46.521
+  },
+  {
+   "w": "took",
+   "start": 46.567,
+   "end": 46.753
+  },
+  {
+   "w": "twelve",
+   "start": 46.799,
+   "end": 47.09
+  },
+  {
+   "w": "wickets",
+   "start": 47.124,
+   "end": 47.415
+  },
+  {
+   "w": "for",
+   "start": 47.449,
+   "end": 47.554
+  },
+  {
+   "w": "Australia.",
+   "start": 47.612,
+   "end": 48.227
+  },
+  {
+   "w": "But",
+   "start": 48.552,
+   "end": 48.727
+  },
+  {
+   "w": "India",
+   "start": 48.761,
+   "end": 49.017
+  },
+  {
+   "w": "batted",
+   "start": 49.075,
+   "end": 49.342
+  },
+  {
+   "w": "again,",
+   "start": 49.377,
+   "end": 49.83
+  },
+  {
+   "w": "and",
+   "start": 49.899,
+   "end": 50.201
+  },
+  {
+   "w": "set",
+   "start": 50.271,
+   "end": 50.433
+  },
+  {
+   "w": "them",
+   "start": 50.468,
+   "end": 50.584
+  },
+  {
+   "w": "225.",
+   "start": 50.642,
+   "end": 51.548
+  },
+  {
+   "w": "On",
+   "start": 51.873,
+   "end": 52.047
+  },
+  {
+   "w": "Christmas",
+   "start": 52.117,
+   "end": 52.535
+  },
+  {
+   "w": "Eve,",
+   "start": 52.628,
+   "end": 53.046
+  },
+  {
+   "w": "Australia",
+   "start": 53.255,
+   "end": 53.835
+  },
+  {
+   "w": "were",
+   "start": 53.882,
+   "end": 54.021
+  },
+  {
+   "w": "bowled",
+   "start": 54.056,
+   "end": 54.3
+  },
+  {
+   "w": "out",
+   "start": 54.334,
+   "end": 54.462
+  },
+  {
+   "w": "for",
+   "start": 54.509,
+   "end": 54.625
+  },
+  {
+   "w": "105.",
+   "start": 54.741,
+   "end": 55.542
+  },
+  {
+   "w": "Patel",
+   "start": 55.867,
+   "end": 56.273
+  },
+  {
+   "w": "five,",
+   "start": 56.366,
+   "end": 56.935
+  },
+  {
+   "w": "Polly",
+   "start": 57.26,
+   "end": 57.574
+  },
+  {
+   "w": "Umrigar",
+   "start": 57.632,
+   "end": 58.015
+  },
+  {
+   "w": "four.",
+   "start": 58.084,
+   "end": 58.549
+  },
+  {
+   "w": "India",
+   "start": 59.06,
+   "end": 59.489
+  },
+  {
+   "w": "won",
+   "start": 59.571,
+   "end": 59.768
+  },
+  {
+   "w": "by",
+   "start": 59.838,
+   "end": 59.954
+  },
+  {
+   "w": "119",
+   "start": 60.023,
+   "end": 61.033
+  },
+  {
+   "w": "runs.",
+   "start": 61.103,
+   "end": 61.66
+  },
+  {
+   "w": "Their",
+   "start": 61.904,
+   "end": 62.101
+  },
+  {
+   "w": "first",
+   "start": 62.16,
+   "end": 62.392
+  },
+  {
+   "w": "Test",
+   "start": 62.438,
+   "end": 62.67
+  },
+  {
+   "w": "win",
+   "start": 62.752,
+   "end": 62.995
+  },
+  {
+   "w": "over",
+   "start": 63.112,
+   "end": 63.344
+  },
+  {
+   "w": "Australia.",
+   "start": 63.413,
+   "end": 64.087
+  },
+  {
+   "w": "Fourteen",
+   "start": 64.598,
+   "end": 65.143
+  },
+  {
+   "w": "wickets",
+   "start": 65.212,
+   "end": 65.538
+  },
+  {
+   "w": "in",
+   "start": 65.572,
+   "end": 65.642
+  },
+  {
+   "w": "one",
+   "start": 65.712,
+   "end": 65.863
+  },
+  {
+   "w": "match.",
+   "start": 65.897,
+   "end": 66.292
+  },
+  {
+   "w": "And",
+   "start": 66.617,
+   "end": 66.791
+  },
+  {
+   "w": "no",
+   "start": 66.884,
+   "end": 67.035
+  },
+  {
+   "w": "Indian",
+   "start": 67.128,
+   "end": 67.465
+  },
+  {
+   "w": "bettered",
+   "start": 67.534,
+   "end": 67.825
+  },
+  {
+   "w": "his",
+   "start": 67.871,
+   "end": 67.999
+  },
+  {
+   "w": "nine",
+   "start": 68.08,
+   "end": 68.417
+  },
+  {
+   "w": "in",
+   "start": 68.452,
+   "end": 68.533
+  },
+  {
+   "w": "an",
+   "start": 68.603,
+   "end": 68.672
+  },
+  {
+   "w": "innings",
+   "start": 68.742,
+   "end": 69.055
+  },
+  {
+   "w": "for",
+   "start": 69.102,
+   "end": 69.206
+  },
+  {
+   "w": "almost",
+   "start": 69.253,
+   "end": 69.508
+  },
+  {
+   "w": "forty",
+   "start": 69.566,
+   "end": 69.81
+  },
+  {
+   "w": "years,",
+   "start": 69.856,
+   "end": 70.344
+  },
+  {
+   "w": "until",
+   "start": 70.553,
+   "end": 70.855
+  },
+  {
+   "w": "Anil",
+   "start": 70.913,
+   "end": 71.168
+  },
+  {
+   "w": "Kumble",
+   "start": 71.25,
+   "end": 71.575
+  },
+  {
+   "w": "took",
+   "start": 71.61,
+   "end": 71.772
+  },
+  {
+   "w": "all",
+   "start": 71.819,
+   "end": 71.958
+  },
+  {
+   "w": "ten.",
+   "start": 72.016,
+   "end": 72.411
+  },
+  {
+   "w": "Follow",
+   "start": 72.794,
+   "end": 73.107
+  },
+  {
+   "w": "for",
+   "start": 73.154,
+   "end": 73.258
+  },
+  {
+   "w": "more",
+   "start": 73.305,
+   "end": 73.456
+  },
+  {
+   "w": "true",
+   "start": 73.49,
+   "end": 73.688
+  },
+  {
+   "w": "stories!",
+   "start": 73.723,
+   "end": 74.28
+  }
+ ]
+}
